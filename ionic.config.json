@@ -1,0 +1,7 @@
+{
+  "name": "cdt2-mobile.foryou",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
