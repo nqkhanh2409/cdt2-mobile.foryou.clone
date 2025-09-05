@@ -1,9 +1,16 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'cdt2-mobile.foryou',
-  webDir: 'dist'
+  appId: "com.cdt2-mobile.foryou",
+  appName: "CDT ForYou",
+  webDir: "dist",
+  plugins: {
+    Keyboard: {
+      resize: "native", // hoặc "body" nếu muốn toàn bộ body đẩy lên
+      style: "light",
+      resizeOnFullScreen: true,
+    },
+  },
 };
 
 export default config;

@@ -1,0 +1,65 @@
+<template>
+  <ion-modal :is-open="isOpen" @didDismiss="closeModal">
+    <ion-header translucent>
+      <ion-toolbar color="primary">
+        <ion-title>{{ title }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button @click="closeModal">
+            <ion-icon :icon="close" />
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content fullscreen class="main-content modal-container">
+      <div class="filter-form">
+        <!-- Chỗ để cha truyền bộ lọc vào -->
+        <slot name="filters" :tempFilter="tempFilter"></slot>
+      </div>
+    </ion-content>
+
+    <ion-footer>
+      <ion-toolbar>
+        <ion-button mode="ios" expand="block" @click="apply">Áp dụng</ion-button>
+        <ion-button mode="ios" expand="block" color="medium" @click="reset"> Khôi phục </ion-button>
+      </ion-toolbar>
+    </ion-footer>
+  </ion-modal>
+</template>
+
+<script setup lang="ts">
+import { IonModal, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent, IonFooter, IonIcon } from "@ionic/vue";
+import { close } from "ionicons/icons";
+import { ref, watch } from "vue";
+import "./FilterModal.css";
+
+const props = defineProps<{
+  isOpen: boolean;
+  title?: string;
+  defaultFilter: Record<string, any>;
+  modelValue: Record<string, any>;
+}>();
+
+const emit = defineEmits<{
+  (e: "update:isOpen", value: boolean): void;
+  (e: "update:modelValue", value: Record<string, any>): void;
+}>();
+
+const tempFilter = ref({ ...props.modelValue });
+
+const closeModal = () => emit("update:isOpen", false);
+const reset = () => (tempFilter.value = { ...props.defaultFilter });
+const apply = () => {
+  emit("update:modelValue", { ...tempFilter.value });
+  closeModal();
+};
+
+watch(
+  () => props.isOpen,
+  (isOpen) => {
+    if (isOpen) {
+      tempFilter.value = { ...props.modelValue };
+    }
+  }
+);
+</script>

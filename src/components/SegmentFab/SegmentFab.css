@@ -1,0 +1,25 @@
+.segment-wrapper {
+  padding: 3px 14px;
+}
+
+.segment {
+  padding: 4px 5px;
+  background-color: white;
+  box-shadow: -1px 2px 5px 0px rgba(0, 0, 0, 0.1);
+  -webkit-box-shadow: -1px 2px 5px 0px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: -1px 2px 5px 0px rgba(0, 0, 0, 0.1);
+}
+
+.segment ion-segment-button {
+  color: var(--ion-color-dark);
+}
+
+.segment ion-segment-button.segment-button-checked {
+  --indicator-color: var(--ion-color-primary-tint, var(--ion-color-primary-tint, #white));
+  background-color: var(--ion-color-primary-tint);
+  color: white;
+}
+
+.segment ion-label {
+  font-size: 12px;
+}

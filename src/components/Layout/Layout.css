@@ -1,0 +1,75 @@
+.app-header {
+  background-color: whitesmoke;
+  box-shadow: none;
+  -webkit-box-shadow: none;
+}
+
+.app-header .sub-toolbar {
+  --background: transparent;
+  --min-height: 0;
+}
+
+.app-header .button-badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.app-header .button-badge-wrapper ion-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  font-size: 10px;
+  min-width: 18px;
+  height: 16px;
+  line-height: 16px;
+  padding: 0;
+}
+
+.no-notification {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* START Hiệu ứng của phần danh sách thông báo */
+.transition-wrapper {
+  position: relative;
+}
+.ios-swipe-item {
+  display: block;
+}
+
+/* Hiệu ứng khi thêm vào */
+.ios-swipe-enter-active {
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease;
+}
+.ios-swipe-enter-from {
+  opacity: 0;
+  transform: translateY(10px); /* trượt nhẹ từ dưới lên */
+}
+.ios-swipe-enter-to {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hiệu ứng khi xoá */
+.ios-swipe-leave-active {
+  transition: transform 0.25s ease-in, opacity 0.25s ease-in;
+  position: relative; /* giữ chỗ trong layout */
+}
+.ios-swipe-leave-to {
+  opacity: 0;
+  transform: translateX(100%); /* trượt sang phải biến mất */
+}
+/* END Hiệu ứng của phần danh sách thông báo */
+
+button.alert-button.alert-btn-cancel {
+  color: var(--ion-color-dark);
+  font-size: small;
+}
+
+button.alert-button.alert-btn-ok {
+  color: var(--ion-color-danger);
+  font-size: small;
+}

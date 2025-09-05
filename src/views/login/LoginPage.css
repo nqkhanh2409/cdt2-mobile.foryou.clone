@@ -1,0 +1,53 @@
+.login-content {
+  --background: #e1eafb;
+  overflow: hidden;
+}
+
+.center-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header-wrapper {
+  width: 100%;
+}
+
+.header-wrapper .header-wave {
+  background: #0d47a1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 40px 0 20px 0;
+}
+
+.text-title h5 {
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-weight: bold;
+  color: white;
+}
+
+.login-form {
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form ion-item {
+  --background: transparent;
+}
+
+.error-text p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.forgot-password {
+  text-align: right;
+  font-size: 14px;
+  color: #1976d2;
+}

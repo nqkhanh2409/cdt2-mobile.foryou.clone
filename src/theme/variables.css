@@ -1,2 +1,53 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
+
+:root {
+  --ion-safe-area-top: 1rem;
+}
+
+:root.ios {
+  --ion-safe-area-bottom: 1rem;
+}
+
+ion-header ion-toolbar:first-of-type {
+  padding-top: var(--ion-safe-area-top, 0);
+}
+
+.main-content {
+  --background: var(--ion-color-light-shade);
+}
+
+.form-container {
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.form-container .section-1 {
+  margin-bottom: 16px;
+}
+
+.form-container .section-2,
+.form-container .section-3,
+.form-container .section-4 {
+  border-radius: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-container .image-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-container .image-container.only-button {
+  justify-content: center;
+}
+
+.form-container .image-container .choose-image {
+  width: 60px;
+  height: 60px;
+}

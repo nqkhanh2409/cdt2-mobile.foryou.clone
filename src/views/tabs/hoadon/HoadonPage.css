@@ -1,0 +1,24 @@
+.summary-text {
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.summary-text span {
+  color: var(--ion-color-primary);
+  font-weight: bold;
+}
+
+.dexuatthanhtoanList ion-thumbnail img {
+  border-radius: 1rem;
+}
+
+.dexuatthanhtoanList ion-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dexuatthanhtoanList .line2,
+.dexuatthanhtoanList .line3 {
+  font-size: smaller;
+}

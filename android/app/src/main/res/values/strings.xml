@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CDT ForYou</string>
+    <string name="title_activity_main">CDT ForYou</string>
+    <string name="package_name">com.cdt2-mobile.foryou</string>
+    <string name="custom_url_scheme">com.cdt2-mobile.foryou</string>
+</resources>
