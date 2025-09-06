@@ -2,11 +2,12 @@
 http://ionicframework.com/docs/theming/ */
 
 :root {
-  --ion-safe-area-top: 1rem;
+  --ion-safe-area-top: calc(env(safe-area-inset-top) + 1rem);
+  --ion-safe-area-bottom: calc(env(safe-area-inset-bottom) + 1rem);
 }
 
 :root.ios {
-  --ion-safe-area-bottom: 1rem;
+  --ion-safe-area-bottom: 2rem;
 }
 
 ion-header ion-toolbar:first-of-type {

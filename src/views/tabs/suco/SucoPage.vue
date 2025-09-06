@@ -29,7 +29,7 @@
             </div>
           </ion-label>
 
-          <ion-icon :icon="image" />
+          <ion-icon :icon="imageIcon" size="large" color="primary" @click="openGallery" />
         </ion-item>
       </ion-list>
 
@@ -70,8 +70,10 @@
 
 <script setup lang="ts">
 import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonFab, IonFabButton, IonIcon, IonSelect, IonSelectOption, IonDatetime } from "@ionic/vue";
-import { funnelOutline, funnel, image } from "ionicons/icons";
+import { funnelOutline, funnel, image as imageIcon } from "ionicons/icons";
 import { computed, ref } from "vue";
+import GLightbox from "glightbox";
+import "glightbox/dist/css/glightbox.css";
 
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
@@ -93,6 +95,24 @@ const usersData = Array.from({ length: 10 }, (_, i) => ({
 }));
 
 const maxVisible = 3; // Giới hạn hiển thị avatar, VD: 3 cái đầu
+
+const image = "https://placehold.co/600x400"; // ảnh demo
+let lightbox: any = null;
+
+const openGallery = () => {
+  // Khởi tạo GLightbox nếu chưa có
+  if (!lightbox) {
+    lightbox = GLightbox({
+      elements: [
+        {
+          href: image as string,
+          type: "image" as "image",
+        },
+      ] as any,
+    });
+  }
+  lightbox.open();
+};
 
 const limitedUsers = (key: number) => usersData.slice(0, maxVisible);
 const extraCount = (key: number) => (usersData.length > maxVisible ? usersData.length - maxVisible : 0);

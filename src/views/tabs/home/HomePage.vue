@@ -3,7 +3,7 @@
     <app-header title="Quản lý nhà"> </app-header>
 
     <ion-content fullscreen fixed-slot-placement="before" class="main-content">
-      <ion-list class="sucoList">
+      <ion-list class="nhaList">
         <!-- SƠ LƯỢC -->
         <ion-text color="medium">
           <h5 class="text-lg font-bold mb-2">SƠ LƯỢC</h5>

@@ -15,13 +15,13 @@
         <ion-popover mode="ios" :is-open="isPopoverOpen" :event="popoverEvent" :dismiss-on-select="true" @didDismiss="isPopoverOpen = false">
           <ion-content>
             <ion-list>
-              <ion-item button lines="full" :detail="false">
+              <ion-item button lines="full" :detail="false" @click="isProfileModalOpen = true">
                 <ion-icon slot="start" :icon="person" />
                 <ion-label>Hồ sơ</ion-label>
               </ion-item>
-              <ion-item button lines="full" :detail="false">
-                <ion-icon slot="start" :icon="settings" />
-                <ion-label>Thiết lập</ion-label>
+              <ion-item button lines="full" :detail="false" @click="isChangePasswordModalOpen = true">
+                <ion-icon slot="start" :icon="lockClosed" />
+                <ion-label>Đổi mật khẩu</ion-label>
               </ion-item>
               <ion-item button id="logoutBtn" lines="none" :detail="false">
                 <ion-icon slot="start" color="danger" :icon="logOut" />
@@ -96,6 +96,9 @@
         </div>
       </template>
     </BaseModal>
+
+    <ProfilePage v-if="isProfileModalOpen" v-model:isOpen="isProfileModalOpen" />
+    <ChangepasswordPage v-if="isChangePasswordModalOpen" v-model:isOpen="isChangePasswordModalOpen" />
   </ion-header>
 </template>
 
@@ -119,12 +122,15 @@ import {
   IonText,
   IonAlert,
 } from "@ionic/vue";
-import { checkmark, notifications, trash, logOut, settings, person, personCircle } from "ionicons/icons";
+import { checkmark, notifications, trash, logOut, lockClosed, person, personCircle } from "ionicons/icons";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+
+import ProfilePage from "@/views/account/profile/ProfilePage.vue";
 import BaseModal from "../Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "../SegmentFab/SegmentFab.vue";
 import "./Layout.css";
+import ChangepasswordPage from "@/views/account/changepassword/ChangepasswordPage.vue";
 
 defineProps({
   title: { type: String, default: "Tiêu đề" },
@@ -133,6 +139,8 @@ defineProps({
 const router = useRouter();
 const date = new Date();
 
+const isProfileModalOpen = ref(false);
+const isChangePasswordModalOpen = ref(false);
 const segmentValue = ref("Hệ thống");
 const listRef = ref<InstanceType<typeof IonList> | null>(null);
 const notificationsList = ref<any>([]);

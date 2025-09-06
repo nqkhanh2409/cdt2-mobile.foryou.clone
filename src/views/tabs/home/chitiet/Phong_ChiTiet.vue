@@ -13,7 +13,7 @@
     </template>
 
     <template #content>
-      <ion-list class="sucoList">
+      <ion-list class="nhaList">
         <template v-if="segmentValue === 'Tình trạng'">
           <ion-text color="medium">
             <h5 class="text-lg font-bold mb-2 mt-4">HỢP ĐỒNG</h5>
@@ -39,9 +39,9 @@
 
             <ion-label>
               <ion-badge mode="ios" color="light"> Nữ </ion-badge>
+              <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
               <strong>Nguyễn Văn B</strong>
               <ion-note>12/05/2025</ion-note>
-              <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
             </ion-label>
 
             <ion-icon :icon="image" />

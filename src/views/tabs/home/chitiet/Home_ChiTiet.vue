@@ -12,7 +12,7 @@
     </template>
 
     <template #content>
-      <ion-list class="sucoList">
+      <ion-list class="nhaList">
         <template v-if="segmentValue === 'Tình trạng'">
           <!-- TÌNH TRẠNG -->
           <ion-text color="medium">
@@ -36,7 +36,6 @@
           <ion-text color="medium">
             <h5 class="text-lg font-bold mb-2 mt-4">DANH SÁCH SẢN PHẨM</h5>
           </ion-text>
-
           <ion-item v-for="key in 100" button :key="key" :detail="false" :lines="key === 101 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
             <ion-thumbnail slot="start">
               <img src="https://placehold.co/400" />
@@ -44,9 +43,9 @@
 
             <ion-label>
               <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+              <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
               <strong>Nguyễn Văn A</strong>
               <ion-note>12/05/2025</ion-note>
-              <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
             </ion-label>
 
             <ion-icon :icon="image" />
