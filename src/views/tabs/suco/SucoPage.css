@@ -1,35 +1,24 @@
-.sucoList ion-label strong,
-.sucoList ion-label ion-note {
-  max-width: calc(100% - 60px);
-  overflow: hidden;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  line-height: 20px;
-}
-
-.sucoList .avatar-group {
+.main-list .avatar-group {
   display: flex;
   align-items: center;
   gap: 4px;
   margin-top: 6px;
 }
 
-.sucoList .avatar {
+.main-list .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
   overflow: hidden;
 }
 
-.sucoList .avatar img {
+.main-list .avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.sucoList .avatar.extra {
+.main-list .avatar.extra {
   width: 32px;
   height: 32px;
   background: var(--ion-color-medium);
@@ -39,6 +28,12 @@
   justify-content: center;
   align-items: center;
   border-radius: 50%;
+}
+
+.main-list ion-item .action-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .action-buttons {

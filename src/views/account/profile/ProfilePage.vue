@@ -1,5 +1,5 @@
 <template>
-  <BaseModal title="Thông tin cá nhân" :isOpen="isOpen" @close="closeModal">
+  <BaseModal title="Thông tin cá nhân" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
     <template #content>
       <ion-item lines="full">
         <ion-label>
@@ -13,13 +13,12 @@
         </ion-label>
       </ion-item>
 
-      <ion-list class="nhaList">
-        <ion-text color="medium">
-          <h5 class="text-lg font-bold mb-2 mt-4">DANH SÁCH NHÀ</h5>
-        </ion-text>
+      <ion-list class="main-list">
+        <ion-text color="medium"><h5>Danh sách nhà</h5></ion-text>
         <ion-item v-for="key in 4" button :key="key" :detail="false" :lines="key === 5 - 1 ? 'none' : 'full'">
           <ion-label>
-            <ion-text>Nhà {{ key }} <ion-badge mode="ios" color="light"> EH02 </ion-badge></ion-text>
+            <ion-text>Nhà {{ key }}</ion-text>
+            <ion-badge mode="ios" color="light"> EH02 </ion-badge>
           </ion-label>
 
           <ion-text color="medium"> 19/08/2025 </ion-text>

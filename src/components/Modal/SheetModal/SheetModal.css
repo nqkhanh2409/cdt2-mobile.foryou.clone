@@ -1,0 +1,15 @@
+.sheet-modal-container ion-datetime {
+  --background: var(--ion-color-light);
+  --wheel-highlight-background: rgb(var(--ion-color-primary-rgb), 0.3);
+  --wheel-highlight-border-radius: 48px;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+.sheet-modal-container ion-datetime::part(wheel-item) {
+  /* color: rgb(255, 66, 97); */
+}
+
+.sheet-modal-container ion-datetime::part(wheel-item active) {
+  color: var(--ion-color-primary);
+}

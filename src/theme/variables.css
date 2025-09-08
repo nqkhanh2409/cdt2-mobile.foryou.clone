@@ -14,10 +14,43 @@ ion-header ion-toolbar:first-of-type {
   padding-top: var(--ion-safe-area-top, 0);
 }
 
-.main-content {
-  --background: var(--ion-color-light-shade);
+/* Màu nền */
+.bg-success-25 {
+  background: color-mix(in oklab, var(--ion-color-success) 25%, white);
+}
+.bg-danger-25 {
+  background: color-mix(in oklab, var(--ion-color-danger) 25%, white);
+}
+.bg-primary-25 {
+  background: color-mix(in oklab, var(--ion-color-primary) 25%, white);
+}
+/* END Màu nền */
+
+.font-bold {
+  font-weight: bold;
 }
 
+.main-content {
+  /* --background: var(--ion-color-light-shade); */
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.main-list ion-thumbnail img {
+  border-radius: 50%;
+}
+
+.main-list ion-label strong,
+.main-list ion-label ion-note {
+  max-width: calc(100% - 60px);
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 20px;
+}
+/* 
 .form-container {
   --padding-top: 16px;
   --padding-bottom: 16px;
@@ -51,4 +84,27 @@ ion-header ion-toolbar:first-of-type {
 .form-container .image-container .choose-image {
   width: 60px;
   height: 60px;
+} */
+
+/* Scroll ngang */
+.scroll-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.scroll-container::-webkit-scrollbar {
+  display: none; /* ẩn scrollbar */
+}
+.main-list .stat-card {
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.main-list .stat-card {
+  min-width: 80%; /* chiếm gần full màn hình */
+  flex-shrink: 0;
 }

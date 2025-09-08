@@ -11,7 +11,7 @@
       </ion-toolbar>
     </ion-header>
 
-    <ion-content fullscreen class="main-content modal-container">
+    <ion-content fullscreen class="filter-modal-container">
       <div class="filter-form">
         <!-- Chỗ để cha truyền bộ lọc vào -->
         <slot name="filters" :tempFilter="tempFilter"></slot>
@@ -19,7 +19,7 @@
     </ion-content>
 
     <ion-footer>
-      <ion-toolbar>
+      <ion-toolbar class="ion-padding">
         <ion-button mode="ios" expand="block" @click="apply">Áp dụng</ion-button>
         <ion-button mode="ios" expand="block" color="medium" @click="reset"> Khôi phục </ion-button>
       </ion-toolbar>
@@ -43,6 +43,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: "update:isOpen", value: boolean): void;
   (e: "update:modelValue", value: Record<string, any>): void;
+  (e: "handleApply"): void;
 }>();
 
 const tempFilter = ref({ ...props.modelValue });
@@ -51,6 +52,7 @@ const closeModal = () => emit("update:isOpen", false);
 const reset = () => (tempFilter.value = { ...props.defaultFilter });
 const apply = () => {
   emit("update:modelValue", { ...tempFilter.value });
+  emit("handleApply");
   closeModal();
 };
 

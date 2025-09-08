@@ -3,11 +3,11 @@
     <app-header title="Thu chi"> </app-header>
 
     <ion-content fullscreen fixed-slot-placement="before" class="main-content">
-      <ion-list class="thuchiList">
+      <ion-list class="main-list">
         <!-- Hàng ngang cuộn -->
         <div class="scroll-container">
           <!-- TỔNG THU -->
-          <ion-card class="stat-card bg-green-50">
+          <ion-card class="stat-card bg-success-25">
             <ion-card-content>
               <h3 class="font-bold">
                 Tổng Thu:
@@ -24,7 +24,7 @@
           </ion-card>
 
           <!-- TỔNG CHI -->
-          <ion-card class="stat-card bg-red-50">
+          <ion-card class="stat-card bg-danger-25">
             <ion-card-content>
               <h3 class="font-bold">
                 Tổng Chi:
@@ -41,7 +41,7 @@
           </ion-card>
 
           <!-- ĐIỆN NƯỚC -->
-          <ion-card class="stat-card bg-blue-50">
+          <ion-card class="stat-card bg-primary-25">
             <ion-card-content>
               <p>
                 Tổng thu tiền điện:
@@ -104,18 +104,23 @@
 
       <FilterModal title="Bộ lọc thu chi" v-model:isOpen="isFilterOpen" v-model:modelValue="filters" :defaultFilter="defaultFilter">
         <template #filters="{ tempFilter }">
-          <ion-item lines="none">
-            <ion-label position="stacked">Thời gian</ion-label>
-            <ion-datetime prefer-wheel locale="vi-VN" presentation="date" v-model="tempFilter.thoi_gian" placeholder="Chọn ngày bắt đầu" />
+          <ion-item lines="none" @click="isThoiGianModalOpen = true">
+            <ion-label>Thời gian</ion-label>
+            <ion-text>{{ formatDate(tempFilter.thoi_gian) }}</ion-text>
           </ion-item>
 
           <ion-item lines="none">
-            <ion-label>Nhà</ion-label>
-            <ion-select v-model="tempFilter.nha" placeholder="Chọn nhà">
+            <ion-select v-model="tempFilter.nha" label="Nhà">
               <ion-select-option value="">Tất cả</ion-select-option>
               <ion-select-option v-for="(nha, index) in allNha" :key="index" :value="nha">{{ nha }}</ion-select-option>
             </ion-select>
           </ion-item>
+
+          <SheetModal v-model:isOpen="isThoiGianModalOpen" :initial-breakpoint="0.5" :breakpoints="[0, 0.25, 0.5]">
+            <template #content>
+              <ion-datetime prefer-wheel locale="vi-VN" presentation="date" placeholder="Chọn thời gian" v-model="tempFilter.thoi_gian" />
+            </template>
+          </SheetModal>
         </template>
       </FilterModal>
     </ion-content>
@@ -139,23 +144,32 @@ import {
   IonDatetime,
   IonText,
   IonCard,
-  IonCardHeader,
   IonCardContent,
-  IonCardTitle,
-  IonProgressBar,
   IonThumbnail,
 } from "@ionic/vue";
 import { funnelOutline, funnel } from "ionicons/icons";
 import { computed, ref } from "vue";
 
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
+import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import "./ThuchiPage.css";
+
+const formatMoney = (num: number) => num.toLocaleString("vi-VN");
+const formatDate = (iso?: string) => {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("vi-VN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+};
 
 const date = new Date();
 const defaultFilter = { nha: "", thoi_gian: date.toISOString() };
 const allNha = ["N1", "N2", "N3"];
 
+const isThoiGianModalOpen = ref(false);
 const segmentValue = ref("Thu tiền");
 const dataFilter = ref({});
 const filters = ref({ ...defaultFilter });
@@ -178,6 +192,4 @@ const utility = {
   electric: { total: 840000, paid: 993055 },
   water: { total: 686000, paid: 294586 },
 };
-
-const formatMoney = (num: number) => num.toLocaleString("vi-VN") + " đ";
 </script>

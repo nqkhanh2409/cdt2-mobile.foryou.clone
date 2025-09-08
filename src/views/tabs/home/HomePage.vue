@@ -3,70 +3,39 @@
     <app-header title="Quản lý nhà"> </app-header>
 
     <ion-content fullscreen fixed-slot-placement="before" class="main-content">
-      <ion-list class="nhaList">
-        <!-- SƠ LƯỢC -->
-        <ion-text color="medium">
-          <h5 class="text-lg font-bold mb-2">SƠ LƯỢC</h5>
-        </ion-text>
-        <ion-grid>
-          <ion-row>
-            <ion-col size="4">
-              <ion-card color="light" class="ion-text-center">
-                <ion-card-content>
-                  <h2 class="text-xl font-bold">{{ summary.houses }}</h2>
-                  <p class="text-sm text-gray-500">Tổng nhà</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-            <ion-col size="4">
-              <ion-card color="light" class="ion-text-center">
-                <ion-card-content>
-                  <h2 class="text-xl font-bold">{{ summary.products }}</h2>
-                  <p class="text-sm text-gray-500">Sản phẩm</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-            <ion-col size="4">
-              <ion-card color="light" class="ion-text-center">
-                <ion-card-content>
-                  <h2 class="text-xl font-bold">{{ summary.customers }}</h2>
-                  <p class="text-sm text-gray-500">Khách</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
+      <ion-list class="main-list">
+        <!-- STATS -->
+        <template v-for="(stat, index) in stats" :key="index">
+          <ion-text color="medium">
+            <h5>{{ stat.name }}</h5>
+          </ion-text>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="4" v-for="(item, index) in stat.data" :key="index">
+                <ion-card :color="item.color" class="ion-text-center stat-card">
+                  <ion-card-content>
+                    <ion-text color="light">
+                      <h1>
+                        <b>{{ item.value }}</b>
+                      </h1>
+                      <p>{{ item.label }}</p>
+                    </ion-text>
+                  </ion-card-content>
+                </ion-card>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </template>
 
-        <!-- TÌNH TRẠNG -->
-        <ion-text color="medium">
-          <h5 class="text-lg font-bold mb-2 mt-4">TÌNH TRẠNG</h5>
-        </ion-text>
-        <ion-grid>
-          <ion-row>
-            <ion-col size="4" v-for="(item, index) in status" :key="index">
-              <ion-card color="light" class="ion-text-center">
-                <ion-card-content>
-                  <h2 :style="{ color: item.color }" class="text-xl font-bold">
-                    {{ item.value }}
-                  </h2>
-                  <p class="text-sm text-gray-500">{{ item.label }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-
-        <ion-text color="medium">
-          <h5 class="text-lg font-bold mb-2 mt-4">DANH SÁCH NHÀ</h5>
-        </ion-text>
-
-        <ion-item v-for="key in 100" button :key="key" :detail="false" :lines="key === 101 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+        <!-- Danh sách nhà -->
+        <ion-text color="medium"><h5>Danh sách nhà</h5></ion-text>
+        <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
           <ion-label>
             <ion-badge mode="ios" color="medium"> A{{ key }} </ion-badge>
             <ion-note>123 ABC, Phường XYZ, Gò Vấp, Hồ Chí Minh</ion-note>
           </ion-label>
 
-          <ion-icon :icon="location" />
+          <ion-icon color="warning" :icon="location" />
         </ion-item>
       </ion-list>
 
@@ -85,17 +54,25 @@ import "./HomePage.css";
 
 const isDetailModalOpen = ref(false);
 
-const summary = {
-  houses: 8,
-  products: 55,
-  customers: 74,
-};
+const stats = {
+  summaryList: {
+    name: "Sơ lược",
+    data: [
+      { label: "Tổng nhà", value: 8, color: "medium" },
+      { label: "Sản phẩm", value: 55, color: "medium" },
+      { label: "Khách", value: 74, color: "medium" },
+    ],
+  },
 
-const status = [
-  { label: "Cho thuê", value: 48, color: "green" },
-  { label: "Hết HĐ", value: 23, color: "orange" },
-  { label: "Trống", value: 6, color: "red" },
-  { label: "Báo trả", value: 0, color: "magenta" },
-  { label: "Giữ chỗ", value: 1, color: "blue" },
-];
+  statusList: {
+    name: "Tình trạng",
+    data: [
+      { label: "Cho thuê", value: 48, color: "success" },
+      { label: "Hết HĐ", value: 23, color: "warning" },
+      { label: "Trống", value: 6, color: "danger" },
+      { label: "Báo trả", value: 0, color: "tertiary" },
+      { label: "Giữ chỗ", value: 1, color: "primary" },
+    ],
+  },
+};
 </script>

@@ -1,11 +1,12 @@
-.modal-container .filter-form {
+.filter-modal-container .filter-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 16px;
 }
 
-.modal-container .filter-form ion-item {
+.filter-modal-container .filter-form ion-item {
+  --background: var(--ion-color-light-tint);
   overflow: hidden;
   border-radius: 12px;
 }

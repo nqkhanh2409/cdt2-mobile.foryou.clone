@@ -58,8 +58,8 @@
 
       <template #content>
         <div class="ion-text-right">
-          <ion-button mode="ios" fill="clear" size="small" :disabled="notificationsList.length > 0 ? false : true" @click="markAllAsRead">Đọc tất cả</ion-button>
           <ion-button mode="ios" color="danger" fill="clear" size="small" :disabled="notificationsList.length > 0 ? false : true" @click="deleteAll">Xóa tất cả</ion-button>
+          <ion-button mode="ios" fill="clear" size="small" :disabled="notificationsList.length > 0 ? false : true" @click="markAllAsRead">Đọc tất cả</ion-button>
         </div>
 
         <ion-list v-if="notificationsList.length" ref="listRef">

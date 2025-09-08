@@ -1,5 +1,5 @@
 <template>
-  <BaseModal title="Đổi mật khẩu" contentClass="ion-padding" :isOpen="isOpen" @close="closeModal">
+  <BaseModal title="Đổi mật khẩu" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
     <template #content>
       <ion-list>
         <ion-item>
@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonCard, IonCardTitle, IonCardContent, IonCardHeader, IonLabel, IonList, IonItem, IonText, IonInput, IonButton } from "@ionic/vue";
+import { IonLabel, IonList, IonItem, IonText, IonInput, IonButton } from "@ionic/vue";
 import { ref } from "vue";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import "./ChangepasswordPage.css";
@@ -42,14 +42,6 @@ const emit = defineEmits<{
 }>();
 
 const closeModal = () => emit("update:isOpen", false);
-
-const form = ref({
-  oldPassword: "",
-  newPassword: "",
-  confirmPassword: "",
-});
-
-const errorMessage = ref("");
 
 const handleSubmit = () => {
   errorMessage.value = "";
@@ -70,4 +62,12 @@ const handleSubmit = () => {
   // Reset form
   form.value = { oldPassword: "", newPassword: "", confirmPassword: "" };
 };
+
+const form = ref({
+  oldPassword: "",
+  newPassword: "",
+  confirmPassword: "",
+});
+
+const errorMessage = ref("");
 </script>
