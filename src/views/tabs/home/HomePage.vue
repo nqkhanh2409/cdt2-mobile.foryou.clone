@@ -12,14 +12,10 @@
           <ion-grid>
             <ion-row>
               <ion-col size="4" v-for="(item, index) in stat.data" :key="index">
-                <ion-card :color="item.color" class="ion-text-center stat-card">
+                <ion-card :class="['ion-text-center stat-card', item.classCard]">
                   <ion-card-content>
-                    <ion-text color="light">
-                      <h1>
-                        <b>{{ item.value }}</b>
-                      </h1>
-                      <p>{{ item.label }}</p>
-                    </ion-text>
+                    <span>{{ item.label }}</span>
+                    <p :class="item.classValue">{{ item.value }}</p>
                   </ion-card-content>
                 </ion-card>
               </ion-col>
@@ -58,20 +54,20 @@ const stats = {
   summaryList: {
     name: "Sơ lược",
     data: [
-      { label: "Tổng nhà", value: 8, color: "medium" },
-      { label: "Sản phẩm", value: 55, color: "medium" },
-      { label: "Khách", value: 74, color: "medium" },
+      { label: "Tổng nhà", value: 8, classCard: "boxtq", classValue: "" },
+      { label: "Sản phẩm", value: 55, classCard: "boxtq", classValue: "" },
+      { label: "Khách", value: 74, classCard: "boxtq", classValue: "" },
     ],
   },
 
   statusList: {
     name: "Tình trạng",
     data: [
-      { label: "Cho thuê", value: 48, color: "success" },
-      { label: "Hết HĐ", value: 23, color: "warning" },
-      { label: "Trống", value: 6, color: "danger" },
-      { label: "Báo trả", value: 0, color: "tertiary" },
-      { label: "Giữ chỗ", value: 1, color: "primary" },
+      { label: "Cho thuê", value: 48, classCard: "boxtq", classValue: "text-success" },
+      { label: "Hết HĐ", value: 23, classCard: "boxtq", classValue: "text-warning" },
+      { label: "Trống", value: 6, classCard: "boxtq", classValue: "text-danger" },
+      { label: "Báo trả", value: 0, classCard: "boxtq", classValue: "text-pink" },
+      { label: "Giữ chỗ", value: 1, classCard: "boxtq", classValue: "text-blue" },
     ],
   },
 };

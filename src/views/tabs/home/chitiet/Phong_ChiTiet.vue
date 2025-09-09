@@ -101,7 +101,6 @@ import { image } from "ionicons/icons";
 import { ref } from "vue";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
-import "./ChiTiet.css";
 
 const props = defineProps<{
   isOpen: boolean;

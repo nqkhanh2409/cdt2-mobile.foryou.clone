@@ -17,8 +17,10 @@
         <ion-text color="medium"><h5>Danh sách nhà</h5></ion-text>
         <ion-item v-for="key in 4" button :key="key" :detail="false" :lines="key === 5 - 1 ? 'none' : 'full'">
           <ion-label>
-            <ion-text>Nhà {{ key }}</ion-text>
-            <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+            <div>
+              <ion-text>Nhà {{ key }}</ion-text>
+              <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+            </div>
           </ion-label>
 
           <ion-text color="medium"> 19/08/2025 </ion-text>

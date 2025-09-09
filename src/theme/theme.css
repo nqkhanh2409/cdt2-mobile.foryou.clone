@@ -1,0 +1,164 @@
+.bg-transparent {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.bg-primary {
+  background-color: #0f9df7 !important;
+}
+
+.bg-xanh {
+  background: linear-gradient(to bottom right, #d0f7da, #ffffff);
+}
+
+.bg-yellow {
+  background-color: yellow !important;
+}
+
+.bg-success {
+  background-color: #228b22 !important;
+}
+
+.bg-info {
+  background-color: #3db9dc !important;
+}
+
+.waves-effect {
+  background-color: #dddddd !important;
+  color: #6a966c;
+}
+
+.bg-warning {
+  background-color: #f1b53d !important;
+}
+
+.bg-danger {
+  background-color: #fb7e6d !important;
+}
+
+.bg-nen {
+  background-color: #e9ecef !important;
+}
+
+.bg-purple {
+  background-color: #9261c6 !important;
+}
+
+.bg-pink {
+  background-color: #ff7aa3 !important;
+}
+
+.bg-dark {
+  background-color: #2b3d51 !important;
+}
+
+.bg-gray {
+  background-color: #6c757d !important;
+}
+
+.bg-default {
+  background-color: #64b0f2 !important;
+}
+.bg-green {
+  background-color: #075f35 !important;
+}
+
+.bg-teal {
+  background-color: #009688 !important;
+}
+
+.bg-gad {
+  background-image: linear-gradient(to bottom right, #17ab62, #ffffff);
+}
+
+.bg-gad2 {
+  background-image: linear-gradient(to bottom right, #dbf9d6, #ffffff);
+}
+
+.text-do {
+  color: #ff4444 !important;
+}
+
+.text-custom {
+  color: #64b0f2;
+}
+
+.text-aqua {
+  color: #4980b5 !important;
+}
+
+.text-grey {
+  color: grey !important;
+}
+
+.text-silver {
+  color: silver !important;
+}
+
+.text-primary {
+  color: #0f9df7 !important;
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-info {
+  color: #3db9dc !important;
+}
+
+.text-warning {
+  color: #f1b53d !important;
+}
+
+.text-danger {
+  color: #ff5d48 !important;
+}
+
+.text-purple {
+  color: #9728ef !important;
+}
+
+.text-pink {
+  color: #fd06ff !important;
+}
+
+.text-dark {
+  color: #2b3d51 !important;
+}
+
+.text-white {
+  color: #ffffff !important;
+}
+
+.text-red {
+  color: red !important;
+}
+
+.text-green {
+  color: green !important;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+.text-black {
+  color: black !important;
+}
+
+.text-xanh {
+  color: #009900 !important;
+}
+
+.text-sang {
+  color: #afb6bc !important;
+}
+
+.text-blue {
+  color: blue !important;
+}
+
+.text-yellow {
+  color: yellow !important;
+}

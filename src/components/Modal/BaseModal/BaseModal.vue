@@ -2,7 +2,7 @@
   <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <!-- Header -->
     <ion-header translucent>
-      <ion-toolbar color="primary" class="main-toolbar">
+      <ion-toolbar class="main-toolbar header-page text-white">
         <ion-title>{{ title }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">

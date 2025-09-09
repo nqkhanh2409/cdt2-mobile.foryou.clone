@@ -1,6 +1,6 @@
 <template>
   <ion-header class="app-header">
-    <ion-toolbar color="primary" class="main-toolbar">
+    <ion-toolbar class="main-toolbar header-page text-white">
       <ion-title>{{ title }}</ion-title>
       <ion-buttons slot="end">
         <ion-button class="button-badge-wrapper" @click="isNotificationModalOpen = true">
@@ -126,11 +126,11 @@ import { checkmark, notifications, trash, logOut, lockClosed, person, personCirc
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
+import ChangepasswordPage from "@/views/account/changepassword/ChangepasswordPage.vue";
 import ProfilePage from "@/views/account/profile/ProfilePage.vue";
 import BaseModal from "../Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "../SegmentFab/SegmentFab.vue";
 import "./Layout.css";
-import ChangepasswordPage from "@/views/account/changepassword/ChangepasswordPage.vue";
 
 defineProps({
   title: { type: String, default: "Tiêu đề" },

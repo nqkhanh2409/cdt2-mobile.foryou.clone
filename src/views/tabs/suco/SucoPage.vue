@@ -12,7 +12,7 @@
       />
     </app-header>
 
-    <ion-content fullscreen fixed-slot-placement="before" class="main-content">
+    <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef">
       <ion-list class="main-list">
         <ion-item v-for="key in 15" :key="key" :detail="false" :lines="key === 16 - 1 ? 'none' : 'full'">
           <ion-label>
@@ -36,13 +36,15 @@
         </ion-item>
       </ion-list>
 
-      <ion-fab v-if="segmentValue !== 'Mới'" horizontal="end" vertical="bottom" slot="fixed" class="action-buttons">
-        <ion-fab-button color="secondary" class="ion-margin-bottom" @click="isFilterOpen = true">
-          <ion-icon :icon="hasFilter ? funnel : funnelOutline" />
-        </ion-fab-button>
-      </ion-fab>
+      <FilterFab v-if="segmentValue !== 'Mới'" :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
-      <FilterModal title="Bộ lọc sự cố" v-model:isOpen="isFilterOpen" v-model:modelValue="filters" :defaultFilter="defaultFilter" @handleApply="handleApply">
+      <FilterModal
+        title="Bộ lọc sự cố"
+        v-model:isOpen="isFilterOpen"
+        v-model:modelValue="filters[segmentValue]"
+        :defaultFilter="defaultFilters[segmentValue]"
+        @handleApply="handleApply"
+      >
         <template #filters="{ tempFilter }">
           <!-- Bộ lọc select -->
           <ion-item lines="none">
@@ -83,90 +85,81 @@
 </template>
 
 <script setup lang="ts">
-import {
-  IonPage,
-  IonContent,
-  IonLabel,
-  IonList,
-  IonItem,
-  IonAvatar,
-  IonBadge,
-  IonNote,
-  IonFab,
-  IonFabButton,
-  IonIcon,
-  IonSelect,
-  IonSelectOption,
-  IonDatetime,
-  IonText,
-} from "@ionic/vue";
+import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText } from "@ionic/vue";
 import { funnelOutline, funnel, play, image as imageIcon } from "ionicons/icons";
 import { computed, ref } from "vue";
+import { formatDate } from "@/utils/helper";
 import GLightbox from "glightbox";
 import "glightbox/dist/css/glightbox.css";
 
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
+import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import "./SucoPage.css";
 
-const formatDate = (iso?: string) => {
-  if (!iso) return "";
-  return new Date(iso).toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-};
-
-const handleApply = () => {
-  console.log(filters.value);
-};
-
 const openGallery = (type: string) => {
-  // Khởi tạo GLightbox nếu chưa có
-  if (!lightbox) {
-    lightbox = GLightbox({
-      elements: [
-        {
-          href: image as string,
-          type: type as string,
-        },
-      ] as any,
-    });
-  }
+  const lightbox = GLightbox({
+    elements: [
+      {
+        href: type === "image" ? (image as string) : (video as string),
+        type: type as string,
+      },
+    ] as any,
+  });
+
   lightbox.open();
 };
 
 const limitedUsers = (key: number) => usersData.slice(0, maxVisible);
 const extraCount = (key: number) => (usersData.length > maxVisible ? usersData.length - maxVisible : 0);
 const onSegmentChanged = (value: string) => {
-  if (value === "Mới") return;
-  if (value === "Chờ xử lý") dataFilter.value = { nha: filters.value.nha };
-  if (value === "Lịch sử") dataFilter.value = { ...filters.value };
-
-  console.log("Segment changed:", dataFilter.value);
+  // console.log("Segment changed:", filters.value);
 };
 
-const date = new Date();
-const defaultFilter = { nha: "", tu_ngay: date.toISOString(), den_ngay: date.toISOString() };
+const handleApply = () => {
+  console.log(filters.value);
+};
+
+const defaultFilters = {
+  Mới: {},
+  "Chờ xử lý": {
+    nha: "",
+  },
+  "Lịch sử": {
+    nha: "",
+    tu_ngay: new Date().toISOString(),
+    den_ngay: new Date().toISOString(),
+  },
+};
 const allNha = ["N1", "N2", "N3"];
 
+const contentRef = ref<HTMLElement | null>(null);
+const segmentValue = ref<keyof typeof filters.value>("Mới");
 const isTuNgayModalOpen = ref(false);
 const isDenNgayModalOpen = ref(false);
-const segmentValue = ref("Mới");
-const dataFilter = ref({});
-const filters = ref({ ...defaultFilter });
+
 const isFilterOpen = ref(false);
-const hasFilter = computed(() => Object.values(filters.value).some((v) => v !== ""));
+const filters = ref({
+  Mới: { ...defaultFilters["Mới"] },
+  "Chờ xử lý": { ...defaultFilters["Chờ xử lý"] },
+  "Lịch sử": { ...defaultFilters["Lịch sử"] },
+});
+
+const hasFilter = computed(() => {
+  const current = filters.value[segmentValue.value];
+  const def = defaultFilters[segmentValue.value];
+
+  return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
+});
+
 const usersData = Array.from({ length: 10 }, (_, i) => ({
   id: i,
   avatar: "https://placehold.co/100x100",
 }));
 
 const maxVisible = 3; // Giới hạn hiển thị avatar, VD: 3 cái đầu
-
-const image = "https://placehold.co/600x400"; // ảnh demo
-let lightbox: any = null;
+const image = "https://placehold.co/600x400";
+const video = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
 </script>

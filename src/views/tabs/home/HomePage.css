@@ -1,0 +1,6 @@
+.main-list ion-label .sub-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}

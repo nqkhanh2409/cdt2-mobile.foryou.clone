@@ -1,0 +1,14 @@
+.fab-fade-enter-active,
+.fab-fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.fab-fade-enter-from,
+.fab-fade-leave-to {
+  opacity: 0;
+  transform: translateX(20px) scale(0.9);
+}
+.fab-fade-enter-to,
+.fab-fade-leave-from {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}

@@ -1,7 +1,7 @@
 <template>
   <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <ion-header translucent>
-      <ion-toolbar color="primary">
+      <ion-toolbar class="header-page text-white">
         <ion-title>{{ title }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
@@ -19,9 +19,9 @@
     </ion-content>
 
     <ion-footer>
-      <ion-toolbar class="ion-padding">
-        <ion-button mode="ios" expand="block" @click="apply">Áp dụng</ion-button>
-        <ion-button mode="ios" expand="block" color="medium" @click="reset"> Khôi phục </ion-button>
+      <ion-toolbar class="ion-padding-bottom">
+        <ion-button mode="ios" expand="block" class="bg-primary" @click="apply">Áp dụng</ion-button>
+        <ion-button mode="ios" expand="block" class="bg-gray" @click="reset"> Khôi phục </ion-button>
       </ion-toolbar>
     </ion-footer>
   </ion-modal>

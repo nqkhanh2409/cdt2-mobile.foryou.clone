@@ -1,7 +1,7 @@
 <template>
   <ion-modal :is-open="isOpen" :initial-breakpoint="initialBreakpoint" :breakpoints="breakpoints" :expand-to-scroll="false" @didDismiss="closeModal">
     <!-- Content -->
-    <ion-content class="sheet-modal-container ion-padding">
+    <ion-content :class="[contentClass, 'sheet-modal-container']">
       <slot name="content"></slot>
     </ion-content>
 
@@ -22,6 +22,7 @@ defineProps({
   isOpen: { type: Boolean, required: true },
   initialBreakpoint: { type: Number, default: 0.5 },
   breakpoints: { type: Array as () => number[], default: () => [0, 0.25, 0.5, 0.75, 1] },
+  contentClass: { type: [String, Array, Object] },
 });
 
 const emit = defineEmits(["update:isOpen"]);

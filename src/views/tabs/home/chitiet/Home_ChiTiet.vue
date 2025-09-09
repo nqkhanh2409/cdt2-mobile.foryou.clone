@@ -84,7 +84,6 @@ import { ref } from "vue";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import Phong_ChiTiet from "./Phong_ChiTiet.vue";
-import "./ChiTiet.css";
 
 const props = defineProps<{
   isOpen: boolean;

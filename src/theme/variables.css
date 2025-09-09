@@ -24,6 +24,23 @@ ion-header ion-toolbar:first-of-type {
 .bg-primary-25 {
   background: color-mix(in oklab, var(--ion-color-primary) 25%, white);
 }
+
+.bg-success-gradient {
+  color: var(--ion-color-dark);
+  background-image: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);
+}
+.bg-danger-gradient {
+  color: var(--ion-color-dark);
+  background-image: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+}
+.bg-primary-gradient {
+  color: var(--ion-color-dark);
+  background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+}
+.bg-info-gradient {
+  color: var(--ion-color-dark);
+  background-image: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+}
 /* END Màu nền */
 
 .font-bold {
@@ -102,9 +119,30 @@ ion-header ion-toolbar:first-of-type {
   margin-top: 0;
   margin-bottom: 0;
   border-radius: 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 .main-list .stat-card {
   min-width: 80%; /* chiếm gần full màn hình */
   flex-shrink: 0;
+}
+
+.boxtq {
+  background: #f3f2f2;
+  color: dimgrey;
+  font-size: 0.8rem;
+  border-bottom: 1px solid silver;
+}
+
+.boxtq p {
+  margin: 2px;
+  font-size: 20px;
+  color: black;
+  font-weight: bold;
+}
+
+.header-page {
+  --background: #007bff;
+}
+
+.menu-list.tab-selected {
+  color: #007bff;
 }
