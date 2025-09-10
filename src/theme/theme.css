@@ -1,3 +1,77 @@
+:root {
+  --bg-primary: #0f9df7 !important;
+
+  --bg-xanh: linear-gradient(to bottom right, #d0f7da, #ffffff);
+
+  --bg-yellow: yellow !important;
+
+  --bg-success: #228b22 !important;
+
+  --bg-info: #3db9dc !important;
+
+  --bg-warning: #f1b53d !important;
+
+  --bg-danger: #fb7e6d !important;
+
+  --bg-purple: #9261c6 !important;
+
+  --bg-pink: #ff7aa3 !important;
+
+  --bg-dark: #2b3d51 !important;
+
+  --bg-gray: #6c757d !important;
+
+  --bg-default: #64b0f2 !important;
+
+  --bg-green: #075f35 !important;
+
+  --bg-teal: #009688 !important;
+
+  --text-do: #ff4444 !important;
+
+  --text-custom: #64b0f2;
+
+  --text-aqua: #4980b5 !important;
+
+  --text-grey: grey !important;
+
+  --text-silver: silver !important;
+
+  --text-primary: #0f9df7 !important;
+
+  --text-success: #28a745 !important;
+
+  --text-info: #3db9dc !important;
+
+  --text-warning: #f1b53d !important;
+
+  --text-danger: #ff5d48 !important;
+
+  --text-purple: #9728ef !important;
+
+  --text-pink: #fd06ff !important;
+
+  --text-dark: #2b3d51 !important;
+
+  --text-white: #ffffff !important;
+
+  --text-red: red !important;
+
+  --text-green: green !important;
+
+  --text-muted: #6c757d !important;
+
+  --text-black: black !important;
+
+  --text-xanh: #009900 !important;
+
+  --text-sang: #afb6bc !important;
+
+  --text-blue: blue !important;
+
+  --text-yellow: yellow !important;
+}
+
 .bg-transparent {
   background-color: transparent !important;
   border: none !important;
@@ -59,6 +133,7 @@
 .bg-default {
   background-color: #64b0f2 !important;
 }
+
 .bg-green {
   background-color: #075f35 !important;
 }
@@ -73,6 +148,34 @@
 
 .bg-gad2 {
   background-image: linear-gradient(to bottom right, #dbf9d6, #ffffff);
+}
+
+.bg-trangnhach {
+  background: silver;
+}
+
+.bg-chothue {
+  background-image: linear-gradient(to right, white, #daf9e0) !important;
+}
+
+.bg-baotra {
+  background-image: linear-gradient(to right, white, #f6deff) !important;
+}
+
+.bg-do {
+  background-image: linear-gradient(to right, white, #ffdede) !important;
+}
+
+.bg-giucho {
+  background-image: linear-gradient(to right, white, #d8ebfb) !important;
+}
+
+.bg-giu-thue-phong {
+  background-image: linear-gradient(to right, #83ff9f, #64b0f2) !important;
+}
+
+.bg-giutra {
+  background-image: linear-gradient(to right, #f7dfff, #d9ebfb) !important;
 }
 
 .text-do {
@@ -161,4 +264,107 @@
 
 .text-yellow {
   color: yellow !important;
+}
+
+.btn-bg-primary {
+  --background: #0f9df7 !important;
+}
+.btn-bg-xanh {
+  --background: linear-gradient(to bottom right, #d0f7da, #ffffff);
+}
+.btn-bg-yellow {
+  --background: yellow !important;
+}
+.btn-bg-success {
+  --background: #228b22 !important;
+}
+.btn-bg-info {
+  --background: #3db9dc !important;
+}
+.btn-bg-warning {
+  --background: #f1b53d !important;
+}
+.btn-bg-danger {
+  --background: #fb7e6d !important;
+}
+.btn-bg-purple {
+  --background: #9261c6 !important;
+}
+.btn-bg-pink {
+  --background: #ff7aa3 !important;
+}
+.btn-bg-dark {
+  --background: #2b3d51 !important;
+}
+.btn-bg-gray {
+  --background: #6c757d !important;
+}
+.btn-bg-default {
+  --background: #64b0f2 !important;
+}
+.btn-bg-green {
+  --background: #075f35 !important;
+}
+.btn-bg-teal {
+  --background: #009688 !important;
+}
+.btn-bg-gad {
+  background-image: linear-gradient(to bottom right, #17ab62, #ffffff);
+}
+.btn-bg-gad2 {
+  background-image: linear-gradient(to bottom right, #dbf9d6, #ffffff);
+}
+
+.font9 {
+  font-size: 9px !important;
+}
+
+.font10 {
+  font-size: 10px !important;
+}
+
+.font11 {
+  font-size: 11px !important;
+}
+
+.font12 {
+  font-size: 12px !important;
+}
+
+.font13 {
+  font-size: 13px !important;
+}
+
+.font14 {
+  font-size: 14px !important;
+}
+
+.font16 {
+  font-size: 16px !important;
+}
+.font18 {
+  font-size: 18px !important;
+}
+.font20 {
+  font-size: 20px !important;
+}
+
+.font25 {
+  font-size: 25px !important;
+}
+
+.font30 {
+  font-size: 30px !important;
+}
+
+.font40 {
+  font-size: 40px !important;
+}
+
+.font45 {
+  font-size: 45px !important;
+}
+
+.font50 {
+  font-size: 50px !important;
 }

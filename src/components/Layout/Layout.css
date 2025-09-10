@@ -25,6 +25,14 @@
   padding: 0;
 }
 
+.app-footer {
+  /* --background: var(--ion-color-light); */
+}
+
+.app-footer .menu-list.tab-selected {
+  color: #007bff;
+}
+
 .no-notification {
   height: 100%;
   display: flex;

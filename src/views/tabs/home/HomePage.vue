@@ -6,32 +6,27 @@
       <ion-list class="main-list">
         <!-- STATS -->
         <template v-for="(stat, index) in stats" :key="index">
-          <ion-text color="medium">
+          <ion-text class="text-grey">
             <h5>{{ stat.name }}</h5>
           </ion-text>
-          <ion-grid>
-            <ion-row>
-              <ion-col size="4" v-for="(item, index) in stat.data" :key="index">
-                <ion-card :class="['ion-text-center stat-card', item.classCard]">
-                  <ion-card-content>
-                    <span>{{ item.label }}</span>
-                    <p :class="item.classValue">{{ item.value }}</p>
-                  </ion-card-content>
-                </ion-card>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
+
+          <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
+            <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
+              <ion-card-content>
+                <span>{{ item.label }}</span>
+                <p :class="item.classValue">{{ item.value }}</p>
+              </ion-card-content>
+            </ion-card>
+          </div>
         </template>
 
         <!-- Danh sách nhà -->
-        <ion-text color="medium"><h5>Danh sách nhà</h5></ion-text>
+        <ion-text class="text-grey"><h5>Danh sách nhà</h5></ion-text>
         <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
           <ion-label>
             <ion-badge mode="ios" color="medium"> A{{ key }} </ion-badge>
             <ion-note>123 ABC, Phường XYZ, Gò Vấp, Hồ Chí Minh</ion-note>
           </ion-label>
-
-          <ion-icon color="warning" :icon="location" />
         </ion-item>
       </ion-list>
 
@@ -41,8 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonContent, IonGrid, IonRow, IonCol, IonCard, IonCardContent, IonText, IonList, IonItem, IonLabel, IonBadge, IonNote, IonIcon } from "@ionic/vue";
-import { location } from "ionicons/icons";
+import { IonPage, IonContent, IonCard, IonCardContent, IonText, IonList, IonItem, IonLabel, IonBadge, IonNote, IonIcon } from "@ionic/vue";
 import { ref } from "vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import Home_ChiTiet from "./chitiet/Home_ChiTiet.vue";

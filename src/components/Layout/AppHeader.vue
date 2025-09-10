@@ -1,15 +1,15 @@
 <template>
   <ion-header class="app-header">
-    <ion-toolbar class="main-toolbar header-page text-white">
-      <ion-title>{{ title }}</ion-title>
+    <ion-toolbar class="main-toolbar header-page">
+      <ion-title class="text-white">{{ title }}</ion-title>
       <ion-buttons slot="end">
         <ion-button class="button-badge-wrapper" @click="isNotificationModalOpen = true">
-          <ion-icon :icon="notifications" slot="icon-only" />
+          <ion-icon :icon="notifications" slot="icon-only" class="text-white" />
           <ion-badge mode="ios" color="danger">{{ notificationsList.length > 99 ? "99+" : notificationsList.length }}</ion-badge>
         </ion-button>
 
         <ion-button @click="openPopover($event)">
-          <ion-icon :icon="personCircle" slot="icon-only" />
+          <ion-icon :icon="personCircle" slot="icon-only" class="text-white" />
         </ion-button>
 
         <ion-popover mode="ios" :is-open="isPopoverOpen" :event="popoverEvent" :dismiss-on-select="true" @didDismiss="isPopoverOpen = false">

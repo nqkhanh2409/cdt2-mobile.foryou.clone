@@ -16,29 +16,22 @@
         <template v-if="segmentValue === 'Tình trạng'">
           <!-- STATS -->
           <template v-for="(stat, index) in stats" :key="index">
-            <ion-text color="medium">
+            <ion-text class="text-grey">
               <h5>{{ stat.name }}</h5>
             </ion-text>
-            <ion-grid>
-              <ion-row>
-                <ion-col size="4" v-for="(item, index) in stat.data" :key="index">
-                  <ion-card :color="item.color" class="ion-text-center stat-card">
-                    <ion-card-content>
-                      <ion-text color="light">
-                        <h1>
-                          <b>{{ item.value }}</b>
-                        </h1>
-                        <p>{{ item.label }}</p>
-                      </ion-text>
-                    </ion-card-content>
-                  </ion-card>
-                </ion-col>
-              </ion-row>
-            </ion-grid>
+
+            <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
+              <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
+                <ion-card-content>
+                  <span>{{ item.label }}</span>
+                  <p :class="item.classValue">{{ item.value }}</p>
+                </ion-card-content>
+              </ion-card>
+            </div>
           </template>
 
           <!-- Danh sách sản phẩm -->
-          <ion-text color="medium"><h5>Danh sách sản phẩm</h5></ion-text>
+          <ion-text class="text-grey"><h5>Danh sách sản phẩm</h5></ion-text>
           <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
             <ion-thumbnail slot="start">
               <img src="https://placehold.co/400" />
@@ -53,7 +46,10 @@
               <ion-note>12/05/2025</ion-note>
             </ion-label>
 
-            <ion-icon :icon="image" />
+            <ion-text>
+              <div class="text-grey font14">3.900.000</div>
+              <div class="text-grey font14">2.600.000</div>
+            </ion-text>
           </ion-item>
         </template>
 
@@ -78,8 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonCard, IonCardContent, IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonGrid, IonRow, IonCol, IonText, IonThumbnail } from "@ionic/vue";
-import { image } from "ionicons/icons";
+import { IonCard, IonCardContent, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail } from "@ionic/vue";
 import { ref } from "vue";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
@@ -100,11 +95,11 @@ const stats = {
   statusList: {
     name: "Tình trạng",
     data: [
-      { label: "Cho thuê", value: 48, color: "success" },
-      { label: "Hết HĐ", value: 23, color: "warning" },
-      { label: "Trống", value: 6, color: "danger" },
-      { label: "Báo trả", value: 0, color: "tertiary" },
-      { label: "Giữ chỗ", value: 1, color: "primary" },
+      { label: "Cho thuê", value: 48, classCard: "boxtq", classValue: "text-success" },
+      { label: "Hết HĐ", value: 23, classCard: "boxtq", classValue: "text-warning" },
+      { label: "Trống", value: 6, classCard: "boxtq", classValue: "text-danger" },
+      { label: "Báo trả", value: 0, classCard: "boxtq", classValue: "text-pink" },
+      { label: "Giữ chỗ", value: 1, classCard: "boxtq", classValue: "text-blue" },
     ],
   },
 };

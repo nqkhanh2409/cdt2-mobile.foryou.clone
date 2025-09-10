@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
     Keyboard: {
       resize: "native", // hoặc "body" nếu muốn toàn bộ body đẩy lên
       style: "light",
-      resizeOnFullScreen: true,
+      resizeOnFullScreen: false,
     },
   },
 };

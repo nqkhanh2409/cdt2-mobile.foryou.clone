@@ -1,12 +1,12 @@
 <template>
   <template v-for="(item, index) in 5" :key="index">
-    <ion-text color="medium">
+    <ion-text class="text-grey">
       <h5>Hóa đơn nhà {{ index + 1 }}</h5>
     </ion-text>
     <ion-item v-for="key in 3" button :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isChiTietHoaDonModalOpen = true">
       <ion-label>
         <strong>EH02</strong>
-        <ion-note>Đợt 2 </ion-note>
+        <ion-note>Đợt 2</ion-note>
       </ion-label>
 
       <ion-text> 3.734.000 </ion-text>
@@ -16,9 +16,9 @@
   <!-- Chi Tiết Hóa Đơn Modal -->
   <SheetModal v-model:isOpen="isChiTietHoaDonModalOpen" :initial-breakpoint="0.75" :breakpoints="[0, 0.75, 1]">
     <template #content>
-      <div class="ion-text-center ion-padding-bottom">
+      <div class="ion-text-center ion-padding-bottom text-blue">
         <h5>01/09/2025 - 30/09/2025</h5>
-        <ion-note>Đợt thanh toán: <span>1 (từ ngày 1-3)</span></ion-note>
+        <ion-note class="font-bold text-grey">Đợt thanh toán: <span class="text-blue">1 (từ ngày 1-3)</span></ion-note>
       </div>
 
       <ion-grid class="invoice-table">
@@ -32,16 +32,16 @@
 
         <!-- Nội dung -->
         <ion-row v-for="(item, i) in items" :key="i" class="table-row">
-          <ion-col size="4">{{ item.name }}</ion-col>
+          <ion-col size="4" :class="item.class">{{ item.name }}</ion-col>
           <ion-col size="1" class="ion-text-center">{{ item.qty }}</ion-col>
           <ion-col size="3" class="ion-text-right">{{ formatMoney(item.price) }}</ion-col>
-          <ion-col size="4" class="font-bold ion-text-right" :class="{ 'text-red-600': item.amount === 0 }">
+          <ion-col size="4" class="font-bold ion-text-right">
             {{ formatMoney(item.amount) }}
           </ion-col>
         </ion-row>
 
-        <ion-row class="bg-yellow-300">
-          <ion-col size="4">Tổng Tiền</ion-col>
+        <ion-row class="bg-yellow">
+          <ion-col size="4" class="font-bold">Tổng Tiền</ion-col>
           <ion-col size="1"></ion-col>
           <ion-col size="2"></ion-col>
           <ion-col size="5" class="font-bold ion-text-right">{{ formatMoney(2700000) }} </ion-col>
@@ -67,8 +67,8 @@ const items = [
   { name: "Xe", qty: "", price: 0, amount: 0 },
   { name: "Rác", qty: "", price: 0, amount: 0 },
   { name: "Khác", qty: "", price: 0, amount: 0 },
-  { name: "Phạt", qty: "", price: 0, amount: 0 },
-  { name: "Khuyến mãi", qty: "", price: 0, amount: 0 },
-  { name: "Dư nợ", qty: "", price: 0, amount: 0 },
+  { name: "Phạt", qty: "", price: 0, amount: 0, class: "text-pink" },
+  { name: "Khuyến mãi", qty: "", price: 0, amount: 0, class: "text-red" },
+  { name: "Dư nợ", qty: "", price: 0, amount: 0, class: "text-blue" },
 ];
 </script>

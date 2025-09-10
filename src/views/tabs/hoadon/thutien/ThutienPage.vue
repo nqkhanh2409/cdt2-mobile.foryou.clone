@@ -1,44 +1,48 @@
 <template>
   <!-- Tổng thu chi -->
-  <ion-card class="stat-card bg-success-gradient">
+  <ion-card class="bg-chothue stat-card">
     <ion-card-content class="ion-text-center">
-      <ion-icon :icon="cashOutline" size="large" color="success" />
+      <ion-icon :icon="logoUsd" size="large" class="text-green font45" />
 
-      <div class="ion-margin-bottom">
-        <span class="font-bold"> Đã thu: {{ formatMoney(total.collected) }} </span> <br />
-        <span class="font-bold"> Chưa thu: {{ formatMoney(total.pending) }} </span>
+      <div class="ion-display-flex ion-justify-content-between">
+        <div>
+          Đã thu: <span class="font-bold text-green font18">{{ formatMoney(total.collected) }}</span>
+        </div>
+        <div>
+          Chưa thu: <span class="font-bold text-red font18">{{ formatMoney(total.pending) }}</span>
+        </div>
       </div>
 
-      <ion-progress-bar :value="progress" color="success" />
+      <ion-progress-bar mode="ios" :value="progress" class="progress-bar" />
 
-      <div class="ion-margin-top">
-        <p>
-          Chủ đầu tư thu:
-          <span class="font-bold">{{ formatMoney(total.investor) }}</span>
-        </p>
-        <p>
-          ForYou (4U) thu:
-          <span class="font-bold">{{ formatMoney(total.foryou) }}</span>
-        </p>
+      <div class="ion-display-flex ion-justify-content-between">
+        <div>Chủ đầu tư thu:</div>
+        <div class="font-bold text-green font16">{{ formatMoney(total.investor) }}</div>
+      </div>
+
+      <div class="ion-display-flex ion-justify-content-between">
+        <div>ForYou (4U) thu:</div>
+        <div class="font-bold text-blue font16">{{ formatMoney(total.foryou) }}</div>
       </div>
     </ion-card-content>
   </ion-card>
 
   <!-- Chi tiết theo đợt -->
-  <ion-text color="medium"><h5>Chi tiết theo đợt</h5></ion-text>
+  <ion-text class="text-grey"><h5>Chi tiết theo đợt</h5></ion-text>
   <div class="scroll-container">
     <ion-card v-for="(batch, index) in batches" :key="index" color="light" class="stat-card">
       <ion-card-content>
-        <h2>
-          Đợt {{ index + 1 }}: <span class="font-bold">{{ batch.invoices }} Hóa đơn</span>
-        </h2>
+        <p>
+          <span class="font-bold text-grey font16">Đợt {{ index + 1 }}: {{ batch.invoices }}</span>
+          <span class="text-silver"> Hóa đơn</span>
+        </p>
         <p>
           Tổng tiền:
-          <span class="font-bold">{{ formatMoney(batch.total) }}</span>
+          <span class="font-bold text-black font16">{{ formatMoney(batch.total) }}</span>
         </p>
         <p>
           Tổng tiền đã thu:
-          <span class="font-bold">{{ formatMoney(batch.collected) }}</span>
+          <span class="font-bold text-green font16">{{ formatMoney(batch.collected) }}</span>
         </p>
       </ion-card-content>
     </ion-card>
@@ -46,23 +50,23 @@
 
   <!-- Hóa đơn theo nhà -->
   <template v-for="(item, index) in 5" :key="index">
-    <ion-text color="medium">
+    <ion-text class="text-grey">
       <h5>Hóa đơn nhà {{ index + 1 }}</h5>
     </ion-text>
     <ion-item v-for="key in 3" button :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'">
-      <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+      <ion-badge mode="ios" color="light"> EH | EH02 </ion-badge>
 
-      <ion-label>
+      <ion-label class="ion-padding-start">
         <strong>3.734.000</strong>
       </ion-label>
 
-      <ion-button mode="ios" size="small" color="danger" @click="isThanhToanModalOpen = true"> THANH TOÁN </ion-button>
+      <ion-button mode="ios" size="small" color="danger" @click="isThanhToanModalOpen = true"> Thanh toán </ion-button>
       <!-- <ion-chip color="success">
-                <ion-avatar>
-                  <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
-                </ion-avatar>
-                <ion-label color="success">3.734.000</ion-label>
-              </ion-chip> -->
+        <ion-avatar>
+          <img src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+        </ion-avatar>
+        <ion-label class="font-bold text-green">3.734.000</ion-label>
+      </ion-chip> -->
     </ion-item>
   </template>
 
@@ -70,33 +74,30 @@
   <SheetModal v-model:isOpen="isThanhToanModalOpen" contentClass="main-content ion-padding-top" :initial-breakpoint="1" :breakpoints="[0, 1]">
     <template #content>
       <div class="main-list">
-        <!-- Thông tin sản phẩm -->
-        <ion-card color="secondary" class="stat-card">
-          <ion-card-content>
-            <h2><b>Mã sản phẩm:</b> Phòng JA32</h2>
-            <h2><b>Tiền cần thu:</b> 3.379.000</h2>
-          </ion-card-content>
-        </ion-card>
+        <div class="form-section">
+          <!-- Thông tin sản phẩm -->
+          <p><span class="text-green">Mã sản phẩm:</span> <span class="font-bold">Phòng JA32</span></p>
+          <p><span class="text-green">Tiền cần thu:</span> <span class="font-bold">3.379.000</span></p>
 
-        <!-- Nhập số tiền -->
-        <ion-item mode="ios" lines="none" class="amount-box">
-          <ion-label position="stacked">Nhập số tiền thu được:</ion-label>
-          <ion-input inputmode="numeric" :value="formattedSoTienThuDuoc" @ionInput="onAmountInput" />
-        </ion-item>
+          <!-- Nhập số tiền -->
+          <ion-item mode="ios" lines="none" class="amount-box">
+            <ion-label position="stacked" class="font-bold text-green font18">Nhập số tiền thu được:</ion-label>
+            <ion-input inputmode="numeric" :value="formattedSoTienThuDuoc" @ionInput="onAmountInput" />
+          </ion-item>
 
-        <!-- Ghi chú -->
-        <ion-item mode="ios" lines="none" class="note-box">
-          <ion-label position="stacked">Ghi chú:</ion-label>
-          <ion-textarea v-model="note" placeholder="Nhập ghi chú..."></ion-textarea>
-        </ion-item>
+          <!-- Ghi chú -->
+          <ion-item mode="ios" lines="none" class="note-box">
+            <ion-label position="stacked" class="font-bold text-green font18">Ghi chú:</ion-label>
+            <ion-textarea v-model="note"></ion-textarea>
+          </ion-item>
 
-        <!-- Upload hình ảnh -->
-        <div class="upload-box">
-          <ion-icon :icon="cameraOutline" size="large" />
-          <p>Thêm hình ảnh sao kê hoặc thu tiền</p>
+          <!-- Upload hình ảnh -->
+          <div class="upload-box">
+            <ion-icon :icon="cameraOutline" size="large" />
+            <p>Thêm hình ảnh sao kê hoặc thu tiền</p>
+          </div>
         </div>
 
-        <!-- Thông báo lưu ý -->
         <ion-text color="danger" class="warning-box"> Lưu ý: nếu nhập sai không thể tự sửa. Phải liên hệ admin để cập nhật lại. </ion-text>
 
         <ion-checkbox label-placement="end" v-model="isChecked" @ion-change="validateCheckbox">Số tiền cần thu</ion-checkbox>
@@ -105,8 +106,8 @@
 
     <template #footer>
       <ion-footer class="ion-padding">
-        <ion-button mode="ios" expand="block" color="success" @click="handleThanhToan">
-          <ion-icon slot="start" :icon="cashOutline" />
+        <ion-button mode="ios" expand="block" class="btn-bg-success" @click="handleThanhToan">
+          <ion-icon slot="start" :icon="logoUsd" />
           Thanh toán
         </ion-button>
       </ion-footer>
@@ -134,7 +135,7 @@ import {
   CheckboxCustomEvent,
   InputCustomEvent,
 } from "@ionic/vue";
-import { cashOutline, cameraOutline } from "ionicons/icons";
+import { cameraOutline, logoUsd } from "ionicons/icons";
 import { computed, ref, watch } from "vue";
 import { formatMoney } from "@/utils/helper";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";

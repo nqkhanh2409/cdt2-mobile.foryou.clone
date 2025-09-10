@@ -6,62 +6,73 @@
       <ion-list class="main-list">
         <div class="scroll-container">
           <!-- TỔNG THU -->
-          <ion-card class="stat-card bg-success-gradient">
+          <ion-card class="stat-card stat-card-80 bg-chothue">
             <ion-card-content>
-              <h2>
-                Tổng Thu:
-                <span class="font-bold">{{ formatMoney(income.total) }}</span>
-              </h2>
-              <p>
-                - Chủ đầu tư thu: <span class="font-bold">{{ formatMoney(income.investor) }}</span>
-              </p>
-              <p>
-                - ForYou (4U) thu:
-                <span class="font-bold">{{ formatMoney(income.foryou) }}</span>
-              </p>
+              <div class="ion-display-flex ion-justify-content-between">
+                <div class="font-bold font16">Tổng Thu:</div>
+                <div class="font-bold text-green font16">{{ formatMoney(income.total) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>- Chủ đầu tư thu:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(income.investor) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>- ForYou (4U) thu:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(income.foryou) }}</div>
+              </div>
             </ion-card-content>
           </ion-card>
 
           <!-- TỔNG CHI -->
-          <ion-card class="stat-card bg-danger-gradient">
+          <ion-card class="stat-card stat-card-80 bg-do">
             <ion-card-content>
-              <h2>
-                Tổng Chi:
-                <span class="font-bold">{{ formatMoney(expense.total) }}</span>
-              </h2>
-              <p>
-                - Chủ đầu tư chi: <span class="font-bold">{{ formatMoney(expense.investor) }}</span>
-              </p>
-              <p>
-                - ForYou (4U) chi:
-                <span class="font-bold">{{ formatMoney(expense.foryou) }}</span>
-              </p>
+              <div class="ion-display-flex ion-justify-content-between">
+                <div class="font-bold font16">Tổng Chi:</div>
+                <div class="font-bold text-red font16">{{ formatMoney(expense.total) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>- Chủ đầu tư chi:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(expense.investor) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>- ForYou (4U) chi:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(expense.foryou) }}</div>
+              </div>
             </ion-card-content>
           </ion-card>
 
           <!-- ĐIỆN NƯỚC -->
-          <ion-card class="stat-card bg-primary-gradient">
+          <ion-card class="stat-card stat-card-80 bg-giucho">
             <ion-card-content>
-              <h2>
-                Tổng thu tiền điện:
-                <span class="font-bold">{{ formatMoney(utility.electric.total) }}</span>
-                <br />
-                Đóng tiền điện:
-                <span class="font-bold">{{ formatMoney(utility.electric.paid) }}</span>
-              </h2>
-              <h2 class="ion-padding-top">
-                Tổng thu tiền nước:
-                <span class="font-bold">{{ formatMoney(utility.water.total) }}</span>
-                <br />
-                Đóng tiền nước:
-                <span class="font-bold">{{ formatMoney(utility.water.paid) }}</span>
-              </h2>
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>Tổng thu tiền điện:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(utility.electric.total) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>Đóng tiền điện:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(utility.electric.paid) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between ion-padding-top">
+                <div>Tổng thu tiền nước:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(utility.water.total) }}</div>
+              </div>
+
+              <div class="ion-display-flex ion-justify-content-between">
+                <div>Đóng tiền nước:</div>
+                <div class="font-bold text-grey font14">{{ formatMoney(utility.water.paid) }}</div>
+              </div>
             </ion-card-content>
           </ion-card>
         </div>
 
         <!-- Chi tiết khoản thu -->
-        <ion-text color="success"><h5>Chi tiết khoản thu</h5></ion-text>
+        <ion-text class="text-green"><h5>Chi tiết khoản thu</h5></ion-text>
         <ion-item v-for="key in 3" :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'">
           <ion-thumbnail slot="start">
             <img src="https://placehold.co/400" />
@@ -77,7 +88,7 @@
         </ion-item>
 
         <!-- Chi tiết khoản chi -->
-        <ion-text color="danger"><h5>Chi tiết khoản chi</h5></ion-text>
+        <ion-text class="text-red"><h5>Chi tiết khoản chi</h5></ion-text>
         <ion-item v-for="key in 5" :key="key" :detail="false" :lines="key === 6 - 1 ? 'none' : 'full'">
           <ion-thumbnail slot="start">
             <img src="https://placehold.co/400" />

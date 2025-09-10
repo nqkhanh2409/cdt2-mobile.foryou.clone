@@ -30,8 +30,8 @@
           </ion-label>
 
           <div class="action-icons">
-            <ion-icon size="large" color="tertiary" :icon="play" @click="openGallery('video')" />
-            <ion-icon size="large" color="primary" :icon="imageIcon" @click="openGallery('image')" />
+            <ion-icon size="large" class="text-blue" :icon="play" @click="openGallery('video')" />
+            <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openGallery('image')" />
           </div>
         </ion-item>
       </ion-list>

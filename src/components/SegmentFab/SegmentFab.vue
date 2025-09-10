@@ -1,6 +1,6 @@
 <template>
   <div class="segment-wrapper">
-    <ion-segment :scrollable="true" mode="ios" class="segment" :value="modelValue" @ion-change="onChange">
+    <ion-segment scrollable mode="ios" class="segment" :value="modelValue" @ion-change="onChange">
       <ion-segment-button v-for="(option, index) in options" :key="index" :value="option.value">
         <ion-label>{{ option.label }}</ion-label>
       </ion-segment-button>

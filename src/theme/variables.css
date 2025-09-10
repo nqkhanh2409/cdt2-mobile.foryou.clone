@@ -1,14 +1,14 @@
 /* For information on how to create your own theme, please see:
 http://ionicframework.com/docs/theming/ */
 
-:root {
-  --ion-safe-area-top: calc(env(safe-area-inset-top) + 1rem);
-  --ion-safe-area-bottom: calc(env(safe-area-inset-bottom) + 1rem);
-}
+/* :root {
+  --ion-safe-area-top: calc(env(safe-area-inset-top) + 1.5rem);
+  --ion-safe-area-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
+} */
 
-:root.ios {
+/* :root.ios {
   --ion-safe-area-bottom: 2rem;
-}
+} */
 
 ion-header ion-toolbar:first-of-type {
   padding-top: var(--ion-safe-area-top, 0);
@@ -113,23 +113,46 @@ ion-header ion-toolbar:first-of-type {
 .scroll-container::-webkit-scrollbar {
   display: none; /* ẩn scrollbar */
 }
-.main-list .stat-card {
-  margin-inline-start: 0;
-  margin-inline-end: 0;
+
+.stat-container {
+  display: flex;
+  justify-content: space-between;
+  /* gap: 12px; */
+  padding-bottom: 12px;
+}
+
+.stat-card {
+  margin-inline-start: 2px;
+  margin-inline-end: 2px;
   margin-top: 0;
   margin-bottom: 0;
   border-radius: 16px;
-}
-.main-list .stat-card {
-  min-width: 80%; /* chiếm gần full màn hình */
   flex-shrink: 0;
+}
+.stat-card-20 {
+  min-width: 20%;
+}
+.stat-card-30 {
+  min-width: 30%;
+}
+.stat-card-40 {
+  min-width: 40%;
+}
+.stat-card-80 {
+  min-width: 80%;
 }
 
 .boxtq {
+  width: 100px;
   background: #f3f2f2;
   color: dimgrey;
   font-size: 0.8rem;
   border-bottom: 1px solid silver;
+}
+
+.boxtq span {
+  color: dimgrey;
+  font-size: 0.8rem;
 }
 
 .boxtq p {
@@ -141,8 +164,4 @@ ion-header ion-toolbar:first-of-type {
 
 .header-page {
   --background: #007bff;
-}
-
-.menu-list.tab-selected {
-  color: #007bff;
 }

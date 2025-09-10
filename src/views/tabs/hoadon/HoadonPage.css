@@ -9,13 +9,23 @@
   font-size: 14px;
 }
 
-.bg-yellow-300 {
-  background: #fef08a;
+.progress-bar {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  --background: var(--bg-danger);
+  --progress-background: var(--bg-success);
+}
+
+.form-section {
+  padding: 12px;
+  background-color: #d4edda;
+  border-radius: 8px;
 }
 
 .amount-box,
 .note-box {
   margin: 12px 0;
+  --background: transparent;
   --padding-start: 0;
   --inner-padding-end: 0;
 }
@@ -31,7 +41,7 @@
 }
 
 .note-box ion-textarea {
-  background: var(--ion-color-light);
+  background: white;
   padding: 0 0 0 10px;
   border-radius: 8px;
 }
@@ -42,13 +52,14 @@
   border: 2px dashed #ccc;
   border-radius: 8px;
   text-align: center;
+  background: white;
   cursor: pointer;
 }
 
 .warning-box {
   display: block;
   margin: 12px 0;
-  padding: 8px;
+  padding: 14px;
   background: #fce4e4;
   border-radius: 8px;
 }

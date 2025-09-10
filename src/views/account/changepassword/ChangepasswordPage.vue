@@ -2,27 +2,27 @@
   <BaseModal title="Đổi mật khẩu" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
     <template #content>
       <ion-list>
-        <ion-item>
+        <ion-item mode="ios" lines="none" class="old-password">
           <ion-label position="stacked">Mật khẩu cũ</ion-label>
           <ion-input v-model="form.oldPassword" type="password" placeholder="Nhập mật khẩu cũ" required></ion-input>
         </ion-item>
 
-        <ion-item>
+        <ion-item mode="ios" lines="none" class="new-password">
           <ion-label position="stacked">Mật khẩu mới</ion-label>
           <ion-input v-model="form.newPassword" type="password" placeholder="Nhập mật khẩu mới" required></ion-input>
         </ion-item>
 
-        <ion-item lines="none">
+        <ion-item mode="ios" lines="none" class="confirm-new-password">
           <ion-label position="stacked">Nhập lại mật khẩu mới</ion-label>
           <ion-input v-model="form.confirmPassword" type="password" placeholder="Nhập lại mật khẩu mới" required></ion-input>
         </ion-item>
+
+        <ion-text color="danger" v-if="errorMessage">
+          <p>{{ errorMessage }}</p>
+        </ion-text>
+
+        <ion-button mode="ios" expand="block" class="ion-margin-top btn-bg-primary" @click="handleSubmit"> Cập nhật </ion-button>
       </ion-list>
-
-      <ion-text color="danger" v-if="errorMessage">
-        <p class="mt-2">{{ errorMessage }}</p>
-      </ion-text>
-
-      <ion-button expand="block" class="mt-4" @click="handleSubmit"> Cập nhật </ion-button>
     </template>
   </BaseModal>
 </template>

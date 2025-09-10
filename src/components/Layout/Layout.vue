@@ -2,7 +2,7 @@
   <ion-page>
     <ion-tabs>
       <ion-router-outlet></ion-router-outlet>
-      <ion-tab-bar slot="bottom">
+      <ion-tab-bar slot="bottom" class="app-footer">
         <ion-tab-button tab="tab2" class="menu-list" href="/tabs/tab1">
           <ion-icon :icon="constructOutline" />
           <ion-label>Sự cố</ion-label>
