@@ -49,8 +49,8 @@ ion-header ion-toolbar:first-of-type {
 
 .main-content {
   /* --background: var(--ion-color-light-shade); */
-  --padding-start: 16px;
-  --padding-end: 16px;
+  /* --padding-start: 16px;
+  --padding-end: 16px; */
 }
 
 .main-list ion-thumbnail img {
@@ -67,6 +67,20 @@ ion-header ion-toolbar:first-of-type {
   -webkit-box-orient: vertical;
   line-height: 20px;
 }
+
+.main-list .section {
+  border-bottom: 8px solid var(--ion-color-light);
+}
+
+.main-list .section.section-last {
+  border-bottom: none;
+}
+
+.main-list .section .title {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
 /* 
 .form-container {
   --padding-top: 16px;

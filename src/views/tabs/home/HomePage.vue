@@ -5,29 +5,32 @@
     <ion-content fullscreen fixed-slot-placement="before" class="main-content">
       <ion-list class="main-list">
         <!-- STATS -->
-        <template v-for="(stat, index) in stats" :key="index">
-          <ion-text class="text-grey">
+        <div v-for="(stat, index) in stats" :key="index" class="section section-last">
+          <div class="title text-grey">
             <h5>{{ stat.name }}</h5>
-          </ion-text>
 
-          <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
-            <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
-              <ion-card-content>
-                <span>{{ item.label }}</span>
-                <p :class="item.classValue">{{ item.value }}</p>
-              </ion-card-content>
-            </ion-card>
+            <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
+              <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
+                <ion-card-content>
+                  <span>{{ item.label }}</span>
+                  <p :class="item.classValue">{{ item.value }}</p>
+                </ion-card-content>
+              </ion-card>
+            </div>
           </div>
-        </template>
+        </div>
 
         <!-- Danh sách nhà -->
-        <ion-text class="text-grey"><h5>Danh sách nhà</h5></ion-text>
-        <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
-          <ion-label>
-            <ion-badge mode="ios" color="medium"> A{{ key }} </ion-badge>
-            <ion-note>123 ABC, Phường XYZ, Gò Vấp, Hồ Chí Minh</ion-note>
-          </ion-label>
-        </ion-item>
+        <div class="section section-last">
+          <div class="title text-grey"><h5>Danh sách nhà</h5></div>
+
+          <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+            <ion-label>
+              <ion-badge mode="ios" color="medium"> A{{ key }} </ion-badge>
+              <ion-note>123 ABC, Phường XYZ, Gò Vấp, Hồ Chí Minh</ion-note>
+            </ion-label>
+          </ion-item>
+        </div>
       </ion-list>
 
       <Home_ChiTiet v-if="isDetailModalOpen" v-model:isOpen="isDetailModalOpen" />
@@ -36,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonContent, IonCard, IonCardContent, IonText, IonList, IonItem, IonLabel, IonBadge, IonNote, IonIcon } from "@ionic/vue";
+import { IonPage, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonBadge, IonNote } from "@ionic/vue";
 import { ref } from "vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import Home_ChiTiet from "./chitiet/Home_ChiTiet.vue";

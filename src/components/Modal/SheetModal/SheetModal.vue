@@ -1,12 +1,12 @@
 <template>
   <ion-modal :is-open="isOpen" :initial-breakpoint="initialBreakpoint" :breakpoints="breakpoints" :expand-to-scroll="false" @didDismiss="closeModal">
     <!-- Content -->
-    <ion-content :class="[contentClass, 'sheet-modal-container']">
+    <ion-content :class="[contentClass, 'sheet-modal-container ion-padding']">
       <slot name="content"></slot>
     </ion-content>
 
     <!-- Footer -->
-    <ion-footer v-if="$slots.footer">
+    <ion-footer v-if="$slots.footer" class="ion-padding">
       <ion-toolbar>
         <slot name="footer"></slot>
       </ion-toolbar>

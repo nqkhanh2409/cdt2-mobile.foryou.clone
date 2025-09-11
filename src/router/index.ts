@@ -45,11 +45,15 @@ const router = createRouter({
 });
 
 // Navigation guard
-// router.beforeEach((to) => {
-//   const auth = useAuthStore();
-//   if (to.path !== "/login" && !auth.isAuthenticated) {
-//     return "/login";
-//   }
-// });
+router.beforeEach((to) => {
+  const auth = useAuthStore();
+  if (to.path !== "/login" && !auth.isAuthenticated) {
+    return "/login";
+  }
+
+  if (to.path === "/login" && auth.isAuthenticated) {
+    return "/tabs";
+  }
+});
 
 export default router;

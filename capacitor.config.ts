@@ -6,8 +6,7 @@ const config: CapacitorConfig = {
   webDir: "dist",
   plugins: {
     Keyboard: {
-      resize: "native", // hoặc "body" nếu muốn toàn bộ body đẩy lên
-      style: "light",
+      resize: "body",
       resizeOnFullScreen: false,
     },
   },

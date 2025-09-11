@@ -15,57 +15,62 @@
       <ion-list class="main-list">
         <template v-if="segmentValue === 'Tình trạng'">
           <!-- STATS -->
-          <template v-for="(stat, index) in stats" :key="index">
-            <ion-text class="text-grey">
+          <div v-for="(stat, index) in stats" :key="index" class="section section-last">
+            <div class="title text-grey">
               <h5>{{ stat.name }}</h5>
-            </ion-text>
 
-            <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
-              <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
-                <ion-card-content>
-                  <span>{{ item.label }}</span>
-                  <p :class="item.classValue">{{ item.value }}</p>
-                </ion-card-content>
-              </ion-card>
+              <div :class="stat.name === 'Tình trạng' ? 'scroll-container' : 'stat-container'">
+                <ion-card v-for="(item, index) in stat.data" :key="index" :class="['ion-text-center stat-card', stat.name === 'Tình trạng' ? 'stat-card-20' : '', item.classCard]">
+                  <ion-card-content>
+                    <span>{{ item.label }}</span>
+                    <p :class="item.classValue">{{ item.value }}</p>
+                  </ion-card-content>
+                </ion-card>
+              </div>
             </div>
-          </template>
+          </div>
 
           <!-- Danh sách sản phẩm -->
-          <ion-text class="text-grey"><h5>Danh sách sản phẩm</h5></ion-text>
-          <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+          <div class="section section-last">
+            <div class="title text-grey"><h5>Danh sách sản phẩm</h5></div>
+
+            <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+              <ion-thumbnail slot="start">
+                <img src="https://placehold.co/400" />
+              </ion-thumbnail>
+
+              <ion-label>
+                <div class="sub-title">
+                  <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+                  <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
+                </div>
+                <strong>Nguyễn Văn A</strong>
+                <ion-note>12/05/2025</ion-note>
+              </ion-label>
+
+              <ion-text>
+                <div class="text-grey font14">3.900.000</div>
+                <div class="text-grey font14">2.600.000</div>
+              </ion-text>
+            </ion-item>
+          </div>
+        </template>
+
+        <template v-if="segmentValue === 'Tài sản'">
+          <ion-item v-for="key in 10" :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'">
             <ion-thumbnail slot="start">
               <img src="https://placehold.co/400" />
             </ion-thumbnail>
 
             <ion-label>
-              <div class="sub-title">
-                <ion-badge mode="ios" color="light"> EH02 </ion-badge>
-                <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
-              </div>
-              <strong>Nguyễn Văn A</strong>
-              <ion-note>12/05/2025</ion-note>
+              <ion-badge mode="ios" color="light"> EH02 </ion-badge>
+              <strong>Bàn ăn</strong>
+              <ion-note>19/08/2025</ion-note>
             </ion-label>
 
-            <ion-text>
-              <div class="text-grey font14">3.900.000</div>
-              <div class="text-grey font14">2.600.000</div>
-            </ion-text>
+            <ion-text color="medium"> 690.000 </ion-text>
           </ion-item>
         </template>
-
-        <ion-item v-if="segmentValue === 'Tài sản'" v-for="key in 10" :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'">
-          <ion-thumbnail slot="start">
-            <img src="https://placehold.co/400" />
-          </ion-thumbnail>
-
-          <ion-label>
-            <ion-badge mode="ios" color="light"> EH02 </ion-badge>
-            <strong>Bàn ăn</strong>
-            <ion-note>19/08/2025</ion-note>
-          </ion-label>
-
-          <ion-text color="medium"> 690.000 </ion-text>
-        </ion-item>
       </ion-list>
 
       <Phong_ChiTiet v-if="isDetailModalOpen" v-model:isOpen="isDetailModalOpen" />

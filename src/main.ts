@@ -37,7 +37,13 @@ import "./theme/variables.css";
 import "./theme/theme.css";
 
 const pinia = createPinia();
-const app = createApp(App).use(pinia).use(IonicVue).use(router);
+const app = createApp(App)
+  .use(pinia)
+  .use(IonicVue, {
+    scrollAssist: true, // tự động cuộn khi input được focus
+    inputShims: true, // fix bàn phím iOS
+  })
+  .use(router);
 
 router.isReady().then(() => {
   app.mount("#app");

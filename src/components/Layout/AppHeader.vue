@@ -47,10 +47,6 @@
             { value: 'Hệ thống', label: 'Hệ thống' },
             { value: 'Tin tức', label: 'Tin tức' },
             { value: 'Sự kiện', label: 'Sự kiện' },
-            { value: 'test 1', label: 'test 1' },
-            { value: 'test 2', label: 'test 2' },
-            { value: 'test 3', label: 'test 3' },
-            { value: 'test test test test test test', label: 'test test test test test test' },
           ]"
           @change="onSegmentChanged"
         />
@@ -124,19 +120,18 @@ import {
 } from "@ionic/vue";
 import { checkmark, notifications, trash, logOut, lockClosed, person, personCircle } from "ionicons/icons";
 import { onMounted, ref, watch } from "vue";
-import { useRouter } from "vue-router";
 
 import ChangepasswordPage from "@/views/account/changepassword/ChangepasswordPage.vue";
 import ProfilePage from "@/views/account/profile/ProfilePage.vue";
 import BaseModal from "../Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "../SegmentFab/SegmentFab.vue";
 import "./Layout.css";
+import { useAuthStore } from "@/stores/auth";
 
 defineProps({
   title: { type: String, default: "Tiêu đề" },
 });
 
-const router = useRouter();
 const date = new Date();
 
 const isProfileModalOpen = ref(false);
@@ -156,11 +151,9 @@ const alertButtons = [
   {
     text: "OK",
     cssClass: "alert-btn-ok",
-    handler: () => handleLogout(),
+    handler: () => useAuthStore().logout(),
   },
 ];
-
-const handleLogout = () => router.push("/login");
 
 const openPopover = (ev: MouseEvent) => {
   popoverEvent.value = ev; // gán event click

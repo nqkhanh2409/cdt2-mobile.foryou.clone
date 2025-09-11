@@ -1,6 +1,8 @@
 <template>
   <ion-page>
     <ion-content fullscreen class="login-content">
+      <Loading :is-open="auth.isLoading" />
+
       <div class="center-wrapper">
         <div class="header-wrapper">
           <div class="header-wave">
@@ -14,10 +16,10 @@
           <img src="/src/assets/images/waves.svg" width="100%" />
         </div>
 
-        <form class="login-form" @submit.prevent="handleLogin">
+        <form class="login-form" @submit.prevent="auth.login(phone, password)">
           <ion-item lines="full">
-            <ion-icon :icon="mailOutline" slot="start" />
-            <ion-input v-model="email" placeholder="Email" type="email" clear-input />
+            <ion-icon :icon="callOutline" slot="start" />
+            <ion-input v-model="phone" placeholder="Số điện thoại" type="number" clear-input />
           </ion-item>
 
           <ion-item lines="full">
@@ -25,45 +27,47 @@
             <ion-input v-model="password" placeholder="Mật khẩu" type="password" clear-input />
           </ion-item>
 
-          <ion-text v-if="errorMessage" color="danger" class="error-text">
-            <p>{{ errorMessage }}</p>
+          <ion-text v-if="auth.status.error" color="danger" class="error-text">
+            <p>{{ auth.status.error }}</p>
           </ion-text>
 
           <ion-button mode="ios" expand="block" type="submit">Đăng nhập</ion-button>
 
-          <ion-text class="forgot-password">Forgot Password</ion-text>
+          <ion-text class="forgot-password">Quên mật khẩu?</ion-text>
         </form>
       </div>
     </ion-content>
   </ion-page>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { Keyboard } from "@capacitor/keyboard";
 import { IonPage, IonContent, IonItem, IonInput, IonButton, IonText, IonIcon } from "@ionic/vue";
-import { mailOutline, lockClosedOutline } from "ionicons/icons";
-import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { callOutline, lockClosedOutline } from "ionicons/icons";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+
+import { useAuthStore } from "@/stores/auth";
+import Loading from "@/components/Loading/Loading.vue";
 import "./LoginPage.css";
 
-const router = useRouter();
-const email = ref("admin@example.com");
+const auth = useAuthStore();
+const phone = ref("");
 const password = ref("");
-const errorMessage = ref("");
 
-const handleLogin = () => {
-  if (!email.value || !password.value) {
-    errorMessage.value = "Vui lòng nhập đầy đủ email và mật khẩu.";
-    return;
-  }
+onMounted(() => {
+  Keyboard.addListener("keyboardWillShow", (info) => {
+    const offset = Math.min(info.keyboardHeight, 100);
+    document.body.style.setProperty("--keyboard-offset", offset + "px");
+    document.body.classList.add("keyboard-open");
+  });
 
-  if (email.value === "admin@example.com" && password.value === "123456") {
-    alert("Đăng nhập thành công!");
-    email.value = "";
-    password.value = "";
-    errorMessage.value = "";
-    router.push("/tabs");
-  } else {
-    errorMessage.value = "Email hoặc mật khẩu không đúng.";
-  }
-};
+  Keyboard.addListener("keyboardWillHide", () => {
+    document.body.style.removeProperty("--keyboard-offset");
+    document.body.classList.remove("keyboard-open");
+  });
+});
+
+onBeforeUnmount(() => {
+  Keyboard.removeAllListeners();
+});
 </script>

@@ -1,12 +1,12 @@
 <template>
   <ion-modal :is-open="isOpen" @didDismiss="closeModal">
     <!-- Header -->
-    <ion-header translucent>
-      <ion-toolbar class="main-toolbar header-page text-white">
-        <ion-title>{{ title }}</ion-title>
+    <ion-header class="app-header">
+      <ion-toolbar class="main-toolbar header-page">
+        <ion-title class="text-white">{{ title }}</ion-title>
         <ion-buttons slot="end">
           <ion-button @click="closeModal">
-            <ion-icon :icon="close" />
+            <ion-icon :icon="close" class="text-white" />
           </ion-button>
         </ion-buttons>
       </ion-toolbar>

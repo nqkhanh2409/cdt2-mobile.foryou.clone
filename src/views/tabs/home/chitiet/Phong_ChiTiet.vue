@@ -16,67 +16,75 @@
       <ion-list class="main-list">
         <template v-if="segmentValue === 'Tình trạng'">
           <!-- Hợp đồng -->
-          <ion-text class="text-grey"><h5>Hợp đồng</h5></ion-text>
-          <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
-            <ion-label>
-              <ion-badge mode="ios" class="bg-baotra text-grey"> 3.900.000 </ion-badge>
-              <ion-note>Đợt 1 (1-3)</ion-note>
-              <ion-note>NGÀY KÝ: 12/05/2025</ion-note>
-              <ion-note>HẾT HĐ: 04/06/2026</ion-note>
-            </ion-label>
+          <div class="section">
+            <div class="title text-grey"><h5>Hợp đồng</h5></div>
+            <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+              <ion-label>
+                <ion-badge mode="ios" class="bg-baotra text-grey"> 3.900.000 </ion-badge>
+                <ion-note>Đợt 1 (1-3)</ion-note>
+                <ion-note>NGÀY KÝ: 12/05/2025</ion-note>
+                <ion-note>HẾT HĐ: 04/06/2026</ion-note>
+              </ion-label>
 
-            <ion-icon :icon="image" />
-          </ion-item>
+              <ion-icon :icon="image" />
+            </ion-item>
+          </div>
 
           <!-- Thông tin khách thuê -->
-          <ion-text class="text-grey"><h5>Thông tin khách thuê</h5></ion-text>
-          <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
-            <ion-thumbnail slot="start">
-              <img src="https://placehold.co/400" />
-            </ion-thumbnail>
+          <div class="section">
+            <div class="title text-grey"><h5>Thông tin khách thuê</h5></div>
+            <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+              <ion-thumbnail slot="start">
+                <img src="https://placehold.co/400" />
+              </ion-thumbnail>
 
-            <ion-label>
-              <div class="sub-title">
-                <ion-badge mode="ios" color="light"> Nữ </ion-badge>
-                <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
-              </div>
-              <strong>Nguyễn Văn B</strong>
-              <ion-note>12/05/2025</ion-note>
-            </ion-label>
+              <ion-label>
+                <div class="sub-title">
+                  <ion-badge mode="ios" color="light"> Nữ </ion-badge>
+                  <ion-badge mode="ios" color="medium"> 0907594437 </ion-badge>
+                </div>
+                <strong>Nguyễn Văn B</strong>
+                <ion-note>12/05/2025</ion-note>
+              </ion-label>
 
-            <ion-icon :icon="image" />
-          </ion-item>
+              <ion-icon :icon="image" />
+            </ion-item>
+          </div>
 
           <!-- Danh sách hóa đơn -->
-          <ion-text class="text-grey"><h5>Danh sách hóa đơn</h5></ion-text>
-          <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
-            <ion-label>
-              <ion-badge mode="ios" color="medium"> Tháng {{ key }} </ion-badge>
-              <div>TỔNG TIỀN: <span class="font-bold">2.938.000</span></div>
-              <div>ĐÃ THANH TOÁN: <span class="font-bold text-success">2.938.000</span></div>
-              <div>DƯ NỢ: <span class="font-bold text-red">2.938.000</span></div>
-            </ion-label>
+          <div class="section section-last">
+            <div class="title text-grey"><h5>Danh sách hóa đơn</h5></div>
+            <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+              <ion-label>
+                <ion-badge mode="ios" color="medium"> Tháng {{ key }} </ion-badge>
+                <div>TỔNG TIỀN: <span class="font-bold">2.938.000</span></div>
+                <div>ĐÃ THANH TOÁN: <span class="font-bold text-success">2.938.000</span></div>
+                <div>DƯ NỢ: <span class="font-bold text-red">2.938.000</span></div>
+              </ion-label>
 
-            <ion-icon :icon="image" />
-          </ion-item>
+              <ion-icon :icon="image" />
+            </ion-item>
+          </div>
         </template>
 
         <template v-if="segmentValue === 'Đã đi'">
-          <ion-text class="text-grey"><h5>Danh sách hợp đồng</h5></ion-text>
-          <ion-item v-for="key in 3" :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
-            <ion-label>
-              <div class="sub-title">
-                <ion-badge mode="ios" color="medium"> 1{{ key }}/09/2024 </ion-badge>
-                <ion-badge mode="ios" color="light"> #23002557 </ion-badge>
-              </div>
-              <ion-badge mode="ios" class="bg-success"> Nhận đủ cọc </ion-badge>
-              <ion-note>THỜI GIAN Ở: 1 năm 5 tháng 13 ngày</ion-note>
-              <ion-note>NGÀY KÝ: 24/03/2024</ion-note>
-              <ion-note>HẾT HĐ: 24/03/2025</ion-note>
-            </ion-label>
+          <div class="section section-last">
+            <div class="title text-grey"><h5>Danh sách hợp đồng</h5></div>
+            <ion-item v-for="key in 3" :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+              <ion-label>
+                <div class="sub-title">
+                  <ion-badge mode="ios" color="medium"> 1{{ key }}/09/2024 </ion-badge>
+                  <ion-badge mode="ios" color="light"> #23002557 </ion-badge>
+                </div>
+                <ion-badge mode="ios" class="bg-success"> Nhận đủ cọc </ion-badge>
+                <ion-note>THỜI GIAN Ở: 1 năm 5 tháng 13 ngày</ion-note>
+                <ion-note>NGÀY KÝ: 24/03/2024</ion-note>
+                <ion-note>HẾT HĐ: 24/03/2025</ion-note>
+              </ion-label>
 
-            <ion-icon :icon="image" />
-          </ion-item>
+              <ion-icon :icon="image" />
+            </ion-item>
+          </div>
         </template>
 
         <template v-if="segmentValue === 'Tài sản'">

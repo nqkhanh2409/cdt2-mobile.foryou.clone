@@ -1,13 +1,19 @@
+/* Khi bàn phím bật, chừa chỗ bên dưới */
+body.keyboard-open .login-content {
+  padding-bottom: var(--keyboard-offset);
+}
+
 .login-content {
   --background: #e1eafb;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .center-wrapper {
-  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100%;
+  box-sizing: border-box;
 }
 
 .header-wrapper {

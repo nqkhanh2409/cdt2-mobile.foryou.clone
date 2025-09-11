@@ -3,28 +3,34 @@
     <template #content>
       <ion-item lines="full">
         <ion-label>
-          <ion-text>Tên: <strong>Đỗ Hoàng Nam</strong></ion-text>
+          <ion-text>
+            Tên: <strong>{{ auth.user?.full_name }}</strong>
+          </ion-text>
         </ion-label>
       </ion-item>
 
       <ion-item lines="none">
         <ion-label>
-          <ion-text>Số điện thoại: <strong>0976257246</strong></ion-text>
+          <ion-text>
+            Số điện thoại: <strong>{{ auth.user?.phone }}</strong>
+          </ion-text>
         </ion-label>
       </ion-item>
 
       <ion-list class="main-list">
-        <ion-text color="medium"><h5>Danh sách nhà</h5></ion-text>
-        <ion-item v-for="key in 4" button :key="key" :detail="false" :lines="key === 5 - 1 ? 'none' : 'full'">
-          <ion-label>
-            <div>
-              <ion-text>Nhà {{ key }}</ion-text>
-              <ion-badge mode="ios" color="light"> EH02 </ion-badge>
-            </div>
-          </ion-label>
+        <div class="section section-last">
+          <div class="title text-grey"><h5>Danh sách nhà</h5></div>
+          <ion-item v-for="(nha, key) in auth.user?.allNhaCDT" :key="key" :detail="false" :lines="key === auth.user?.allNhaCDT.length - 1 ? 'none' : 'full'">
+            <ion-label>
+              <div>
+                <ion-text>Nhà {{ key + 1 }}</ion-text>
+                <ion-badge mode="ios" color="light"> {{ nha.ten }} </ion-badge>
+              </div>
+            </ion-label>
 
-          <ion-text color="medium"> 19/08/2025 </ion-text>
-        </ion-item>
+            <ion-text color="medium"> {{ formatDate(nha.created_at) }} </ion-text>
+          </ion-item>
+        </div>
       </ion-list>
     </template>
   </BaseModal>
@@ -32,12 +38,16 @@
 
 <script setup lang="ts">
 import { IonLabel, IonBadge, IonList, IonItem, IonText } from "@ionic/vue";
+import { useAuthStore } from "@/stores/auth";
+import { formatDate } from "@/utils/helper";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import "./ProfilePage.css";
 
 const props = defineProps<{
   isOpen: boolean;
 }>();
+
+const auth = useAuthStore();
 
 const emit = defineEmits<{
   (e: "update:isOpen", value: boolean): void;

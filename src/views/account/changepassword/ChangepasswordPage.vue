@@ -1,7 +1,7 @@
 <template>
   <BaseModal title="Đổi mật khẩu" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
     <template #content>
-      <ion-list>
+      <ion-list class="main-list ion-padding">
         <ion-item mode="ios" lines="none" class="old-password">
           <ion-label position="stacked">Mật khẩu cũ</ion-label>
           <ion-input v-model="form.oldPassword" type="password" placeholder="Nhập mật khẩu cũ" required></ion-input>

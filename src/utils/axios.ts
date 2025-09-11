@@ -3,8 +3,8 @@ import { useAuthStore } from "@/stores/auth";
 
 // Tạo instance
 const api = axios.create({
-  baseURL: import.meta.env.BASE_URL,
-  timeout: 10000,
+  baseURL: import.meta.env.VITE_BASE_URL,
+  // timeout: 10000,
 });
 
 // Request interceptor

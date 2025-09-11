@@ -18,8 +18,8 @@
       </div>
     </ion-content>
 
-    <ion-footer>
-      <ion-toolbar class="ion-padding-bottom">
+    <ion-footer class="ion-padding">
+      <ion-toolbar>
         <ion-button mode="ios" expand="block" class="btn-bg-primary" @click="apply">Áp dụng</ion-button>
         <ion-button mode="ios" expand="block" class="btn-bg-gray" @click="reset"> Khôi phục </ion-button>
       </ion-toolbar>

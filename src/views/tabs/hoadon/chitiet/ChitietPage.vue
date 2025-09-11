@@ -1,8 +1,9 @@
 <template>
-  <template v-for="(item, index) in 5" :key="index">
-    <ion-text class="text-grey">
-      <h5>Hóa đơn nhà {{ index + 1 }}</h5>
-    </ion-text>
+  <div v-for="index in 5" :key="index" :class="['section', index === 6 - 1 ? 'section-last' : '']">
+    <div class="title text-grey">
+      <h5>Hóa đơn nhà {{ index }}</h5>
+    </div>
+
     <ion-item v-for="key in 3" button :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isChiTietHoaDonModalOpen = true">
       <ion-label>
         <strong>EH02</strong>
@@ -11,10 +12,10 @@
 
       <ion-text> 3.734.000 </ion-text>
     </ion-item>
-  </template>
+  </div>
 
   <!-- Chi Tiết Hóa Đơn Modal -->
-  <SheetModal v-model:isOpen="isChiTietHoaDonModalOpen" :initial-breakpoint="0.75" :breakpoints="[0, 0.75, 1]">
+  <SheetModal v-model:isOpen="isChiTietHoaDonModalOpen" :initial-breakpoint="1" :breakpoints="[0, 1]">
     <template #content>
       <div class="ion-text-center ion-padding-bottom text-blue">
         <h5>01/09/2025 - 30/09/2025</h5>
