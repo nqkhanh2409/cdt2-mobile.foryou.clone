@@ -1,12 +1,25 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import { useAuthStore } from "./auth";
 import api from "@/utils/axios";
 
+const prefix = "quan-ly-nha";
+
+const auth = useAuthStore();
+
 export const useNhaStore = defineStore("nha", () => {
-  const nhaList = ref([]);
+  const nhaList = ref<Record<string, any>[]>([]);
+  const statsList = ref<Record<string, any>>({});
+  const selectedNha = ref<Record<string, any>>({});
+  const nhaDetail = ref<Record<string, any>>({});
+  const statsDetail = ref<Record<string, any>>({});
+  const selectedPhong = ref<Record<string, any>>({});
+  const phongDetail = ref<Record<string, any>>({});
 
   const isLoading = ref({
     list: false,
+    detailNha: false,
+    detailPhong: false,
   });
 
   const status = ref<{
@@ -19,18 +32,28 @@ export const useNhaStore = defineStore("nha", () => {
 
   const setLoading = (type: keyof typeof isLoading.value) => (isLoading.value[type] = !isLoading.value[type]);
 
-  const getNhaList = async (phone: string, password: string) => {
+  const getListNha = async () => {
     resetAllStatus();
     setLoading("list");
 
     try {
-      const res = await api.post("/quanlynha", { phone, password });
+      const res = await api.post(`${prefix}/getListNha`, {
+        user_id: auth.user?.id,
+        id_loai_user: auth.user?.id_loai_user,
+        tab: "nha",
+        id_nha: "",
+      });
       console.log(res.data);
 
       if (!res.data.status) {
         status.value.error = res.data.message;
         return;
       }
+
+      const { countBaoTra, countChoThue, countGiuCho, countGiuong, countHetHD, countKhach, countMatBang, countNha, countPhong, countTrong, results } = res.data.data;
+
+      statsList.value = { countBaoTra, countChoThue, countGiuCho, countGiuong, countHetHD, countKhach, countMatBang, countNha, countPhong, countTrong };
+      nhaList.value = results.data;
     } catch (err) {
       console.error("Get All Nha failed:", err);
     } finally {
@@ -38,5 +61,60 @@ export const useNhaStore = defineStore("nha", () => {
     }
   };
 
-  return { nhaList, isLoading, status, getNhaList };
+  const getDetailNha = async (tab: string) => {
+    resetAllStatus();
+    setLoading("detailNha");
+
+    try {
+      const res = await api.post(`${prefix}/getDetailNha`, {
+        tab: tab,
+        id_nha: selectedNha.value.id,
+        user_id: auth.user?.id,
+      });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        status.value.error = res.data.message;
+        return;
+      }
+
+      const { countBaoTra, countChoThue, countGiuCho, countHetHD, countTrong, nha } = res.data;
+
+      statsDetail.value = { countBaoTra, countChoThue, countGiuCho, countHetHD, countTrong };
+      nhaDetail.value = nha;
+    } catch (err) {
+      console.error("Get Detail Nha failed:", err);
+    } finally {
+      setLoading("detailNha");
+    }
+  };
+
+  const getDetailPhong = async (tab: string) => {
+    resetAllStatus();
+    setLoading("detailPhong");
+
+    try {
+      const res = await api.post(`${prefix}/getDetailPhong`, {
+        tab: tab,
+        id_phong: selectedPhong.value.id,
+        user_id: auth.user?.id,
+      });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        status.value.error = res.data.message;
+        return;
+      }
+
+      const { phong } = res.data;
+
+      phongDetail.value = phong;
+    } catch (err) {
+      console.error("Get Detail Phong failed:", err);
+    } finally {
+      setLoading("detailPhong");
+    }
+  };
+
+  return { nhaList, statsList, selectedNha, nhaDetail, statsDetail, selectedPhong, phongDetail, isLoading, status, getListNha, getDetailNha, getDetailPhong };
 });

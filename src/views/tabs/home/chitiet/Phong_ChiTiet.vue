@@ -1,29 +1,36 @@
 <template>
-  <BaseModal title="Chi tiết phòng" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
+  <BaseModal :title="`Chi tiết phòng ${nha.selectedPhong.ten}`" contentClass="main-content" :isOpen="isOpen" @close="closeModal">
     <template #subToolbar>
       <SegmentFab
         v-model="segmentValue"
         :options="[
-          { value: 'Tình trạng', label: 'Tình trạng' },
-          { value: 'Đã đi', label: 'Đã đi' },
-          { value: 'Tài sản', label: 'Tài sản' },
+          { value: 'tinhtrang', label: 'Tình trạng' },
+          { value: 'dadi', label: 'Đã đi' },
+          { value: 'taisan', label: 'Tài sản' },
         ]"
         @change="onSegmentChanged"
       />
     </template>
 
     <template #content>
+      <Loading :is-open="nha.isLoading.detailPhong" />
+
       <ion-list class="main-list">
-        <template v-if="segmentValue === 'Tình trạng'">
+        <template v-if="segmentValue === 'tinhtrang'">
           <!-- Hợp đồng -->
           <div class="section">
             <div class="title text-grey"><h5>Hợp đồng</h5></div>
-            <ion-item v-for="key in 2" :key="key" :detail="false" :lines="key === 3 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+            <ion-item
+              v-for="(hopdong, key) in nha.phongDetail.all_hop_dong_cho_thue"
+              :key="key"
+              :detail="false"
+              :lines="key === nha.phongDetail.all_hop_dong_cho_thue.length - 1 ? 'none' : 'full'"
+            >
               <ion-label>
-                <ion-badge mode="ios" class="bg-baotra text-grey"> 3.900.000 </ion-badge>
-                <ion-note>Đợt 1 (1-3)</ion-note>
-                <ion-note>NGÀY KÝ: 12/05/2025</ion-note>
-                <ion-note>HẾT HĐ: 04/06/2026</ion-note>
+                <ion-badge mode="ios" class="bg-baotra text-grey"> {{ formatMoney(hopdong.tien_coc) }} </ion-badge>
+                <ion-note>{{ hopdong.thanh_toan === "1-3" ? "Đợt 1 (1-3)" : hopdong.thanh_toan === "11-13" ? "Đợt 2 (11-13)" : "Đợt 3 (21-23)" }}</ion-note>
+                <ion-note>NGÀY KÝ: {{ formatDate(hopdong.ngay_ky) }}</ion-note>
+                <ion-note>HẾT HĐ: {{ formatDate(hopdong.ngay_het_han) }}</ion-note>
               </ion-label>
 
               <ion-icon :icon="image" />
@@ -67,7 +74,7 @@
           </div>
         </template>
 
-        <template v-if="segmentValue === 'Đã đi'">
+        <template v-if="segmentValue === 'dadi'">
           <div class="section section-last">
             <div class="title text-grey"><h5>Danh sách hợp đồng</h5></div>
             <ion-item v-for="key in 3" :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
@@ -87,7 +94,7 @@
           </div>
         </template>
 
-        <template v-if="segmentValue === 'Tài sản'">
+        <template v-if="segmentValue === 'taisan'">
           <ion-item v-for="key in 10" :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
             <ion-thumbnail slot="start">
               <img src="https://placehold.co/400" />
@@ -110,9 +117,12 @@
 <script setup lang="ts">
 import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail } from "@ionic/vue";
 import { image } from "ionicons/icons";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import { useNhaStore } from "@/stores/nha";
+import { formatDate, formatMoney } from "@/utils/helper";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
+import Loading from "@/components/Loading/Loading.vue";
 
 const props = defineProps<{
   isOpen: boolean;
@@ -122,9 +132,14 @@ const emit = defineEmits<{
   (e: "update:isOpen", value: boolean): void;
 }>();
 
+const nha = useNhaStore();
 const isDetailModalOpen = ref(false);
-const segmentValue = ref("Tình trạng");
+const segmentValue = ref("tinhtrang");
 
 const closeModal = () => emit("update:isOpen", false);
 const onSegmentChanged = (value: string) => console.log("Segment changed:", value);
+
+onMounted(() => {
+  nha.getDetailPhong(segmentValue.value);
+});
 </script>

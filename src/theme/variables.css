@@ -47,6 +47,18 @@ ion-header ion-toolbar:first-of-type {
   font-weight: bold;
 }
 
+.capitalize-text {
+  text-transform: capitalize;
+}
+
+.uppercase-text {
+  text-transform: uppercase;
+}
+
+.lowercase-text {
+  text-transform: lowercase;
+}
+
 .main-content {
   /* --background: var(--ion-color-light-shade); */
   /* --padding-start: 16px;

@@ -1,5 +1,5 @@
 <template>
-  <ion-loading :is-open="isOpen" :message="message" :spinner="spinner" :css-class="cssClass" @didDismiss="$emit('update:isOpen', false)" />
+  <ion-loading mode="ios" :is-open="isOpen" :message="message" :spinner="spinner" :css-class="cssClass" @didDismiss="$emit('update:isOpen', false)" />
 </template>
 
 <script setup lang="ts">

@@ -3,6 +3,8 @@
     <app-header title="Quản lý nhà"> </app-header>
 
     <ion-content fullscreen fixed-slot-placement="before" class="main-content">
+      <Loading :is-open="nha.isLoading.list" />
+
       <ion-list class="main-list">
         <!-- STATS -->
         <div v-for="(stat, index) in stats" :key="index" class="section section-last">
@@ -24,10 +26,17 @@
         <div class="section section-last">
           <div class="title text-grey"><h5>Danh sách nhà</h5></div>
 
-          <ion-item v-for="key in 10" button :key="key" :detail="false" :lines="key === 11 - 1 ? 'none' : 'full'" @click="isDetailModalOpen = true">
+          <ion-item
+            v-for="(item, key) in nha.nhaList"
+            button
+            :key="key"
+            :detail="false"
+            :lines="key === nha.nhaList.length - 1 ? 'none' : 'full'"
+            @click="(isDetailModalOpen = true), (nha.selectedNha = item)"
+          >
             <ion-label>
-              <ion-badge mode="ios" color="medium"> A{{ key }} </ion-badge>
-              <ion-note>123 ABC, Phường XYZ, Gò Vấp, Hồ Chí Minh</ion-note>
+              <ion-badge mode="ios" color="medium"> {{ item.ten }} </ion-badge>
+              <ion-note>{{ item.dia_chi }}</ion-note>
             </ion-label>
           </ion-item>
         </div>
@@ -40,32 +49,45 @@
 
 <script setup lang="ts">
 import { IonPage, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonBadge, IonNote } from "@ionic/vue";
-import { ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
+import { useNhaStore } from "@/stores/nha";
+import Loading from "@/components/Loading/Loading.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import Home_ChiTiet from "./chitiet/Home_ChiTiet.vue";
 import "./HomePage.css";
 
+const nha = useNhaStore();
 const isDetailModalOpen = ref(false);
-
-const stats = {
-  summaryList: {
+const stats = computed(() => [
+  {
     name: "Sơ lược",
     data: [
-      { label: "Tổng nhà", value: 8, classCard: "boxtq", classValue: "" },
-      { label: "Sản phẩm", value: 55, classCard: "boxtq", classValue: "" },
-      { label: "Khách", value: 74, classCard: "boxtq", classValue: "" },
+      { label: "Tổng nhà", value: nha.statsList.countNha ?? 0, classCard: "boxtq", classValue: "" },
+      { label: "Sản phẩm", value: nha.statsList.countPhong ?? 0, classCard: "boxtq", classValue: "" },
+      { label: "Khách", value: nha.statsList.countKhach ?? 0, classCard: "boxtq", classValue: "" },
     ],
   },
-
-  statusList: {
+  {
     name: "Tình trạng",
     data: [
-      { label: "Cho thuê", value: 48, classCard: "boxtq", classValue: "text-success" },
-      { label: "Hết HĐ", value: 23, classCard: "boxtq", classValue: "text-warning" },
-      { label: "Trống", value: 6, classCard: "boxtq", classValue: "text-danger" },
-      { label: "Báo trả", value: 0, classCard: "boxtq", classValue: "text-pink" },
-      { label: "Giữ chỗ", value: 1, classCard: "boxtq", classValue: "text-blue" },
+      { label: "Cho thuê", value: nha.statsList.countChoThue ?? 0, classCard: "boxtq", classValue: "text-success" },
+      { label: "Hết HĐ", value: nha.statsList.countHetHD ?? 0, classCard: "boxtq", classValue: "text-warning" },
+      { label: "Trống", value: nha.statsList.countTrong ?? 0, classCard: "boxtq", classValue: "text-danger" },
+      { label: "Báo trả", value: nha.statsList.countBaoTra ?? 0, classCard: "boxtq", classValue: "text-pink" },
+      { label: "Giữ chỗ", value: nha.statsList.countGiuCho ?? 0, classCard: "boxtq", classValue: "text-blue" },
     ],
   },
-};
+]);
+
+onMounted(() => {
+  nha.getListNha();
+});
+
+watch(isDetailModalOpen, (isOpenModal) => {
+  if (!isOpenModal) {
+    nha.selectedNha = {};
+    nha.nhaDetail = {};
+    nha.statsDetail = {};
+  }
+});
 </script>

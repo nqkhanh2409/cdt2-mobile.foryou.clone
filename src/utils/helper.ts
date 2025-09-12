@@ -1,3 +1,5 @@
+export const BASE_URL = import.meta.env.VITE_IMAGES_URL;
+
 // Định dạng ngày dd/MM/yyyy
 export const formatDate = (iso?: string) => {
   if (!iso) return "";
