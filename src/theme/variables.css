@@ -93,6 +93,12 @@ ion-header ion-toolbar:first-of-type {
   padding-right: 10px;
 }
 
+.main-list ion-item .action-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* 
 .form-container {
   --padding-top: 16px;

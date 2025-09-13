@@ -106,9 +106,10 @@ export const useNhaStore = defineStore("nha", () => {
         return;
       }
 
-      const { phong } = res.data;
+      let { allHDDaChuyen, allHDDaDi, allTaiSan, allThang, phong } = res.data;
+      phong = { allHDDaChuyen, allHDDaDi, allTaiSan, allThang, ...phong };
 
-      phongDetail.value = phong;
+      phongDetail.value = { ...phong };
     } catch (err) {
       console.error("Get Detail Phong failed:", err);
     } finally {

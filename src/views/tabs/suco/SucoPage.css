@@ -29,9 +29,3 @@
   align-items: center;
   border-radius: 50%;
 }
-
-.main-list ion-item .action-icons {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}

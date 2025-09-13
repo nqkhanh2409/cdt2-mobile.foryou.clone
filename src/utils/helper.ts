@@ -10,5 +10,56 @@ export const formatDate = (iso?: string) => {
   });
 };
 
+// Trả về ngày (dd)
+export const getDay = (iso?: string) => {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit" });
+};
+
+// Trả về tháng (MM)
+export const getMonth = (iso?: string) => {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("vi-VN", { month: "2-digit" });
+};
+
+// Trả về năm (yyyy)
+export const getYear = (iso?: string) => {
+  if (!iso) return "";
+  return new Date(iso).toLocaleDateString("vi-VN", { year: "numeric" });
+};
+
+export const diffDates = (startIso: string, endIso: string) => {
+  const date1 = new Date(startIso);
+  const date2 = new Date(endIso);
+
+  // Nếu ngày bắt đầu trong quá khứ so với hiện tại
+  if (date1.getTime() < Date.now()) {
+    let years = date2.getFullYear() - date1.getFullYear();
+    let months = date2.getMonth() - date1.getMonth();
+    let days = date2.getDate() - date1.getDate();
+
+    // Điều chỉnh nếu ngày bị âm
+    if (days < 0) {
+      months -= 1;
+      // Lấy số ngày của tháng trước
+      const prevMonth = new Date(date2.getFullYear(), date2.getMonth(), 0).getDate();
+      days += prevMonth;
+    }
+
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    return {
+      years,
+      months,
+      days,
+    };
+  }
+
+  return null;
+};
+
 // Định dạng tiền tệ theo VNĐ
 export const formatMoney = (num: number) => num.toLocaleString("vi-VN");
