@@ -35,9 +35,18 @@
             @click="(isDetailModalOpen = true), (nha.selectedNha = item)"
           >
             <ion-label>
-              <ion-badge mode="ios" color="medium"> {{ item.ten }} </ion-badge>
+              <div class="sub-title">
+                <ion-badge mode="ios" color="medium"> {{ item.ten }} </ion-badge>
+                <ion-badge mode="ios" color="secondary"> {{ item.nhom }} </ion-badge>
+              </div>
               <ion-note>{{ item.dia_chi }}</ion-note>
             </ion-label>
+
+            <div class="action-icons">
+              <ion-button size="small" fill="outline" @click.stop="openLocation(item.vi_tri)">
+                <ion-icon slot="icon-only" :icon="location" />
+              </ion-button>
+            </div>
           </ion-item>
         </div>
       </ion-list>
@@ -48,8 +57,9 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonBadge, IonNote } from "@ionic/vue";
+import { IonPage, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonBadge, IonNote, IonButton, IonIcon } from "@ionic/vue";
 import { computed, onMounted, ref, watch } from "vue";
+import { location } from "ionicons/icons";
 import { useNhaStore } from "@/stores/nha";
 import Loading from "@/components/Loading/Loading.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
@@ -78,6 +88,11 @@ const stats = computed(() => [
     ],
   },
 ]);
+
+const openLocation = (url: string) => {
+  if (!url) return;
+  window.open(url, "_system"); // mở ngoài app
+};
 
 onMounted(() => {
   nha.getListNha();

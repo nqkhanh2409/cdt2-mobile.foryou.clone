@@ -45,15 +45,14 @@ const router = createRouter({
 });
 
 // Navigation guard
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   const auth = useAuthStore();
-  if (to.path !== "/login" && !auth.isAuthenticated) {
-    return "/login";
-  }
 
-  if (to.path === "/login" && auth.isAuthenticated) {
-    return "/tabs";
-  }
+  // Load user nếu chưa có (khi reload app)
+  if (auth.user === null) await auth.loadUserFromStorage();
+
+  if (to.path !== "/login" && !auth.isAuthenticated) return "/login";
+  if (to.path === "/login" && auth.isAuthenticated) return "/tabs";
 });
 
 export default router;

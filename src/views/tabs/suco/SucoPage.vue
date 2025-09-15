@@ -4,39 +4,86 @@
       <SegmentFab
         v-model="segmentValue"
         :options="[
-          { value: 'Mới', label: 'Mới' },
-          { value: 'Chờ xử lý', label: 'Chờ xử lý' },
-          { value: 'Lịch sử', label: 'Lịch sử' },
+          { value: 'moi', label: 'Mới' },
+          { value: 'dang', label: 'Chờ xử lý' },
+          { value: 'lich_su', label: 'Lịch sử' },
         ]"
         @change="onSegmentChanged"
       />
     </app-header>
 
     <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef">
-      <ion-list class="main-list">
-        <ion-item v-for="key in 15" :key="key" :detail="false" :lines="key === 16 - 1 ? 'none' : 'full'">
-          <ion-label>
-            <ion-badge mode="ios" color="medium"> JA | JA32 </ion-badge>
-            <strong>Mưa dột {{ key }}</strong>
-            <ion-note>19/08/2025</ion-note>
+      <Loading :is-open="suco.isLoading.list" />
 
-            <div v-if="segmentValue !== 'Mới'" class="avatar-group">
-              <ion-avatar v-for="(user, index) in limitedUsers(key)" :key="index" class="avatar">
-                <img :src="user.avatar" />
+      <ion-list class="main-list">
+        <ion-item v-for="(congviec, key) in suco.allCongViec" :key="key" :detail="false" :lines="key === suco.allCongViec.length - 1 ? 'none' : 'full'">
+          <ion-label>
+            <ion-badge mode="ios" color="medium"> {{ congviec.ten_nha }} | {{ congviec.ma_phong }} </ion-badge>
+            <strong>{{ congviec.mo_ta }}</strong>
+            <ion-note>{{ formatTime(congviec.created_at) + " " + formatDate(congviec.created_at) }}</ion-note>
+            <ion-note class="text-success">{{ formatTime(congviec.ngay_hoan_thanh) + " " + formatDate(congviec.ngay_hoan_thanh) }}</ion-note>
+
+            <div v-if="segmentValue !== 'moi'" class="avatar-group">
+              <ion-avatar v-for="(item, index) in limitedUsers(congviec.all_giao_cho)" :key="index" class="avatar">
+                <img v-if="item.user && item.user.avatar" :src="`${BASE_URL}/images/user/${item.user.avatar}`" />
+                <img v-else :src="`${BASE_URL}/template/img/avatar.png`" />
               </ion-avatar>
 
-              <div v-if="extraCount(key) > 0" class="avatar extra">+{{ extraCount(key) }}</div>
+              <!-- Hiển thị +N nếu dư -->
+              <div v-if="extraCount(congviec.all_giao_cho) > 0" class="avatar extra">+{{ extraCount(congviec.all_giao_cho) }}</div>
             </div>
           </ion-label>
 
           <div class="action-icons">
-            <ion-icon size="large" class="text-blue" :icon="play" @click="openGallery('video')" />
-            <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openGallery('image')" />
+            <ion-icon v-if="congviec.video || congviec.video_1" size="large" class="text-blue" :icon="play" @click="openViewClipModal(congviec.id)" />
+            <ion-icon v-if="congviec.all_hinh_anh.length" size="large" class="text-info" :icon="imageIcon" @click="openGallery($event, `congviec-${congviec.id}`)" />
           </div>
+
+          <div style="display: none">
+            <!-- Hình Ảnh -->
+            <template v-for="hinhAnh in congviec.all_hinh_anh">
+              <template v-if="!hinhAnh.delete_in_queue">
+                <a v-if="hinhAnh.id_file" data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}`">
+                  <img :src="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}=w320?authuser=0`" />
+                </a>
+                <a v-else-if="!hinhAnh.id_file && hinhAnh.link" data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="hinhAnh.link">
+                  <img :src="hinhAnh.link" />
+                </a>
+                <a v-else data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="`${BASE_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`">
+                  <img :src="`${BASE_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`" />
+                </a>
+              </template>
+            </template>
+
+            <!-- Video -->
+            <a v-if="congviec.video" data-type="video" :data-gallery="`congviec-video-${congviec.id}`" :href="`https://www.youtube.com/watch?v=${congviec.video}`">
+              <img :src="`https://img.youtube.com/vi/${congviec.video}/mqdefault.jpg`" />
+            </a>
+            <a v-if="congviec.video_1" data-type="video" :data-gallery="`congviec-video1-${congviec.id}`" :href="`https://www.youtube.com/watch?v=${congviec.video_1}`">
+              <img :src="`https://img.youtube.com/vi/${congviec.video_1}/mqdefault.jpg`" />
+            </a>
+          </div>
+
+          <SheetModal
+            contentClass="main-content"
+            :initial-breakpoint="0.25"
+            :breakpoints="[0, 0.25, 0.5]"
+            :isOpen="activeCongviecId === congviec.id"
+            @update:is-open="(val) => (activeCongviecId = val ? congviec.id : null)"
+          >
+            <template #content>
+              <ion-button v-if="congviec.video" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `congviec-video-${congviec.id}`)">
+                <ion-icon slot="start" :icon="play" /> Xem clip 1
+              </ion-button>
+              <ion-button v-if="congviec.video_1" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `congviec-video1-${congviec.id}`)">
+                <ion-icon slot="start" :icon="play" /> Xem clip 2
+              </ion-button>
+            </template>
+          </SheetModal>
         </ion-item>
       </ion-list>
 
-      <FilterFab v-if="segmentValue !== 'Mới'" :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
+      <FilterFab v-if="segmentValue !== 'moi'" :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
       <FilterModal
         title="Bộ lọc sự cố"
@@ -46,16 +93,14 @@
         @handleApply="handleApply"
       >
         <template #filters="{ tempFilter }">
-          <!-- Bộ lọc select -->
           <ion-item lines="none">
             <ion-select v-model="tempFilter.nha" label="Nhà">
               <ion-select-option value="">Tất cả</ion-select-option>
-              <ion-select-option v-for="(nha, index) in allNha" :key="index" :value="nha">{{ nha }}</ion-select-option>
+              <ion-select-option v-for="nha in suco.allNha" :key="nha.id" :value="nha.id">{{ nha.ten }}</ion-select-option>
             </ion-select>
           </ion-item>
 
-          <!-- Bộ lọc ngày -->
-          <template v-if="segmentValue === 'Lịch sử'">
+          <template v-if="segmentValue === 'lich_su'">
             <ion-item lines="none" @click="isTuNgayModalOpen = true">
               <ion-label>Từ ngày</ion-label>
               <ion-text>{{ formatDate(tempFilter.tu_ngay) }}</ion-text>
@@ -85,66 +130,68 @@
 </template>
 
 <script setup lang="ts">
-import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText } from "@ionic/vue";
+import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText, IonButton } from "@ionic/vue";
 import { funnelOutline, funnel, play, image as imageIcon } from "ionicons/icons";
-import { computed, ref } from "vue";
-import { formatDate } from "@/utils/helper";
-import GLightbox from "glightbox";
-import "glightbox/dist/css/glightbox.css";
+import { computed, onMounted, ref, watch } from "vue";
+import { BASE_URL, formatDate, formatTime } from "@/utils/helper";
 
+import { useSuCoStore } from "@/stores/suco";
+import { useGlightbox } from "@/components/Lightbox/Lightbox";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
+import Loading from "@/components/Loading/Loading.vue";
 import "./SucoPage.css";
 
-const openGallery = (type: string) => {
-  const lightbox = GLightbox({
-    elements: [
-      {
-        href: type === "image" ? (image as string) : (video as string),
-        type: type as string,
-      },
-    ] as any,
-  });
-
-  lightbox.open();
-};
-
-const limitedUsers = (key: number) => usersData.slice(0, maxVisible);
-const extraCount = (key: number) => (usersData.length > maxVisible ? usersData.length - maxVisible : 0);
+const { openGallery } = useGlightbox();
+const limitedUsers = (users: any[]) => users.slice(0, maxVisible);
+const extraCount = (users: any[]) => (users.length > maxVisible ? users.length - maxVisible : 0);
+const openViewClipModal = (id: number) => (activeCongviecId.value = id);
 const onSegmentChanged = (value: string) => {
-  // console.log("Segment changed:", filters.value);
+  console.log(filters.value[value as keyof typeof filters.value]);
+  filters.value = {
+    moi: { ...defaultFilters["moi"] },
+    dang: { ...defaultFilters["dang"] },
+    lich_su: { ...defaultFilters["lich_su"] },
+  };
+
+  suco.getListCongViec(value);
 };
 
 const handleApply = () => {
-  console.log(filters.value);
+  console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
+  if (segmentValue.value === "dang") suco.getListCongViec(segmentValue.value, filters.value[segmentValue.value].nha);
+  if (segmentValue.value === "lich_su")
+    suco.getListCongViec(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].tu_ngay, filters.value[segmentValue.value].den_ngay);
 };
 
 const defaultFilters = {
-  Mới: {},
-  "Chờ xử lý": {
+  moi: {},
+  dang: {
     nha: "",
   },
-  "Lịch sử": {
+  lich_su: {
     nha: "",
     tu_ngay: new Date().toISOString(),
     den_ngay: new Date().toISOString(),
   },
 };
-const allNha = ["N1", "N2", "N3"];
 
+const maxVisible = 8; // Hiển thị avatar tối đa
+const suco = useSuCoStore();
+const activeCongviecId = ref<number | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
-const segmentValue = ref<keyof typeof filters.value>("Mới");
+const segmentValue = ref<keyof typeof filters.value>("moi");
 const isTuNgayModalOpen = ref(false);
 const isDenNgayModalOpen = ref(false);
 
 const isFilterOpen = ref(false);
 const filters = ref({
-  Mới: { ...defaultFilters["Mới"] },
-  "Chờ xử lý": { ...defaultFilters["Chờ xử lý"] },
-  "Lịch sử": { ...defaultFilters["Lịch sử"] },
+  moi: { ...defaultFilters["moi"] },
+  dang: { ...defaultFilters["dang"] },
+  lich_su: { ...defaultFilters["lich_su"] },
 });
 
 const hasFilter = computed(() => {
@@ -154,12 +201,11 @@ const hasFilter = computed(() => {
   return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
 });
 
-const usersData = Array.from({ length: 10 }, (_, i) => ({
-  id: i,
-  avatar: "https://placehold.co/100x100",
-}));
+onMounted(() => {
+  suco.getListCongViec(segmentValue.value);
+});
 
-const maxVisible = 3; // Giới hạn hiển thị avatar, VD: 3 cái đầu
-const image = "https://placehold.co/600x400";
-const video = "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+watch(segmentValue, (newVal) => {
+  suco.allCongViec = [];
+});
 </script>

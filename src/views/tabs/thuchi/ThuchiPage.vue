@@ -3,7 +3,9 @@
     <app-header title="Thu chi"> </app-header>
 
     <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef">
-      <ion-list class="main-list">
+      <Loading :is-open="thuchi.isLoading.list" />
+
+      <ion-list v-if="filters.thu_chi.nha" class="main-list">
         <div class="section section-last">
           <div class="title">
             <div class="scroll-container">
@@ -112,6 +114,10 @@
         </div>
       </ion-list>
 
+      <template v-else>
+        <div>Bạn vui lòng chọn nhà</div>
+      </template>
+
       <FilterFab :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
       <FilterModal
@@ -130,7 +136,7 @@
           <ion-item lines="none">
             <ion-select v-model="tempFilter.nha" label="Nhà">
               <ion-select-option value="">Tất cả</ion-select-option>
-              <ion-select-option v-for="(nha, index) in allNha" :key="index" :value="nha">{{ nha }}</ion-select-option>
+              <ion-select-option v-for="nha in thuchi.allNha" :key="nha.id" :value="nha.id">{{ nha.ten }}</ion-select-option>
             </ion-select>
           </ion-item>
 
@@ -163,33 +169,39 @@ import {
   IonThumbnail,
 } from "@ionic/vue";
 import { funnelOutline, funnel } from "ionicons/icons";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { formatDate, formatMoney } from "@/utils/helper";
 
+import { useThuChiStore } from "@/stores/thuchi";
 import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
+import Loading from "@/components/Loading/Loading.vue";
 import "./ThuchiPage.css";
 
 const handleApply = () => {
-  console.log(filters.value);
+  console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
+  thuchi.getThuChi(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].thoi_gian);
 };
+
+const today = new Date();
+today.setMonth(today.getMonth() - 2);
 
 const defaultFilters = {
-  Mới: {
+  thu_chi: {
     nha: "",
-    thoi_gian: new Date().toISOString(),
+    thoi_gian: today.toISOString(),
   },
 };
-const allNha = ["N1", "N2", "N3"];
 
+const thuchi = useThuChiStore();
 const contentRef = ref<HTMLElement | null>(null);
-const segmentValue = ref<keyof typeof filters.value>("Mới");
+const segmentValue = ref<keyof typeof filters.value>("thu_chi");
 const isThoiGianModalOpen = ref(false);
 const isFilterOpen = ref(false);
 const filters = ref({
-  Mới: { ...defaultFilters["Mới"] },
+  thu_chi: { ...defaultFilters["thu_chi"] },
 });
 
 const hasFilter = computed(() => {
@@ -215,4 +227,8 @@ const utility = {
   electric: { total: 840000, paid: 993055 },
   water: { total: 686000, paid: 294586 },
 };
+
+onMounted(() => {
+  thuchi.getThuChi(segmentValue.value, "", today.toISOString());
+});
 </script>

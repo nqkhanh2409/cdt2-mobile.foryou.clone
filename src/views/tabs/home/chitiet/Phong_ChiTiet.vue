@@ -45,16 +45,67 @@
                 </ion-label>
 
                 <div class="action-icons">
-                  <ion-icon size="large" class="text-blue" :icon="play" @click="openGallery($event, `hopdong-${hopdong.id}`)" />
+                  <ion-icon size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
+                  <ion-icon size="large" class="text-info" :icon="imageIcon" @click="" />
                 </div>
 
                 <div style="display: none">
-                  <template v-if="hopdong.video_checkin">
-                    <a :data-gallery="`hopdong-${hopdong.id}`" :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin}`" data-type="video">
-                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin}/mqdefault.jpg`" />
-                    </a>
-                  </template>
+                  <a
+                    v-if="hopdong.video_checkin"
+                    data-type="video"
+                    :data-gallery="`hopdong-checkin1-${hopdong.id}`"
+                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin}`"
+                  >
+                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin}/mqdefault.jpg`" />
+                  </a>
+                  <a
+                    v-if="hopdong.video_checkin_2"
+                    data-type="video"
+                    :data-gallery="`hopdong-checkin2-${hopdong.id}`"
+                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin_2}`"
+                  >
+                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin_2}/mqdefault.jpg`" />
+                  </a>
+                  <a
+                    v-if="hopdong.video_checkout"
+                    data-type="video"
+                    :data-gallery="`hopdong-checkout1-${hopdong.id}`"
+                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
+                  >
+                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
+                  </a>
+                  <a
+                    v-if="hopdong.video_checkout_2"
+                    data-type="video"
+                    :data-gallery="`hopdong-checkout2-${hopdong.id}`"
+                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
+                  >
+                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
+                  </a>
                 </div>
+
+                <SheetModal
+                  contentClass="main-content"
+                  :initial-breakpoint="0.25"
+                  :breakpoints="[0, 0.25, 0.5]"
+                  :isOpen="activeHopdongId === hopdong.id"
+                  @update:is-open="(val) => (activeHopdongId = val ? hopdong.id : null)"
+                >
+                  <template #content>
+                    <ion-button v-if="hopdong.video_checkin" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin1-${hopdong.id}`)">
+                      <ion-icon slot="start" :icon="play" /> Xem clip checkin 1
+                    </ion-button>
+                    <ion-button v-if="hopdong.video_checkin_2" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin2-${hopdong.id}`)">
+                      <ion-icon slot="start" :icon="play" /> Xem clip checkin 2
+                    </ion-button>
+                    <ion-button v-if="hopdong.video_checkout" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout1-${hopdong.id}`)">
+                      <ion-icon slot="start" :icon="play" /> Xem clip checkout 1
+                    </ion-button>
+                    <ion-button v-if="hopdong.video_checkout_2" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout2-${hopdong.id}`)">
+                      <ion-icon slot="start" :icon="play" /> Xem clip checkout 2
+                    </ion-button>
+                  </template>
+                </SheetModal>
               </ion-item>
             </div>
 
@@ -84,15 +135,15 @@
                         <div class="text-grey font13">{{ formatDate(khach.ngay_sinh) }}</div>
                       </ion-label>
 
-                      <ion-icon :icon="imageIcon" @click="openGallery($event, `khachthue-${khach.id}`)" />
+                      <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openGallery($event, `khachthue-${khach.id}`)" />
                     </template>
 
                     <div style="display: none">
-                      <template v-for="hinhAnh in khach.all_hinh_anh" :key="hinhAnh.id_file || hinhAnh.name">
-                        <a v-if="hinhAnh.id_file" :data-gallery="`khachthue-${khach.id}`" data-type="image" :href="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}`">
+                      <template v-for="hinhAnh in khach.all_hinh_anh">
+                        <a v-if="hinhAnh.id_file" data-type="image" :data-gallery="`khachthue-${khach.id}`" :href="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}`">
                           <img :src="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}=w320?authuser=0`" />
                         </a>
-                        <a v-else :data-gallery="`khachthue-${khach.id}`" data-type="image" :href="`${BASE_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`">
+                        <a v-else data-type="image" :data-gallery="`khachthue-${khach.id}`" :href="`${BASE_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`">
                           <img :src="`${BASE_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`" />
                         </a>
                       </template>
@@ -136,16 +187,55 @@
             <ion-item v-for="(hopdong, key) in nha.phongDetail.allHDDaDi" :key="key" :detail="false" :lines="key === nha.phongDetail.allHDDaDi.length - 1 ? 'none' : 'full'">
               <ion-label>
                 <div class="sub-title">
-                  <ion-badge mode="ios" color="medium"> {{ hopdong.ngay_thanh_ly ? formatDate(hopdong.ngay_thanh_ly) : "Ngày chưa xác định" }} </ion-badge>
+                  <ion-badge mode="ios" color="medium"> {{ hopdong.ngay_thanh_ly ? formatDate(hopdong.ngay_thanh_ly) : "ngày chưa xác định" }} </ion-badge>
                   <ion-badge mode="ios" color="light"> #{{ hopdong.ma_hop_dong }} </ion-badge>
                 </div>
                 <ion-badge mode="ios" color="secondary"> {{ hopdong.bao_tra ? hopdong.bao_tra.type : "Chưa xác định" }} </ion-badge>
-                <ion-note>THỜI GIAN Ở: {{ formatDiffDates(hopdong.ngay_ky, hopdong.ngay_thanh_ly) }}</ion-note>
+                <ion-note>THỜI GIAN Ở: {{ hopdong.ngay_ky && hopdong.ngay_thanh_ly ? formatDiffDates(hopdong.ngay_ky, hopdong.ngay_thanh_ly) : "Chưa xác định" }}</ion-note>
                 <ion-note>NGÀY KÝ: {{ hopdong.ngay_ky ? formatDate(hopdong.ngay_ky) : "chưa xác định" }}</ion-note>
                 <ion-note>HẾT HĐ: {{ hopdong.ngay_het_han ? formatDate(hopdong.ngay_het_han) : "chưa xác định" }}</ion-note>
               </ion-label>
 
-              <ion-icon :icon="imageIcon" />
+              <div class="action-icons">
+                <ion-icon v-if="hopdong.video_checkout || hopdong.video_checkout_2" size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
+                <ion-icon size="large" class="text-info" :icon="imageIcon" @click="" />
+              </div>
+
+              <div style="display: none">
+                <a
+                  v-if="hopdong.video_checkout"
+                  data-type="video"
+                  :data-gallery="`hopdong-checkout1-${hopdong.id}`"
+                  :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
+                >
+                  <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
+                </a>
+                <a
+                  v-if="hopdong.video_checkout_2"
+                  data-type="video"
+                  :data-gallery="`hopdong-checkout2-${hopdong.id}`"
+                  :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
+                >
+                  <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
+                </a>
+              </div>
+
+              <SheetModal
+                contentClass="main-content"
+                :initial-breakpoint="0.25"
+                :breakpoints="[0, 0.25, 0.5]"
+                :isOpen="activeHopdongId === hopdong.id"
+                @update:is-open="(val) => (activeHopdongId = val ? hopdong.id : null)"
+              >
+                <template #content>
+                  <ion-button v-if="hopdong.video_checkout" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout1-${hopdong.id}`)">
+                    <ion-icon slot="start" :icon="play" /> Xem clip checkout 1
+                  </ion-button>
+                  <ion-button v-if="hopdong.video_checkout_2" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout2-${hopdong.id}`)">
+                    <ion-icon slot="start" :icon="play" /> Xem clip checkout 2
+                  </ion-button>
+                </template>
+              </SheetModal>
             </ion-item>
           </div>
         </template>
@@ -171,15 +261,15 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
-import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail } from "@ionic/vue";
+import { onMounted, ref, watch } from "vue";
+import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail, IonButton } from "@ionic/vue";
 import { image as imageIcon, key, play } from "ionicons/icons";
-import GLightbox from "glightbox";
-import "glightbox/dist/css/glightbox.css";
 
 import { BASE_URL, diffDates, formatDate, formatMoney } from "@/utils/helper";
 import { useNhaStore } from "@/stores/nha";
+import { useGlightbox } from "@/components/Lightbox/Lightbox";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
+import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import Loading from "@/components/Loading/Loading.vue";
 
@@ -192,25 +282,12 @@ const emit = defineEmits<{
 }>();
 
 const nha = useNhaStore();
-const isDetailModalOpen = ref(false);
+const activeHopdongId = ref<number | null>(null);
 const segmentValue = ref("tinhtrang");
-const lightboxes = ref<Record<string, any>>({});
 
-const openGallery = (event: Event, key: string) => {
-  event.preventDefault();
-
-  if (!lightboxes.value[key]) {
-    lightboxes.value[key] = GLightbox({
-      selector: `a[data-gallery="${key}"]`,
-      loop: true,
-      touchNavigation: true,
-    });
-  }
-
-  lightboxes.value[key].open();
-};
-
+const { openGallery } = useGlightbox();
 const closeModal = () => emit("update:isOpen", false);
+const openViewClipModal = (id: number) => (activeHopdongId.value = id);
 const onSegmentChanged = (value: string) => nha.getDetailPhong(value);
 const formatDiffDates = (startIso: string, endIso: string) => {
   const result = diffDates(startIso, endIso);
@@ -221,4 +298,6 @@ const formatDiffDates = (startIso: string, endIso: string) => {
 onMounted(() => {
   nha.getDetailPhong(segmentValue.value);
 });
+
+// watch(() => {})
 </script>

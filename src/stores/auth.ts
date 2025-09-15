@@ -1,10 +1,11 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
+import { Preferences } from "@capacitor/preferences";
 import api from "@/utils/axios";
 import router from "@/router";
 
 export const useAuthStore = defineStore("auth", () => {
-  const user = ref<Record<string, any> | null>(JSON.parse(localStorage.getItem("user") as string));
+  const user = ref<Record<string, any> | null>(null);
 
   const isLoading = ref(false);
 
@@ -19,6 +20,11 @@ export const useAuthStore = defineStore("auth", () => {
   const resetAllStatus = () => (status.value = { info: null, success: null, error: null });
 
   const setLoading = () => (isLoading.value = !isLoading.value);
+
+  const loadUserFromStorage = async () => {
+    const stored = await Preferences.get({ key: "user" });
+    if (stored.value) user.value = JSON.parse(stored.value);
+  };
 
   const login = async (phone: string, password: string) => {
     resetAllStatus();
@@ -40,7 +46,7 @@ export const useAuthStore = defineStore("auth", () => {
       }
 
       user.value = { ...res.data.data.user };
-      localStorage.setItem("user", JSON.stringify(user.value));
+      await Preferences.set({ key: "user", value: JSON.stringify(user.value) });
       router.push("/tabs");
     } catch (err) {
       console.error("Login failed:", err);
@@ -49,11 +55,11 @@ export const useAuthStore = defineStore("auth", () => {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     user.value = null;
-    localStorage.removeItem("user");
+    await Preferences.remove({ key: "user" });
     router.push("/login");
   };
 
-  return { user, isLoading, isAuthenticated, status, login, logout };
+  return { user, isLoading, isAuthenticated, status, loadUserFromStorage, login, logout };
 });
