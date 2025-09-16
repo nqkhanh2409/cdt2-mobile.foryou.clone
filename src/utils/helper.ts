@@ -1,4 +1,5 @@
-export const BASE_URL = import.meta.env.VITE_IMAGES_URL;
+export const AD_IMAGES_URL = import.meta.env.VITE_AD_IMAGES_URL;
+export const FORYOU_IMAGES_URL = import.meta.env.VITE_FORYOU_IMAGES_URL;
 
 // Định dạng ngày dd/MM/yyyy
 export const formatDate = (iso?: string) => {
@@ -82,5 +83,11 @@ export const diffDates = (startIso: string, endIso: string) => {
   return null;
 };
 
-// Định dạng tiền tệ theo VNĐ
-export const formatMoney = (num: number) => num.toLocaleString("vi-VN");
+// Định dạng tiền VNĐ, bỏ phần thập phân
+export const formatMoney = (num: number) => {
+  if (isNaN(num)) return "0";
+  return num.toLocaleString("vi-VN", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  });
+};

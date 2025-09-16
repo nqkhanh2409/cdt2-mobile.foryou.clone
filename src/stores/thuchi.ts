@@ -9,7 +9,7 @@ const prefix = "doi-soat";
 const auth = useAuthStore();
 
 export const useThuChiStore = defineStore("thuchi", () => {
-  const allData = ref<Record<string, any>[]>([]);
+  const allData = ref<Record<string, any>>({});
   const allNha = ref<Record<string, any>[]>([]);
   const nha = ref<Record<string, any>>({});
 
@@ -46,8 +46,9 @@ export const useThuChiStore = defineStore("thuchi", () => {
         return;
       }
 
-      nha.value = res.data.data.nha;
+      allData.value = res.data.data.allData;
       allNha.value = res.data.data.allNha;
+      nha.value = res.data.data.nha;
     } catch (err) {
       console.error("Get All Thu Chi failed:", err);
     } finally {

@@ -25,8 +25,8 @@
 
             <div v-if="segmentValue !== 'moi'" class="avatar-group">
               <ion-avatar v-for="(item, index) in limitedUsers(congviec.all_giao_cho)" :key="index" class="avatar">
-                <img v-if="item.user && item.user.avatar" :src="`${BASE_URL}/images/user/${item.user.avatar}`" />
-                <img v-else :src="`${BASE_URL}/template/img/avatar.png`" />
+                <img v-if="item.user && item.user.avatar" :src="`${AD_IMAGES_URL}/images/user/${item.user.avatar}`" />
+                <img v-else :src="`${AD_IMAGES_URL}/template/img/avatar.png`" />
               </ion-avatar>
 
               <!-- Hiển thị +N nếu dư -->
@@ -49,8 +49,8 @@
                 <a v-else-if="!hinhAnh.id_file && hinhAnh.link" data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="hinhAnh.link">
                   <img :src="hinhAnh.link" />
                 </a>
-                <a v-else data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="`${BASE_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`">
-                  <img :src="`${BASE_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`" />
+                <a v-else data-type="image" :data-gallery="`congviec-${congviec.id}`" :href="`${AD_IMAGES_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`">
+                  <img :src="`${AD_IMAGES_URL}/images/congviec3/${congviec.id}/${hinhAnh.name}`" />
                 </a>
               </template>
             </template>
@@ -133,7 +133,7 @@
 import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText, IonButton } from "@ionic/vue";
 import { funnelOutline, funnel, play, image as imageIcon } from "ionicons/icons";
 import { computed, onMounted, ref, watch } from "vue";
-import { BASE_URL, formatDate, formatTime } from "@/utils/helper";
+import { AD_IMAGES_URL, formatDate, formatTime } from "@/utils/helper";
 
 import { useSuCoStore } from "@/stores/suco";
 import { useGlightbox } from "@/components/Lightbox/Lightbox";

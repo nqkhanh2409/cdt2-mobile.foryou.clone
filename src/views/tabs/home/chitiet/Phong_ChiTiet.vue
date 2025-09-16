@@ -118,8 +118,8 @@
                     <template v-if="khach.nguoi_dai_dien">
                       <ion-thumbnail slot="start">
                         <img v-if="khach.id_file" :src="`https://lh4.googleusercontent.com/u/0/d/${khach.id_file}`" />
-                        <img v-else-if="khach.avatar" :src="`${BASE_URL}/images/khachthue/avatar/${khach.avatar}`" />
-                        <img v-else :src="`${BASE_URL}/template/img/avatar.png`" />
+                        <img v-else-if="khach.avatar" :src="`${AD_IMAGES_URL}/images/khachthue/avatar/${khach.avatar}`" />
+                        <img v-else :src="`${AD_IMAGES_URL}/template/img/avatar.png`" />
                       </ion-thumbnail>
 
                       <ion-label>
@@ -143,8 +143,8 @@
                         <a v-if="hinhAnh.id_file" data-type="image" :data-gallery="`khachthue-${khach.id}`" :href="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}`">
                           <img :src="`https://lh4.googleusercontent.com/u/0/d/${hinhAnh.id_file}=w320?authuser=0`" />
                         </a>
-                        <a v-else data-type="image" :data-gallery="`khachthue-${khach.id}`" :href="`${BASE_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`">
-                          <img :src="`${BASE_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`" />
+                        <a v-else data-type="image" :data-gallery="`khachthue-${khach.id}`" :href="`${AD_IMAGES_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`">
+                          <img :src="`${AD_IMAGES_URL}/images/khachthue/${khach.id}/${hinhAnh.name}`" />
                         </a>
                       </template>
                     </div>
@@ -243,7 +243,7 @@
         <template v-if="segmentValue === 'taisan'">
           <ion-item v-for="(taisan, key) in nha.phongDetail.allTaiSan" :key="taisan.id" :detail="false" :lines="key === nha.phongDetail.allTaiSan.length - 1 ? 'none' : 'full'">
             <ion-thumbnail slot="start">
-              <img :src="`${BASE_URL}/images/taisan/ten/${taisan.tai_san.ten.id}/${taisan.tai_san.ten.hinh_anh}`" />
+              <img :src="`${AD_IMAGES_URL}/images/taisan/ten/${taisan.tai_san.ten.id}/${taisan.tai_san.ten.hinh_anh}`" />
             </ion-thumbnail>
 
             <ion-label>
@@ -265,7 +265,7 @@ import { onMounted, ref, watch } from "vue";
 import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail, IonButton } from "@ionic/vue";
 import { image as imageIcon, key, play } from "ionicons/icons";
 
-import { BASE_URL, diffDates, formatDate, formatMoney } from "@/utils/helper";
+import { AD_IMAGES_URL, diffDates, formatDate, formatMoney } from "@/utils/helper";
 import { useNhaStore } from "@/stores/nha";
 import { useGlightbox } from "@/components/Lightbox/Lightbox";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";

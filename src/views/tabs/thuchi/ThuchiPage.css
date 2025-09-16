@@ -1,0 +1,19 @@
+.main-list .avatar-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.main-list .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.main-list .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

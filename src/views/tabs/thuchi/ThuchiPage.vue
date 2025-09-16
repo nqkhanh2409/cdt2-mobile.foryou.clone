@@ -5,7 +5,10 @@
     <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef">
       <Loading :is-open="thuchi.isLoading.list" />
 
-      <ion-list v-if="filters.thu_chi.nha" class="main-list">
+      <div v-if="!filters.thu_chi.nha">Bạn vui lòng chọn nhà</div>
+
+      <ion-list v-if="filters.thu_chi.nha && !thuchi.isLoading.list" class="main-list">
+        <!-- STATS -->
         <div class="section section-last">
           <div class="title">
             <div class="scroll-container">
@@ -14,17 +17,17 @@
                 <ion-card-content>
                   <div class="ion-display-flex ion-justify-content-between">
                     <div class="font-bold font16">Tổng Thu:</div>
-                    <div class="font-bold text-green font16">{{ formatMoney(income.total) }}</div>
+                    <div class="font-bold text-green font16">{{ formatMoney(thu.tong) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>- Chủ đầu tư thu:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(income.investor) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(thu.cdt) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>- ForYou (4U) thu:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(income.foryou) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(thu.foryou) }}</div>
                   </div>
                 </ion-card-content>
               </ion-card>
@@ -34,17 +37,17 @@
                 <ion-card-content>
                   <div class="ion-display-flex ion-justify-content-between">
                     <div class="font-bold font16">Tổng Chi:</div>
-                    <div class="font-bold text-red font16">{{ formatMoney(expense.total) }}</div>
+                    <div class="font-bold text-red font16">{{ formatMoney(chi.tong) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>- Chủ đầu tư chi:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(expense.investor) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(chi.cdt) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>- ForYou (4U) chi:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(expense.foryou) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(chi.foryou) }}</div>
                   </div>
                 </ion-card-content>
               </ion-card>
@@ -54,22 +57,22 @@
                 <ion-card-content>
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>Tổng thu tiền điện:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(utility.electric.total) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(diennuoc.dien.tong) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>Đóng tiền điện:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(utility.electric.paid) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(diennuoc.dien.chi) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between ion-padding-top">
                     <div>Tổng thu tiền nước:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(utility.water.total) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(diennuoc.nuoc.tong) }}</div>
                   </div>
 
                   <div class="ion-display-flex ion-justify-content-between">
                     <div>Đóng tiền nước:</div>
-                    <div class="font-bold text-grey font14">{{ formatMoney(utility.water.paid) }}</div>
+                    <div class="font-bold text-grey font14">{{ formatMoney(diennuoc.nuoc.chi) }}</div>
                   </div>
                 </ion-card-content>
               </ion-card>
@@ -80,43 +83,110 @@
         <!-- Chi tiết khoản thu -->
         <div class="section">
           <div class="title text-green"><h5>Chi tiết khoản thu</h5></div>
-          <ion-item v-for="key in 3" :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'">
-            <ion-thumbnail slot="start">
-              <img src="https://placehold.co/400" />
-            </ion-thumbnail>
 
+          <!-- Phiếu Thu CHÍNH -->
+          <ion-item
+            v-for="(phieuthu, key) in thuchi.allData.allPhieuThu"
+            button
+            :key="key"
+            :detail="false"
+            :lines="key === thuchi.allData.allPhieuThu.length - 1 ? 'none' : 'full'"
+            @click=""
+          >
             <ion-label>
-              <ion-badge mode="ios" color="light"> EH02 </ion-badge>
-              <strong>Tiền nhà auto</strong>
-              <ion-note>12/05/2025</ion-note>
+              <ion-badge mode="ios" color="light"> {{ phieuthu.ten ?? "" }} </ion-badge>
+              <strong>
+                <template v-for="hoaDonThu in phieuthu.allHDThu"> {{ hoaDonThu.noi_dung }} </template>
+              </strong>
+
+              <ion-note v-for="hoaDonThu in phieuthu.allHDThu" class="avatar-group">
+                <template v-if="hoaDonThu.user_hoan_thanh">
+                  <ion-avatar class="avatar">
+                    <template v-if="hoaDonThu.user_hoan_thanh.avatar">
+                      <img v-if="hoaDonThu.user_hoan_thanh.group_user == 'Chủ đầu tư'" :src="`${AD_IMAGES_URL}/images/user/${hoaDonThu.user_hoan_thanh.avatar}`" />
+                      <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/logo.png`" />
+                    </template>
+                    <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/avatar/admin.png`" />
+                  </ion-avatar>
+                  {{ formatDate(hoaDonThu.thoi_gian_hoan_thanh) }}
+                </template>
+              </ion-note>
             </ion-label>
 
-            <ion-text>2.914.000</ion-text>
+            <ion-text>{{ formatMoney(phieuthu.tong_tien_thanh_toan) }}</ion-text>
+          </ion-item>
+
+          <!-- Phiếu Thu PHỤ -->
+          <ion-item
+            v-for="(phieuthu, key) in thuchi.allData.allPhieuThuPhu"
+            button
+            :key="key"
+            :detail="false"
+            :lines="key === thuchi.allData.allPhieuThuPhu.length - 1 ? 'none' : 'full'"
+            @click=""
+          >
+            <ion-label>
+              <ion-badge mode="ios" color="light"> {{ phieuthu.phong ? phieuthu.phong.ten : "" }} </ion-badge>
+              <strong>{{ phieuthu.noi_dung }}</strong>
+              <ion-note>{{ formatDate(phieuthu.created_at) }}</ion-note>
+            </ion-label>
+
+            <ion-text>{{ formatMoney(phieuthu.so_tien) }}</ion-text>
           </ion-item>
         </div>
 
         <!-- Chi tiết khoản chi -->
         <div class="section section-last">
           <div class="title text-red"><h5>Chi tiết khoản chi</h5></div>
-          <ion-item v-for="key in 5" :key="key" :detail="false" :lines="key === 6 - 1 ? 'none' : 'full'">
-            <ion-thumbnail slot="start">
-              <img src="https://placehold.co/400" />
-            </ion-thumbnail>
 
+          <!-- Phiếu chi CHÍNH -->
+          <ion-item
+            v-for="(phieuchi, key) in thuchi.allData.allPhieuChi"
+            button
+            :key="key"
+            :detail="false"
+            :lines="key === thuchi.allData.allPhieuChi.length - 1 ? 'none' : 'full'"
+            @click=""
+          >
             <ion-label>
-              <ion-badge mode="ios" color="light"> EH02 </ion-badge>
-              <strong>Tiền nước EH auto</strong>
-              <ion-note>12/05/2025</ion-note>
+              <ion-badge mode="ios" color="light"> {{ phieuchi.ma_phong ?? "" }} </ion-badge>
+              <strong>{{ phieuchi.ly_do }}</strong>
+
+              <ion-note class="avatar-group">
+                <ion-avatar class="avatar">
+                  <template v-if="phieuchi.user_chi.avatar">
+                    <img v-if="phieuchi.user_chi.group_user == 'Chủ đầu tư'" :src="`${AD_IMAGES_URL}/images/user/${phieuchi.user_chi.avatar}`" />
+                    <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/logo.png`" />
+                  </template>
+                  <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/avatar/admin.png`" />
+                </ion-avatar>
+                <template v-if="phieuchi.all_lich_su">{{ formatDate(phieuchi.all_lich_su[0].created_at) }}</template>
+                <template v-else>{{ formatDate(phieuchi.ngay_hoan_thanh) }}</template>
+              </ion-note>
             </ion-label>
 
-            <ion-text>294.586</ion-text>
+            <ion-text>{{ formatMoney(Number(phieuchi.so_tien)) }}</ion-text>
+          </ion-item>
+
+          <!-- Phiếu chi PHỤ -->
+          <ion-item
+            v-for="(phieuchi, key) in thuchi.allData.allPhieuChiPhu"
+            button
+            :key="key"
+            :detail="false"
+            :lines="key === thuchi.allData.allPhieuChiPhu.length - 1 ? 'none' : 'full'"
+            @click=""
+          >
+            <ion-label>
+              <ion-badge mode="ios" color="light"> {{ phieuchi.phong ? phieuchi.phong.ten : "" }} </ion-badge>
+              <strong>{{ phieuchi.noi_dung }}</strong>
+              <ion-note>{{ formatDate(phieuchi.created_at) }}</ion-note>
+            </ion-label>
+
+            <ion-text>{{ formatMoney(Number(phieuchi.so_tien)) }}</ion-text>
           </ion-item>
         </div>
       </ion-list>
-
-      <template v-else>
-        <div>Bạn vui lòng chọn nhà</div>
-      </template>
 
       <FilterFab :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
@@ -130,7 +200,7 @@
         <template #filters="{ tempFilter }">
           <ion-item lines="none" @click="isThoiGianModalOpen = true">
             <ion-label>Thời gian</ion-label>
-            <ion-text>{{ formatDate(tempFilter.thoi_gian) }}</ion-text>
+            <ion-text>{{ getMonth(tempFilter.thoi_gian) + "/" + getYear(tempFilter.thoi_gian) }}</ion-text>
           </ion-item>
 
           <ion-item lines="none">
@@ -142,7 +212,7 @@
 
           <SheetModal v-model:isOpen="isThoiGianModalOpen" :initial-breakpoint="0.5" :breakpoints="[0, 0.25, 0.5]">
             <template #content>
-              <ion-datetime prefer-wheel locale="vi-VN" presentation="date" placeholder="Chọn thời gian" v-model="tempFilter.thoi_gian" />
+              <ion-datetime prefer-wheel locale="vi-VN" presentation="month-year" placeholder="Chọn thời gian" v-model="tempFilter.thoi_gian" />
             </template>
           </SheetModal>
         </template>
@@ -166,11 +236,11 @@ import {
   IonText,
   IonCard,
   IonCardContent,
-  IonThumbnail,
+  IonAvatar,
 } from "@ionic/vue";
 import { funnelOutline, funnel } from "ionicons/icons";
 import { computed, onMounted, ref } from "vue";
-import { formatDate, formatMoney } from "@/utils/helper";
+import { AD_IMAGES_URL, formatDate, formatMoney, FORYOU_IMAGES_URL, getMonth, getYear } from "@/utils/helper";
 
 import { useThuChiStore } from "@/stores/thuchi";
 import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
@@ -211,21 +281,104 @@ const hasFilter = computed(() => {
   return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
 });
 
-const income = {
-  total: 18713000,
-  investor: 0,
-  foryou: 18713000,
+const thu = computed(() => {
+  const ketqua_tongthu = tinhToanTongThu();
+
+  return {
+    tong: Number(thuchi.allData.sumAllPhieuThu) + Number(thuchi.allData.sumAllPhieuThuPhu),
+    cdt: ketqua_tongthu.totalCDTThu,
+    foryou: ketqua_tongthu.totalCTYThu,
+  };
+});
+
+const chi = computed(() => {
+  const ketqua_tongchi = tinhToanTongChi();
+
+  return {
+    tong: Number(thuchi.allData.sumAllPhieuChi) + Number(thuchi.allData.sumAllPhieuChiPhu) + Number(thuchi.allData.sumAllTaiSan) + Number(thuchi.allData.sumAllVatTu),
+    cdt: ketqua_tongchi.totalCDTChi,
+    foryou: ketqua_tongchi.totalCTYChi,
+  };
+});
+
+const diennuoc = computed(() => {
+  const ketqua_tongthu = tinhToanTongThu();
+  const ketqua_tongchi = tinhToanTongChi();
+
+  return {
+    dien: { tong: ketqua_tongthu.thuDien, chi: ketqua_tongchi.chiDien },
+    nuoc: { tong: ketqua_tongthu.thuNuoc, chi: ketqua_tongchi.chiNuoc },
+  };
+});
+
+const tinhToanTongThu = () => {
+  let totalCDTThu = 0;
+  let totalCTYThu = 0;
+  let thuDien = 0;
+  let thuNuoc = 0;
+
+  // START TỔNG
+  thuchi.allData.allPhieuThu.forEach((phieuthu: any) => {
+    phieuthu.allHDThu.forEach((hoaDonThu: any) => {
+      if (hoaDonThu.user_hoan_thanh && hoaDonThu.user_hoan_thanh.group_user == "Chủ đầu tư") totalCDTThu += hoaDonThu.tong_tien;
+      else totalCTYThu += hoaDonThu.tong_tien;
+    });
+  });
+
+  thuchi.allData.allPhieuThuPhu.forEach((phieuthu: any) => {
+    if (phieuthu.hien_thi_cdt == 1) totalCTYThu += phieuthu.so_tien;
+  });
+  // END TỔNG
+
+  // START ĐIỆN NƯỚC
+  thuchi.allData.allPhieuThu.forEach((phieuthu: any) => {
+    if (phieuthu.hien_thi_cdt == 1) {
+      thuDien += phieuthu.tong_tien_dien + phieuthu.tong_tien_dien_khoang;
+      thuNuoc += phieuthu.tong_tien_nuoc + phieuthu.tong_tien_nuoc_khoang;
+    }
+  });
+  // END ĐIỆN NƯỚC
+
+  return {
+    totalCDTThu,
+    totalCTYThu,
+    thuDien,
+    thuNuoc,
+  };
 };
 
-const expense = {
-  total: 21844641,
-  investor: 0,
-  foryou: 21844641,
-};
+const tinhToanTongChi = () => {
+  let totalCDTChi = 0;
+  let totalCTYChi = 0;
+  let chiDien = 0;
+  let chiNuoc = 0;
 
-const utility = {
-  electric: { total: 840000, paid: 993055 },
-  water: { total: 686000, paid: 294586 },
+  // START TỔNG
+  thuchi.allData.allPhieuChi.forEach((phieuchi: any) => {
+    if (phieuchi.chu_nha_da_thanh_toan == 1) totalCDTChi += Number(phieuchi.so_tien);
+    else totalCTYChi += Number(phieuchi.so_tien);
+  });
+
+  thuchi.allData.allPhieuChiPhu.forEach((phieuchi: any) => {
+    if (phieuchi.hien_thi_cdt == 1) totalCTYChi += Number(phieuchi.so_tien);
+  });
+  // END TỔNG
+
+  // START ĐIỆN NƯỚC
+  thuchi.allData.allPhieuChi.forEach((phieuchi: any) => {
+    if (phieuchi.hien_thi_cdt == 1) {
+      if (phieuchi.id_loai_chi == 3) chiDien += Number(phieuchi.so_tien);
+      if (phieuchi.id_loai_chi == 4) chiNuoc += Number(phieuchi.so_tien);
+    }
+  });
+  // END ĐIỆN NƯỚC
+
+  return {
+    totalCDTChi,
+    totalCTYChi,
+    chiDien,
+    chiNuoc,
+  };
 };
 
 onMounted(() => {

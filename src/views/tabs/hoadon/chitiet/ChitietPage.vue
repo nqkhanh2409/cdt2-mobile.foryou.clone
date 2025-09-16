@@ -1,17 +1,26 @@
 <template>
-  <div v-for="index in 5" :key="index" :class="['section', index === 6 - 1 ? 'section-last' : '']">
+  <div v-for="(nha, index) in hoadon.nhaList" :key="index" :class="['section', index === hoadon.nhaList.length - 1 ? 'section-last' : '']">
     <div class="title text-grey">
-      <h5>Hóa đơn nhà {{ index }}</h5>
+      <h5>Hóa đơn nhà {{ nha.ten }}</h5>
     </div>
 
-    <ion-item v-for="key in 3" button :key="key" :detail="false" :lines="key === 4 - 1 ? 'none' : 'full'" @click="isChiTietHoaDonModalOpen = true">
-      <ion-label>
-        <strong>EH02</strong>
-        <ion-note>Đợt 2</ion-note>
-      </ion-label>
+    <template v-for="(phong, key) in nha.all_phong">
+      <ion-item
+        v-if="getHopDong(phong) && getHopDong(phong).hoa_don"
+        :detail="false"
+        :lines="key === nha.all_phong.length - 1 ? 'none' : 'full'"
+        @click="isChiTietHoaDonModalOpen = true"
+      >
+        <ion-label>
+          <strong>{{ nha.ten }} | {{ phong.ten }}</strong>
+          <ion-note>
+            Đợt {{ getHopDong(phong).thanh_toan == "1-3" ? "1" : getHopDong(phong).thanh_toan == "11-13" ? "2" : getHopDong(phong).thanh_toan == "21-23" ? "3" : "" }}
+          </ion-note>
+        </ion-label>
 
-      <ion-text> 3.734.000 </ion-text>
-    </ion-item>
+        <ion-text> {{ formatMoney(getHopDong(phong).hoa_don.tong_tien_can_thanh_toan) }} </ion-text>
+      </ion-item>
+    </template>
   </div>
 
   <!-- Chi Tiết Hóa Đơn Modal -->
@@ -56,8 +65,12 @@
 import { IonLabel, IonNote, IonItem, IonText, IonGrid, IonRow, IonCol } from "@ionic/vue";
 import { ref } from "vue";
 import { formatMoney } from "@/utils/helper";
+import { useHoaDonStore } from "@/stores/hoadon";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 
+const getHopDong = (phong: any) => phong.hop_dong_cho_thue;
+
+const hoadon = useHoaDonStore();
 const isChiTietHoaDonModalOpen = ref(false);
 
 const items = [

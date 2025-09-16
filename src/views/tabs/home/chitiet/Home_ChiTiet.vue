@@ -48,8 +48,8 @@
                 <template v-for="khach in phong.hop_dong_cho_thue.all_khach">
                   <ion-thumbnail v-if="khach.nguoi_dai_dien" slot="start">
                     <img v-if="khach.id_file" :src="`https://lh4.googleusercontent.com/u/0/d/${khach.id_file}`" />
-                    <img v-else-if="khach.avatar" :src="`${BASE_URL}/images/khachthue/avatar/${khach.avatar}`" />
-                    <img v-else :src="`${BASE_URL}/template/img/avatar.png`" />
+                    <img v-else-if="khach.avatar" :src="`${AD_IMAGES_URL}/images/khachthue/avatar/${khach.avatar}`" />
+                    <img v-else :src="`${AD_IMAGES_URL}/template/img/avatar.png`" />
                   </ion-thumbnail>
                 </template>
 
@@ -93,7 +93,7 @@
         <template v-if="segmentValue === 'taisan'" v-for="phong in nha.nhaDetail.all_phong">
           <ion-item v-for="(taisan, key) in phong.all_tai_san" :key="taisan.id" :detail="false" :lines="key === phong.all_tai_san.length - 1 ? 'none' : 'full'">
             <ion-thumbnail slot="start">
-              <img :src="`${BASE_URL}/images/taisan/ten/${taisan.ten.id}/${taisan.ten.hinh_anh}`" />
+              <img :src="`${AD_IMAGES_URL}/images/taisan/ten/${taisan.ten.id}/${taisan.ten.hinh_anh}`" />
             </ion-thumbnail>
 
             <ion-label>
@@ -116,7 +116,7 @@
 import { IonCard, IonCardContent, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail } from "@ionic/vue";
 import { computed, onMounted, ref, watch } from "vue";
 import { useNhaStore } from "@/stores/nha";
-import { BASE_URL, formatDate, formatMoney } from "@/utils/helper";
+import { AD_IMAGES_URL, formatDate, formatMoney } from "@/utils/helper";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import Loading from "@/components/Loading/Loading.vue";

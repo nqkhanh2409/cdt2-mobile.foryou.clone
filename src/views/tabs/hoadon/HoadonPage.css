@@ -63,3 +63,24 @@
   background: #fce4e4;
   border-radius: 8px;
 }
+
+.image-preview-list .media-scroll {
+  display: flex;
+  overflow-y: hidden;
+  overflow-x: auto;
+  gap: 8px;
+}
+
+.image-preview-list .media-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  max-width: 60px;
+  max-height: 60px;
+}
+
+.image-preview-list .media-preview {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+}
