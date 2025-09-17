@@ -4,6 +4,8 @@ import { Preferences } from "@capacitor/preferences";
 import api from "@/utils/axios";
 import router from "@/router";
 
+const prefix = "account";
+
 export const useAuthStore = defineStore("auth", () => {
   const user = ref<Record<string, any> | null>(null);
 
@@ -37,17 +39,18 @@ export const useAuthStore = defineStore("auth", () => {
     setLoading();
 
     try {
-      const res = await api.post("/account/login_submit", { phone, password });
+      const res = await api.post(`${prefix}/login_submit`, { phone, password });
       console.log(res.data);
 
       if (!res.data.status) {
         status.value.error = res.data.message;
-        return;
+        return false;
       }
 
       user.value = { ...res.data.data.user };
       await Preferences.set({ key: "user", value: JSON.stringify(user.value) });
       router.push("/tabs");
+      return true;
     } catch (err) {
       console.error("Login failed:", err);
     } finally {
@@ -61,5 +64,38 @@ export const useAuthStore = defineStore("auth", () => {
     router.push("/login");
   };
 
-  return { user, isLoading, isAuthenticated, status, loadUserFromStorage, login, logout };
+  const reset_password = async (password_old: string, password: string, password_confirm: string) => {
+    resetAllStatus();
+
+    if (!password_old || !password || !password_confirm) {
+      status.value.error = "Vui lòng nhập đầy đủ thông tin";
+      return;
+    }
+
+    if (password_old.length < 6 || password.length < 6 || password_confirm.length < 6) {
+      status.value.error = "Mật khẩu phải trên 6 ký tự ";
+      return;
+    }
+
+    setLoading();
+
+    try {
+      const res = await api.post(`${prefix}/reset_password`, { password_old, password, password_confirm, user_token: user.value?.user_token });
+      console.log(res.data);
+
+      if (!res.data.original.status) {
+        status.value.error = res.data.original.message;
+        return false;
+      }
+
+      status.value.success = res.data.original.message;
+      return true;
+    } catch (err) {
+      console.error("Change Password failed:", err);
+    } finally {
+      setLoading();
+    }
+  };
+
+  return { user, isLoading, isAuthenticated, status, loadUserFromStorage, login, logout, reset_password };
 });

@@ -16,7 +16,7 @@
 
       <ion-list class="main-list">
         <ThutienPage v-if="segmentValue === 'thutien'" @handleApply="handleApply" />
-        <ChitietPage v-if="segmentValue === 'chitiet'" />
+        <ChitietPage v-if="segmentValue === 'chitiet'" @handleViewHoaDon="handleViewHoaDon" />
       </ion-list>
 
       <FilterFab :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
@@ -85,8 +85,10 @@ const onSegmentChanged = (value: string) => {
 const handleApply = () => {
   if (segmentValue.value === "thutien")
     hoadon.getListHoaDon(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].trang_thai, filters.value[segmentValue.value].thoi_gian);
-  if (segmentValue.value === "chitiet") hoadon.getListHoaDon(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].thoi_gian);
+  if (segmentValue.value === "chitiet") hoadon.getListHoaDon(segmentValue.value, filters.value[segmentValue.value].nha, "", filters.value[segmentValue.value].thoi_gian);
 };
+
+const handleViewHoaDon = (id_hoa_don: number, id_hop_dong: number) => hoadon.getHoaDon(id_hoa_don, id_hop_dong, filters.value[segmentValue.value].thoi_gian);
 
 const defaultFilters = {
   thutien: {

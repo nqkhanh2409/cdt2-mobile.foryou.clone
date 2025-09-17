@@ -13,6 +13,7 @@ export const useHoaDonStore = defineStore("hoadon", () => {
   const allNha = ref<Record<string, any>[]>([]);
   const nhaList = ref<Record<string, any>[]>([]);
   const thanhtoanDetail = ref<Record<string, any>>({});
+  const hoadonDetail = ref<Record<string, any>>({});
   const hopdong = ref<Record<string, any>>({});
 
   const isLoading = ref({
@@ -20,6 +21,7 @@ export const useHoaDonStore = defineStore("hoadon", () => {
     thanhtoanDetail: false,
     hopdong: false,
     paying: false,
+    hoadonDetail: false,
   });
 
   const status = ref<{
@@ -112,6 +114,33 @@ export const useHoaDonStore = defineStore("hoadon", () => {
     }
   };
 
+  const getHoaDon = async (id_hoa_don: number, id_hop_dong: number, thoi_gian: string) => {
+    resetAllStatus();
+    setLoading("hoadonDetail");
+
+    try {
+      const res = await api.post(`${prefix}/popupChiTietHoaDon`, {
+        id_hoa_don: id_hoa_don,
+        id_hop_dong: id_hop_dong,
+        thang: getMonth(thoi_gian),
+        nam: getYear(thoi_gian),
+      });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        status.value.error = res.data.message;
+        return;
+      }
+
+      hoadonDetail.value = res.data.data.hoaDon;
+      hopdong.value = res.data.data.hopDong;
+    } catch (err) {
+      console.error("Get Hoa Don failed:", err);
+    } finally {
+      setLoading("hoadonDetail");
+    }
+  };
+
   const saveThanhToanTM = async (id_hop_dong: number, so_tien: number) => {
     resetAllStatus();
     setLoading("paying");
@@ -139,5 +168,5 @@ export const useHoaDonStore = defineStore("hoadon", () => {
     }
   };
 
-  return { allData, allNha, nhaList, thanhtoanDetail, hopdong, isLoading, status, getListHoaDon, getChiTietThanhToan, getThanhToan, saveThanhToanTM };
+  return { allData, allNha, nhaList, thanhtoanDetail, hoadonDetail, hopdong, isLoading, status, getListHoaDon, getChiTietThanhToan, getThanhToan, getHoaDon, saveThanhToanTM };
 });

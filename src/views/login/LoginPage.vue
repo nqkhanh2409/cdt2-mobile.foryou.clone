@@ -16,7 +16,7 @@
           <img src="/src/assets/images/waves.svg" width="100%" />
         </div>
 
-        <form class="login-form" @submit.prevent="auth.login(phone, password)">
+        <form class="login-form" @submit.prevent="handleSubmit">
           <ion-item lines="full">
             <ion-icon :icon="callOutline" slot="start" />
             <ion-input v-model="phone" placeholder="Số điện thoại" type="number" clear-input />
@@ -53,6 +53,14 @@ import "./LoginPage.css";
 const auth = useAuthStore();
 const phone = ref("");
 const password = ref("");
+
+const handleSubmit = async () => {
+  const result = await auth.login(phone.value, password.value);
+  if (result) {
+    phone.value = "";
+    password.value = "";
+  }
+};
 
 onMounted(() => {
   Keyboard.addListener("keyboardWillShow", (info) => {
