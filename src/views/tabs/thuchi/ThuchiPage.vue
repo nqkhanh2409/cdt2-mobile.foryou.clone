@@ -2,10 +2,13 @@
   <ion-page>
     <app-header title="Thu chi"> </app-header>
 
-    <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef">
+    <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef" :scroll-y="filters.thu_chi.nha ? true : false">
       <Loading :is-open="thuchi.isLoading.list" />
 
-      <div v-if="!filters.thu_chi.nha">Bạn vui lòng chọn nhà</div>
+      <div v-if="!filters.thu_chi.nha" class="no-data">
+        <div><ion-icon class="font50" :icon="warning" /></div>
+        <h4>Bạn vui lòng chọn nhà</h4>
+      </div>
 
       <ion-list v-if="filters.thu_chi.nha && !thuchi.isLoading.list" class="main-list">
         <!-- STATS -->
@@ -91,7 +94,7 @@
             :key="key"
             :detail="false"
             :lines="key === thuchi.allData.allPhieuThu.length - 1 ? 'none' : 'full'"
-            @click=""
+            @click="handleViewHoaDon(phieuthu.id, phieuthu.hop_dong.id)"
           >
             <ion-label>
               <ion-badge mode="ios" color="light"> {{ phieuthu.ten ?? "" }} </ion-badge>
@@ -114,6 +117,9 @@
             </ion-label>
 
             <ion-text>{{ formatMoney(phieuthu.tong_tien_thanh_toan) }}</ion-text>
+
+            <!-- Chi Tiết Hóa Đơn Modal -->
+            <ViewHoaDon v-if="activeHoadonId === phieuthu.id" :isOpen="activeHoadonId === phieuthu.id" @update:is-open="(val) => (activeHoadonId = val ? phieuthu.id : null)" />
           </ion-item>
 
           <!-- Phiếu Thu PHỤ -->
@@ -237,17 +243,20 @@ import {
   IonCard,
   IonCardContent,
   IonAvatar,
+  IonIcon,
 } from "@ionic/vue";
-import { funnelOutline, funnel } from "ionicons/icons";
-import { computed, onMounted, ref } from "vue";
+import { funnelOutline, funnel, warning } from "ionicons/icons";
+import { computed, onMounted, ref, watch } from "vue";
 import { AD_IMAGES_URL, formatDate, formatMoney, FORYOU_IMAGES_URL, getMonth, getYear } from "@/utils/helper";
 
+import { useHoaDonStore } from "@/stores/hoadon";
 import { useThuChiStore } from "@/stores/thuchi";
 import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import Loading from "@/components/Loading/Loading.vue";
+import ViewHoaDon from "../hoadon/chitiet/ViewHoaDon.vue";
 import "./ThuchiPage.css";
 
 const handleApply = () => {
@@ -255,8 +264,14 @@ const handleApply = () => {
   thuchi.getThuChi(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].thoi_gian);
 };
 
+const openViewHoaDonModal = (id: number) => (activeHoadonId.value = id);
+const handleViewHoaDon = (id_hoa_don: number, id_hop_dong: number) => {
+  openViewHoaDonModal(id_hoa_don);
+  hoadon.getHoaDon(id_hoa_don, id_hop_dong, filters.value[segmentValue.value].thoi_gian);
+};
+
 const today = new Date();
-today.setMonth(today.getMonth() - 2);
+today.setMonth(today.getMonth() - 2); // Giảm 2 tháng
 
 const defaultFilters = {
   thu_chi: {
@@ -265,7 +280,9 @@ const defaultFilters = {
   },
 };
 
+const hoadon = useHoaDonStore();
 const thuchi = useThuChiStore();
+const activeHoadonId = ref<number | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
 const segmentValue = ref<keyof typeof filters.value>("thu_chi");
 const isThoiGianModalOpen = ref(false);
@@ -383,5 +400,10 @@ const tinhToanTongChi = () => {
 
 onMounted(() => {
   thuchi.getThuChi(segmentValue.value, "", today.toISOString());
+});
+
+watch(activeHoadonId, (val) => {
+  hoadon.hoadonDetail = {};
+  hoadon.hopdong = {};
 });
 </script>

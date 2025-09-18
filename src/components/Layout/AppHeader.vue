@@ -5,7 +5,7 @@
       <ion-buttons slot="end">
         <ion-button class="button-badge-wrapper" @click="isNotificationModalOpen = true">
           <ion-icon :icon="notifications" slot="icon-only" class="text-white" />
-          <ion-badge mode="ios" color="danger">{{ notificationsList.length > 99 ? "99+" : notificationsList.length }}</ion-badge>
+          <ion-badge mode="ios" color="danger">{{ countUnreadNotifications > 99 ? "99+" : countUnreadNotifications }}</ion-badge>
         </ion-button>
 
         <ion-button @click="openPopover($event)">
@@ -39,8 +39,8 @@
       <slot></slot>
     </ion-toolbar>
 
-    <BaseModal title="Thông báo" :scrollY="notificationsList.length === 0 ? false : true" :isOpen="isNotificationModalOpen" @close="isNotificationModalOpen = false">
-      <template #subToolbar>
+    <BaseModal title="Thông báo" :scrollY="notiStore.notifications.length === 0 ? false : true" :isOpen="isNotificationModalOpen" @close="isNotificationModalOpen = false">
+      <!-- <template #subToolbar>
         <SegmentFab
           v-model="segmentValue"
           :options="[
@@ -50,44 +50,51 @@
           ]"
           @change="onSegmentChanged"
         />
-      </template>
+      </template> -->
 
       <template #content>
-        <div class="ion-text-right">
-          <ion-button mode="ios" color="danger" fill="clear" size="small" :disabled="notificationsList.length > 0 ? false : true" @click="deleteAll">Xóa tất cả</ion-button>
-          <ion-button mode="ios" fill="clear" size="small" :disabled="notificationsList.length > 0 ? false : true" @click="markAllAsRead">Đọc tất cả</ion-button>
-        </div>
+        <!-- <div class="ion-text-right">
+          <ion-button mode="ios" color="danger" fill="clear" size="small" :disabled="notiStore.notifications.length > 0 ? false : true" @click="deleteAll">Xóa tất cả</ion-button>
+          <ion-button mode="ios" fill="clear" size="small" :disabled="notiStore.notifications.length > 0 ? false : true" @click="markAllAsRead">Đọc tất cả</ion-button>
+        </div> -->
 
-        <ion-list v-if="notificationsList.length" ref="listRef">
+        <ion-list v-if="notiStore.notifications.length" ref="listRef">
           <transition-group name="ios-swipe" tag="div" class="transition-wrapper">
-            <div v-for="(notification, index) in notificationsList" :key="notification.id" class="ios-swipe-item">
+            <div v-for="(notification, index) in notiStore.notifications" :key="notification.id" class="ios-swipe-item">
               <ion-item-sliding>
-                <ion-item :detail="false" :lines="index === notificationsList.length - 1 ? 'none' : 'full'" :color="notification.read ? 'light' : ''" button>
-                  <ion-icon slot="start" :icon="notifications" :color="notification.read ? 'medium' : 'dark'" />
+                <ion-item button :detail="false" :lines="index === notiStore.notifications.length - 1 ? 'none' : 'full'" :color="notification.da_xem ? 'light' : ''">
+                  <ion-avatar class="avatar" slot="start">
+                    <template v-if="notification.user">
+                      <img v-if="notification.user.avatar" :src="`${AD_IMAGES_URL}/images/user/${notification.user.avatar}`" />
+                      <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/avatar/admin.png`" />
+                    </template>
+                    <img v-else :src="`${FORYOU_IMAGES_URL}/template/img/avatar/admin.png`" />
+                  </ion-avatar>
+
                   <ion-label>
-                    <ion-text :color="notification.read ? 'medium' : ''">
-                      <h2>{{ notification.title }}</h2>
+                    <ion-text :color="notification.da_xem ? 'medium' : ''">
+                      <h2>{{ notification.noi_dung }}: {{ formatMoney(Number(notification.so_tien)) }}</h2>
                     </ion-text>
-                    <ion-text :color="notification.read ? 'medium' : ''">
-                      <p>{{ notification.date }}</p>
+                    <ion-text :color="notification.da_xem ? 'medium' : ''">
+                      <p>{{ formatTime(notification.created_at) + " " + formatDate(notification.created_at) }}</p>
                     </ion-text>
                   </ion-label>
                 </ion-item>
 
                 <ion-item-options slot="end">
-                  <ion-item-option v-if="!notification.read" color="secondary" @click="markAsRead(notification)">
+                  <ion-item-option v-if="!notification.da_xem" color="secondary" @click="markAsRead(notification)">
                     <ion-icon slot="icon-only" :icon="checkmark" />
                   </ion-item-option>
-                  <ion-item-option color="danger" @click="deleteNotification(notification)">
+                  <!-- <ion-item-option color="danger" @click="deleteNotification(notification)">
                     <ion-icon slot="icon-only" :icon="trash" />
-                  </ion-item-option>
+                  </ion-item-option> -->
                 </ion-item-options>
               </ion-item-sliding>
             </div>
           </transition-group>
         </ion-list>
 
-        <div v-else class="no-notification">
+        <div v-else class="no-data">
           <h4>Không có thông báo nào</h4>
         </div>
       </template>
@@ -117,16 +124,19 @@ import {
   IonLabel,
   IonText,
   IonAlert,
+  IonAvatar,
 } from "@ionic/vue";
 import { checkmark, notifications, trash, logOut, lockClosed, person, personCircle } from "ionicons/icons";
-import { onMounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
+import { AD_IMAGES_URL, formatDate, formatMoney, formatTime, FORYOU_IMAGES_URL } from "@/utils/helper";
 
+import { useAuthStore } from "@/stores/auth";
+import { useNotificationStore } from "@/stores/notification";
 import ChangepasswordPage from "@/views/account/changepassword/ChangepasswordPage.vue";
 import ProfilePage from "@/views/account/profile/ProfilePage.vue";
 import BaseModal from "../Modal/BaseModal/BaseModal.vue";
 import SegmentFab from "../SegmentFab/SegmentFab.vue";
 import "./Layout.css";
-import { useAuthStore } from "@/stores/auth";
 
 defineProps({
   title: { type: String, default: "Tiêu đề" },
@@ -134,6 +144,7 @@ defineProps({
 
 const date = new Date();
 
+const notiStore = useNotificationStore();
 const isProfileModalOpen = ref(false);
 const isChangePasswordModalOpen = ref(false);
 const segmentValue = ref("Hệ thống");
@@ -162,7 +173,7 @@ const openPopover = (ev: MouseEvent) => {
 
 const markAsRead = async (item: any) => {
   await listRef.value?.$el.closeSlidingItems();
-  item.read = true;
+  notiStore.markAsRead(item.id);
 };
 
 const markAllAsRead = async () => {
@@ -206,16 +217,13 @@ const onSegmentChanged = (value: string) => {
   console.log("Segment changed:", value);
 };
 
-onMounted(() => {
-  generateNotifications();
-  // setInterval(() => {
-  //   generateOneNotification();
-  // }, 15000);
+const countUnreadNotifications = computed(() => {
+  let count = 0;
+  notiStore.notifications.forEach((n: any) => (!n.da_xem ? count++ : null));
+  return count;
 });
 
-watch(isNotificationModalOpen, (newVal) => {
-  if (newVal) {
-    generateNotifications();
-  }
+onMounted(() => {
+  notiStore.fetchNotifications();
 });
 </script>

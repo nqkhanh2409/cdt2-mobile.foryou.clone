@@ -33,9 +33,10 @@
   color: #007bff;
 }
 
-.no-notification {
+.no-data {
   height: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }

@@ -46,7 +46,7 @@
 
                 <div class="action-icons">
                   <ion-icon size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
-                  <ion-icon size="large" class="text-info" :icon="imageIcon" @click="" />
+                  <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openViewDetailHopDongModal(hopdong.id)" />
                 </div>
 
                 <div style="display: none">
@@ -84,6 +84,21 @@
                   </a>
                 </div>
 
+                <!-- Chi tiết hợp đồng Modal -->
+                <SheetModal
+                  contentClass="main-content"
+                  :initial-breakpoint="1"
+                  :breakpoints="[0, 1]"
+                  :isOpen="activeHopdongDetailId === hopdong.id"
+                  @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
+                >
+                  <template #content>
+                    <Loading :is-open="nha.isLoading.detailHopDong" />
+                    <div v-html="nha.hopdongDetail"></div>
+                  </template>
+                </SheetModal>
+
+                <!-- CLIP Modal -->
                 <SheetModal
                   contentClass="main-content"
                   :initial-breakpoint="0.25"
@@ -198,7 +213,7 @@
 
               <div class="action-icons">
                 <ion-icon v-if="hopdong.video_checkout || hopdong.video_checkout_2" size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
-                <ion-icon size="large" class="text-info" :icon="imageIcon" @click="" />
+                <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openViewDetailHopDongModal(hopdong.id)" />
               </div>
 
               <div style="display: none">
@@ -220,6 +235,21 @@
                 </a>
               </div>
 
+              <!-- Chi tiết hợp đồng Modal -->
+              <SheetModal
+                contentClass="main-content"
+                :initial-breakpoint="1"
+                :breakpoints="[0, 1]"
+                :isOpen="activeHopdongDetailId === hopdong.id"
+                @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
+              >
+                <template #content>
+                  <Loading :is-open="nha.isLoading.detailHopDong" />
+                  <div v-html="nha.hopdongDetail"></div>
+                </template>
+              </SheetModal>
+
+              <!-- CLIP Modal -->
               <SheetModal
                 contentClass="main-content"
                 :initial-breakpoint="0.25"
@@ -282,11 +312,16 @@ const emit = defineEmits<{
 }>();
 
 const nha = useNhaStore();
+const activeHopdongDetailId = ref<number | null>(null);
 const activeHopdongId = ref<number | null>(null);
 const segmentValue = ref("tinhtrang");
 
 const { openGallery } = useGlightbox();
 const closeModal = () => emit("update:isOpen", false);
+const openViewDetailHopDongModal = (id: number) => {
+  activeHopdongDetailId.value = id;
+  nha.getDetailHopDong(id);
+};
 const openViewClipModal = (id: number) => (activeHopdongId.value = id);
 const onSegmentChanged = (value: string) => nha.getDetailPhong(value);
 const formatDiffDates = (startIso: string, endIso: string) => {
@@ -299,5 +334,7 @@ onMounted(() => {
   nha.getDetailPhong(segmentValue.value);
 });
 
-// watch(() => {})
+watch(activeHopdongDetailId, (val) => {
+  nha.hopdongDetail = "";
+});
 </script>

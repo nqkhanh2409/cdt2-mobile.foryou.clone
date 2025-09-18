@@ -64,7 +64,13 @@
     </div>
 
     <template v-for="(phong, key) in nha.all_phong">
-      <ion-item v-if="getHopDong(phong) && getHopDong(phong).hoa_don" :detail="false" :lines="key === nha.all_phong.length - 1 ? 'none' : 'full'">
+      <ion-item
+        v-if="getHopDong(phong) && getHopDong(phong).hoa_don"
+        button
+        :detail="false"
+        :lines="key === nha.all_phong.length - 1 ? 'none' : 'full'"
+        @click="handleViewHoaDon(getHopDong(phong).hoa_don.id, getHopDong(phong).id)"
+      >
         <ion-badge mode="ios" color="light"> {{ nha.ten }} | {{ phong.ten }} </ion-badge>
 
         <ion-label class="ion-padding-start">
@@ -76,7 +82,7 @@
             v-for="(hoaDonThu, index) in getHopDong(phong).all_hoa_don_thu"
             :key="index"
             color="success"
-            @click="handleViewDetailThanhToan(hoaDonThu.id, getHopDong(phong).id)"
+            @click.stop="handleViewDetailThanhToan(hoaDonThu.id, getHopDong(phong).id)"
           >
             <ion-avatar>
               <img v-if="hoaDonThu.user_thu && hoaDonThu.user_thu.avatar" :src="`${AD_IMAGES_URL}/images/user/${hoaDonThu.user_thu.avatar}`" />
@@ -84,6 +90,7 @@
             </ion-avatar>
             <ion-label class="font-bold text-green">{{ formatMoney(hoaDonThu.tong_tien) }}</ion-label>
 
+            <!-- Chi Tiết Thanh Toán Modal -->
             <SheetModal
               contentClass="main-content ion-padding-top"
               :initial-breakpoint="1"
@@ -167,11 +174,12 @@
           mode="ios"
           size="small"
           color="danger"
-          @click="handleViewThanhToan(0, getHopDong(phong).id)"
+          @click.stop="handleViewThanhToan(0, getHopDong(phong).id)"
         >
           Thanh toán
         </ion-button>
 
+        <!-- Thanh Toán Modal -->
         <SheetModal
           contentClass="main-content ion-padding-top"
           :initial-breakpoint="1"
@@ -227,6 +235,9 @@
             </ion-button>
           </template>
         </SheetModal>
+
+        <!-- Chi Tiết Hóa Đơn Modal -->
+        <ViewHoaDon :isOpen="activeViewHoadonId === getHopDong(phong).hoa_don.id" @update:is-open="(val) => (activeViewHoadonId = val ? getHopDong(phong).hoa_don.id : null)" />
       </ion-item>
     </template>
   </div>
@@ -261,9 +272,11 @@ import { useHoaDonStore } from "@/stores/hoadon";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import Loading from "@/components/Loading/Loading.vue";
 import { useGlightbox } from "@/components/Lightbox/Lightbox";
+import ViewHoaDon from "../chitiet/ViewHoaDon.vue";
 
 const emit = defineEmits<{
-  (e: "handleApply"): void;
+  handleApply: [void];
+  handleViewHoaDon: [id_hoa_don: number, id_hop_dong: number];
 }>();
 
 const onAmountInput = (ev: InputCustomEvent) => {
@@ -297,7 +310,13 @@ const handleViewThanhToan = (id_hoa_don: number, id_hop_dong: number) => {
   hoadon.getThanhToan(id_hoa_don, id_hop_dong);
 };
 
+const handleViewHoaDon = (id_hoa_don: number, id_hop_dong: number) => {
+  openViewHoaDonModal(id_hoa_don);
+  emit("handleViewHoaDon", id_hoa_don, id_hop_dong);
+};
+
 const { openGallery } = useGlightbox();
+const openViewHoaDonModal = (id: number) => (activeViewHoadonId.value = id);
 const openViewClipModal = (id: number) => (activeHoadonId.value = id);
 const getHopDong = (phong: any) => phong.hop_dong_cho_thue;
 const getImageURL = (hinhAnh: any) => {
@@ -307,6 +326,7 @@ const getImageURL = (hinhAnh: any) => {
 };
 
 const hoadon = useHoaDonStore();
+const activeViewHoadonId = ref<number | null>(null);
 const activeHoadonId = ref<number | null>(null);
 const isChecked = ref(false);
 const note = ref("");
@@ -346,5 +366,10 @@ watch(activeHoadonId, (val) => {
     so_tien_thu_duoc.value = 0;
     note.value = "";
   }
+});
+
+watch(activeViewHoadonId, (val) => {
+  hoadon.hoadonDetail = {};
+  hoadon.hopdong = {};
 });
 </script>

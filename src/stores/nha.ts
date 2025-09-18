@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useAuthStore } from "./auth";
+import { FORYOU_IMAGES_URL } from "@/utils/helper";
 import api from "@/utils/axios";
 
 const prefix = "quan-ly-nha";
@@ -15,11 +16,13 @@ export const useNhaStore = defineStore("nha", () => {
   const statsDetail = ref<Record<string, any>>({});
   const selectedPhong = ref<Record<string, any>>({});
   const phongDetail = ref<Record<string, any>>({});
+  const hopdongDetail = ref("");
 
   const isLoading = ref({
     list: false,
     detailNha: false,
     detailPhong: false,
+    detailHopDong: false,
   });
 
   const status = ref<{
@@ -117,5 +120,49 @@ export const useNhaStore = defineStore("nha", () => {
     }
   };
 
-  return { nhaList, statsList, selectedNha, nhaDetail, statsDetail, selectedPhong, phongDetail, isLoading, status, getListNha, getDetailNha, getDetailPhong };
+  const getDetailHopDong = async (id_hop_dong: number) => {
+    resetAllStatus();
+    setLoading("detailHopDong");
+
+    try {
+      const res = await api.post(`${FORYOU_IMAGES_URL}/api/popupChiTietHopDong`, {
+        user_id: auth.user?.id,
+        id_hop_dong: id_hop_dong,
+      });
+      console.log(res.data);
+
+      const htmlString = res.data;
+
+      // Chuyển chuỗi HTML thành DOM
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlString, "text/html");
+
+      // Lấy nội dung trong class "modal-body"
+      const modalBodyElement = doc.querySelector(".modal-body");
+      const modalBodyContent = modalBodyElement ? modalBodyElement.innerHTML : "";
+
+      hopdongDetail.value = modalBodyContent;
+    } catch (err) {
+      console.error("Get Detail Hop Dong failed:", err);
+    } finally {
+      setLoading("detailHopDong");
+    }
+  };
+
+  return {
+    nhaList,
+    statsList,
+    selectedNha,
+    nhaDetail,
+    statsDetail,
+    selectedPhong,
+    phongDetail,
+    hopdongDetail,
+    isLoading,
+    status,
+    getListNha,
+    getDetailNha,
+    getDetailPhong,
+    getDetailHopDong,
+  };
 });

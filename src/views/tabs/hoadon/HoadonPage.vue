@@ -15,7 +15,7 @@
       <Loading :is-open="hoadon.isLoading.list" />
 
       <ion-list class="main-list">
-        <ThutienPage v-if="segmentValue === 'thutien'" @handleApply="handleApply" />
+        <ThutienPage v-if="segmentValue === 'thutien'" @handleApply="handleApply" @handleViewHoaDon="handleViewHoaDon" />
         <ChitietPage v-if="segmentValue === 'chitiet'" @handleViewHoaDon="handleViewHoaDon" />
       </ion-list>
 
