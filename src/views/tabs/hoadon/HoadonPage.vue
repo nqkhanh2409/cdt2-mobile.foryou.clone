@@ -19,7 +19,7 @@
         <ChitietPage v-if="segmentValue === 'chitiet'" @handleViewHoaDon="handleViewHoaDon" />
       </ion-list>
 
-      <FilterFab :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
+      <FilterFab :currentFilter="filters[segmentValue]" :defaultFilter="defaultFilters[segmentValue]" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
       <!-- Bộ Lọc Modal -->
       <FilterModal
@@ -62,8 +62,7 @@
 
 <script setup lang="ts">
 import { IonPage, IonContent, IonLabel, IonList, IonItem, IonSelect, IonSelectOption, IonDatetime, IonText } from "@ionic/vue";
-import { funnel, funnelOutline } from "ionicons/icons";
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { getMonth, getYear } from "@/utils/helper";
 
 import { useHoaDonStore } from "@/stores/hoadon";
@@ -115,13 +114,6 @@ const isFilterOpen = ref(false);
 const filters = ref({
   thutien: { ...defaultFilters["thutien"] },
   chitiet: { ...defaultFilters["chitiet"] },
-});
-
-const hasFilter = computed(() => {
-  const current = filters.value[segmentValue.value];
-  const def = defaultFilters[segmentValue.value];
-
-  return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
 });
 
 onMounted(() => {

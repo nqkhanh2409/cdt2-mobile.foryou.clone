@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1061990477811",
+    "project_id": "mobile-fcm-test-126ea",
+    "storage_bucket": "mobile-fcm-test-126ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1061990477811:android:0f456d64be3767b1816c86",
+        "android_client_info": {
+          "package_name": "com.example.fcmapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFM_4k5nFvF6Mh8JAF1PbHuIWXTTtlQ68"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

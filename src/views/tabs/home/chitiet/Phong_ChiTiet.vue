@@ -17,111 +17,114 @@
 
       <ion-list class="main-list">
         <template v-if="segmentValue === 'tinhtrang'">
-          <template v-if="nha.phongDetail.tinh_trang_san_pham == 'Trống'">
-            <div>
+          <div v-if="nha.phongDetail.tinh_trang_san_pham == 'Trống'" class="no-data ion-text-center">
+            <div class="ion-padding-top"><ion-icon class="font50" color="warning" :icon="warning" /></div>
+            <h4 class="text-silver">
               Hiện tại đang trống <br />
               Chưa có hợp đồng thuê.
-            </div>
-          </template>
+            </h4>
+          </div>
 
           <template v-else>
             <!-- Hợp đồng -->
             <div class="section">
               <div class="title text-grey"><h5>Hợp đồng</h5></div>
-              <ion-item
-                v-for="(hopdong, key) in nha.phongDetail.all_hop_dong_cho_thue"
-                :key="key"
-                :detail="false"
-                :lines="key === nha.phongDetail.all_hop_dong_cho_thue.length - 1 ? 'none' : 'full'"
-              >
-                <ion-label>
-                  <div class="sub-title">
-                    <ion-badge mode="ios" class="bg-baotra text-grey"> {{ formatMoney(hopdong.tien_coc) }} </ion-badge>
-                    <ion-badge v-if="hopdong.signature" mode="ios" color="success" class="text-white"> HĐ Online </ion-badge>
+              <template v-for="(hopdong, key) in nha.phongDetail.all_hop_dong_cho_thue">
+                <ion-item
+                  v-if="hopdong.tinh_trang_hop_dong == 'Cho thuê'"
+                  :key="key"
+                  :detail="false"
+                  :lines="key === nha.phongDetail.all_hop_dong_cho_thue.length - 1 ? 'none' : 'full'"
+                >
+                  <ion-label>
+                    <div class="sub-title">
+                      <ion-badge mode="ios" class="bg-baotra text-grey"> {{ formatMoney(hopdong.tien_coc) }} </ion-badge>
+                      <ion-badge v-if="hopdong.signature" mode="ios" color="success" class="text-white"> HĐ Online </ion-badge>
+                    </div>
+                    <ion-note>{{ hopdong.thanh_toan === "1-3" ? "Đợt 1 (1-3)" : hopdong.thanh_toan === "11-13" ? "Đợt 2 (11-13)" : "Đợt 3 (21-23)" }}</ion-note>
+                    <ion-note>NGÀY KÝ: {{ formatDate(hopdong.ngay_ky) }}</ion-note>
+                    <ion-note>HẾT HĐ: {{ formatDate(hopdong.ngay_het_han) }}</ion-note>
+                  </ion-label>
+
+                  <div class="action-icons">
+                    <ion-icon size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
+                    <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openViewDetailHopDongModal(hopdong.id)" />
                   </div>
-                  <ion-note>{{ hopdong.thanh_toan === "1-3" ? "Đợt 1 (1-3)" : hopdong.thanh_toan === "11-13" ? "Đợt 2 (11-13)" : "Đợt 3 (21-23)" }}</ion-note>
-                  <ion-note>NGÀY KÝ: {{ formatDate(hopdong.ngay_ky) }}</ion-note>
-                  <ion-note>HẾT HĐ: {{ formatDate(hopdong.ngay_het_han) }}</ion-note>
-                </ion-label>
 
-                <div class="action-icons">
-                  <ion-icon size="large" class="text-blue" :icon="play" @click="openViewClipModal(hopdong.id)" />
-                  <ion-icon size="large" class="text-info" :icon="imageIcon" @click="openViewDetailHopDongModal(hopdong.id)" />
-                </div>
+                  <div style="display: none">
+                    <a
+                      v-if="hopdong.video_checkin"
+                      data-type="video"
+                      :data-gallery="`hopdong-checkin1-${hopdong.id}`"
+                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin}`"
+                    >
+                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin}/mqdefault.jpg`" />
+                    </a>
+                    <a
+                      v-if="hopdong.video_checkin_2"
+                      data-type="video"
+                      :data-gallery="`hopdong-checkin2-${hopdong.id}`"
+                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin_2}`"
+                    >
+                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin_2}/mqdefault.jpg`" />
+                    </a>
+                    <a
+                      v-if="hopdong.video_checkout"
+                      data-type="video"
+                      :data-gallery="`hopdong-checkout1-${hopdong.id}`"
+                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
+                    >
+                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
+                    </a>
+                    <a
+                      v-if="hopdong.video_checkout_2"
+                      data-type="video"
+                      :data-gallery="`hopdong-checkout2-${hopdong.id}`"
+                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
+                    >
+                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
+                    </a>
+                  </div>
 
-                <div style="display: none">
-                  <a
-                    v-if="hopdong.video_checkin"
-                    data-type="video"
-                    :data-gallery="`hopdong-checkin1-${hopdong.id}`"
-                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin}`"
+                  <!-- Chi tiết hợp đồng Modal -->
+                  <SheetModal
+                    contentClass="main-content"
+                    :initial-breakpoint="1"
+                    :breakpoints="[0, 1]"
+                    :isOpen="activeHopdongDetailId === hopdong.id"
+                    @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
                   >
-                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin}/mqdefault.jpg`" />
-                  </a>
-                  <a
-                    v-if="hopdong.video_checkin_2"
-                    data-type="video"
-                    :data-gallery="`hopdong-checkin2-${hopdong.id}`"
-                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin_2}`"
-                  >
-                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin_2}/mqdefault.jpg`" />
-                  </a>
-                  <a
-                    v-if="hopdong.video_checkout"
-                    data-type="video"
-                    :data-gallery="`hopdong-checkout1-${hopdong.id}`"
-                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
-                  >
-                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
-                  </a>
-                  <a
-                    v-if="hopdong.video_checkout_2"
-                    data-type="video"
-                    :data-gallery="`hopdong-checkout2-${hopdong.id}`"
-                    :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
-                  >
-                    <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
-                  </a>
-                </div>
+                    <template #content>
+                      <Loading :is-open="nha.isLoading.detailHopDong" />
+                      <div v-html="nha.hopdongDetail"></div>
+                    </template>
+                  </SheetModal>
 
-                <!-- Chi tiết hợp đồng Modal -->
-                <SheetModal
-                  contentClass="main-content"
-                  :initial-breakpoint="1"
-                  :breakpoints="[0, 1]"
-                  :isOpen="activeHopdongDetailId === hopdong.id"
-                  @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
-                >
-                  <template #content>
-                    <Loading :is-open="nha.isLoading.detailHopDong" />
-                    <div v-html="nha.hopdongDetail"></div>
-                  </template>
-                </SheetModal>
-
-                <!-- CLIP Modal -->
-                <SheetModal
-                  contentClass="main-content"
-                  :initial-breakpoint="0.25"
-                  :breakpoints="[0, 0.25, 0.5]"
-                  :isOpen="activeHopdongId === hopdong.id"
-                  @update:is-open="(val) => (activeHopdongId = val ? hopdong.id : null)"
-                >
-                  <template #content>
-                    <ion-button v-if="hopdong.video_checkin" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin1-${hopdong.id}`)">
-                      <ion-icon slot="start" :icon="play" /> Xem clip checkin 1
-                    </ion-button>
-                    <ion-button v-if="hopdong.video_checkin_2" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin2-${hopdong.id}`)">
-                      <ion-icon slot="start" :icon="play" /> Xem clip checkin 2
-                    </ion-button>
-                    <ion-button v-if="hopdong.video_checkout" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout1-${hopdong.id}`)">
-                      <ion-icon slot="start" :icon="play" /> Xem clip checkout 1
-                    </ion-button>
-                    <ion-button v-if="hopdong.video_checkout_2" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout2-${hopdong.id}`)">
-                      <ion-icon slot="start" :icon="play" /> Xem clip checkout 2
-                    </ion-button>
-                  </template>
-                </SheetModal>
-              </ion-item>
+                  <!-- CLIP Modal -->
+                  <SheetModal
+                    contentClass="main-content"
+                    :initial-breakpoint="0.25"
+                    :breakpoints="[0, 0.25, 0.5]"
+                    :isOpen="activeHopdongId === hopdong.id"
+                    @update:is-open="(val) => (activeHopdongId = val ? hopdong.id : null)"
+                  >
+                    <template #content>
+                      <ion-button v-if="hopdong.video_checkin" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin1-${hopdong.id}`)">
+                        <ion-icon slot="start" :icon="play" /> Xem clip checkin 1
+                      </ion-button>
+                      <ion-button v-if="hopdong.video_checkin_2" mode="ios" expand="block" class="btn-bg-primary" @click="openGallery($event, `hopdong-checkin2-${hopdong.id}`)">
+                        <ion-icon slot="start" :icon="play" /> Xem clip checkin 2
+                      </ion-button>
+                      <ion-button v-if="hopdong.video_checkout" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout1-${hopdong.id}`)">
+                        <ion-icon slot="start" :icon="play" /> Xem clip checkout 1
+                      </ion-button>
+                      <ion-button v-if="hopdong.video_checkout_2" mode="ios" expand="block" class="btn-bg-danger" @click="openGallery($event, `hopdong-checkout2-${hopdong.id}`)">
+                        <ion-icon slot="start" :icon="play" /> Xem clip checkout 2
+                      </ion-button>
+                    </template>
+                  </SheetModal>
+                </ion-item>
+              </template>
             </div>
 
             <!-- Thông tin khách thuê -->
@@ -293,7 +296,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
 import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail, IonButton } from "@ionic/vue";
-import { image as imageIcon, key, play } from "ionicons/icons";
+import { image as imageIcon, key, play, warning } from "ionicons/icons";
 
 import { AD_IMAGES_URL, diffDates, formatDate, formatMoney } from "@/utils/helper";
 import { useNhaStore } from "@/stores/nha";

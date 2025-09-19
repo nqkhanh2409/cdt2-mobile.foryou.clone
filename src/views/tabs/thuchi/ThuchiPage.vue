@@ -5,9 +5,9 @@
     <ion-content fullscreen scroll-events fixed-slot-placement="before" class="main-content" ref="contentRef" :scroll-y="filters.thu_chi.nha ? true : false">
       <Loading :is-open="thuchi.isLoading.list" />
 
-      <div v-if="!filters.thu_chi.nha" class="no-data">
-        <div><ion-icon class="font50" :icon="warning" /></div>
-        <h4>Bạn vui lòng chọn nhà</h4>
+      <div v-if="!filters.thu_chi.nha" class="no-data ion-text-center">
+        <div class="ion-padding-top"><ion-icon class="font50" color="warning" :icon="home" /></div>
+        <h4 class="text-silver">Bạn vui lòng chọn nhà</h4>
       </div>
 
       <ion-list v-if="filters.thu_chi.nha && !thuchi.isLoading.list" class="main-list">
@@ -194,7 +194,7 @@
         </div>
       </ion-list>
 
-      <FilterFab :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
+      <FilterFab :currentFilter="filters[segmentValue]" :defaultFilter="defaultFilters[segmentValue]" :scrollTarget="contentRef" @click="isFilterOpen = true" />
 
       <FilterModal
         title="Bộ lọc thu chi"
@@ -245,7 +245,7 @@ import {
   IonAvatar,
   IonIcon,
 } from "@ionic/vue";
-import { funnelOutline, funnel, warning } from "ionicons/icons";
+import { home } from "ionicons/icons";
 import { computed, onMounted, ref, watch } from "vue";
 import { AD_IMAGES_URL, formatDate, formatMoney, FORYOU_IMAGES_URL, getMonth, getYear } from "@/utils/helper";
 
@@ -260,7 +260,7 @@ import ViewHoaDon from "../hoadon/chitiet/ViewHoaDon.vue";
 import "./ThuchiPage.css";
 
 const handleApply = () => {
-  console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
+  // console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
   thuchi.getThuChi(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].thoi_gian);
 };
 
@@ -289,13 +289,6 @@ const isThoiGianModalOpen = ref(false);
 const isFilterOpen = ref(false);
 const filters = ref({
   thu_chi: { ...defaultFilters["thu_chi"] },
-});
-
-const hasFilter = computed(() => {
-  const current = filters.value[segmentValue.value];
-  const def = defaultFilters[segmentValue.value];
-
-  return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
 });
 
 const thu = computed(() => {

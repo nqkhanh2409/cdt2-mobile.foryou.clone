@@ -17,12 +17,14 @@ export const useNhaStore = defineStore("nha", () => {
   const selectedPhong = ref<Record<string, any>>({});
   const phongDetail = ref<Record<string, any>>({});
   const hopdongDetail = ref("");
+  const detailAllSanPham = ref<Record<string, any>[]>([]);
 
   const isLoading = ref({
     list: false,
     detailNha: false,
     detailPhong: false,
     detailHopDong: false,
+    detailAllSanPham: false,
   });
 
   const status = ref<{
@@ -149,6 +151,29 @@ export const useNhaStore = defineStore("nha", () => {
     }
   };
 
+  const getDetailPopupSP = async (tab: string) => {
+    resetAllStatus();
+    setLoading("detailAllSanPham");
+
+    try {
+      const res = await api.post(`${prefix}/getDetailPopupSP_Mobile`, {
+        id_user: auth.user?.id,
+        tab: tab,
+      });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        return;
+      }
+
+      detailAllSanPham.value = res.data.data;
+    } catch (err) {
+      console.error("Get Detail All San Pham failed:", err);
+    } finally {
+      setLoading("detailAllSanPham");
+    }
+  };
+
   return {
     nhaList,
     statsList,
@@ -158,11 +183,13 @@ export const useNhaStore = defineStore("nha", () => {
     selectedPhong,
     phongDetail,
     hopdongDetail,
+    detailAllSanPham,
     isLoading,
     status,
     getListNha,
     getDetailNha,
     getDetailPhong,
     getDetailHopDong,
+    getDetailPopupSP,
   };
 });

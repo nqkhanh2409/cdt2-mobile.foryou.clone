@@ -1,8 +1,8 @@
 <template>
   <ion-fab horizontal="end" vertical="bottom" slot="fixed">
     <transition name="fab-fade">
-      <ion-fab-button v-if="visible" :color="color" class="ion-margin-bottom" @click="$emit('click')">
-        <ion-icon :icon="icon" />
+      <ion-fab-button v-if="visible" :color="color" class="ion-margin-bottom" @click="emit('click')">
+        <ion-icon :icon="hasFilter ? funnel : funnelOutline" />
       </ion-fab-button>
     </transition>
   </ion-fab>
@@ -10,21 +10,24 @@
 
 <script setup lang="ts">
 import { IonFab, IonFabButton, IonIcon } from "@ionic/vue";
-import { ref, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, onMounted, onBeforeUnmount, watch, computed } from "vue";
+import { funnel, funnelOutline } from "ionicons/icons";
 import "./FilterFab.css";
 
-const props = defineProps<{
-  icon: string; // icon ionicons
-  color?: string; // màu nút
-  scrollTarget?: HTMLElement | null; // ref ion-content truyền từ cha
-}>();
+const props = defineProps({
+  currentFilter: { type: Object, default: {} },
+  defaultFilter: { type: Object, default: {} },
+  color: { type: String, default: "secondary" },
+  scrollTarget: { type: Object as () => HTMLElement | null, default: null }, // ref ion-content truyền từ cha
+});
 
 const emit = defineEmits<{
   (e: "click"): void;
 }>();
 
-const visible = ref(true);
 let lastScrollTop = 0;
+const visible = ref(true);
+const hasFilter = computed(() => Object.keys(props.defaultFilter).some((key) => props.currentFilter[key] !== props.defaultFilter[key]));
 
 const handleScroll = (ev: any) => {
   const scrollTop = ev.detail.scrollTop;
@@ -48,19 +51,19 @@ const detachListener = (el: any) => {
 };
 
 onMounted(() => {
-  attachListener(props.scrollTarget || null);
+  attachListener(props.scrollTarget);
 });
 
 onBeforeUnmount(() => {
-  detachListener(props.scrollTarget || null);
+  detachListener(props.scrollTarget);
 });
 
 // Nếu scrollTarget thay đổi (khi chuyển trang)
 watch(
   () => props.scrollTarget,
   (newVal, oldVal) => {
-    detachListener(oldVal || null);
-    attachListener(newVal || null);
+    detachListener(oldVal);
+    attachListener(newVal);
   }
 );
 </script>

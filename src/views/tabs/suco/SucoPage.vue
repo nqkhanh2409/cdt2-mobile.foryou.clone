@@ -83,7 +83,13 @@
         </ion-item>
       </ion-list>
 
-      <FilterFab v-if="segmentValue !== 'moi'" :icon="hasFilter ? funnel : funnelOutline" color="secondary" :scrollTarget="contentRef" @click="isFilterOpen = true" />
+      <FilterFab
+        v-if="segmentValue !== 'moi'"
+        :currentFilter="filters[segmentValue]"
+        :defaultFilter="defaultFilters[segmentValue]"
+        :scrollTarget="contentRef"
+        @click="isFilterOpen = true"
+      />
 
       <FilterModal
         title="Bộ lọc sự cố"
@@ -132,7 +138,7 @@
 <script setup lang="ts">
 import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText, IonButton } from "@ionic/vue";
 import { funnelOutline, funnel, play, image as imageIcon } from "ionicons/icons";
-import { computed, onMounted, ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { AD_IMAGES_URL, formatDate, formatTime } from "@/utils/helper";
 
 import { useSuCoStore } from "@/stores/suco";
@@ -150,7 +156,6 @@ const limitedUsers = (users: any[]) => users.slice(0, maxVisible);
 const extraCount = (users: any[]) => (users.length > maxVisible ? users.length - maxVisible : 0);
 const openViewClipModal = (id: number) => (activeCongviecId.value = id);
 const onSegmentChanged = (value: string) => {
-  console.log(filters.value[value as keyof typeof filters.value]);
   filters.value = {
     moi: { ...defaultFilters["moi"] },
     dang: { ...defaultFilters["dang"] },
@@ -161,7 +166,7 @@ const onSegmentChanged = (value: string) => {
 };
 
 const handleApply = () => {
-  console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
+  // console.log(filters.value[segmentValue.value as keyof typeof filters.value]);
   if (segmentValue.value === "dang") suco.getListCongViec(segmentValue.value, filters.value[segmentValue.value].nha);
   if (segmentValue.value === "lich_su")
     suco.getListCongViec(segmentValue.value, filters.value[segmentValue.value].nha, filters.value[segmentValue.value].tu_ngay, filters.value[segmentValue.value].den_ngay);
@@ -192,13 +197,6 @@ const filters = ref({
   moi: { ...defaultFilters["moi"] },
   dang: { ...defaultFilters["dang"] },
   lich_su: { ...defaultFilters["lich_su"] },
-});
-
-const hasFilter = computed(() => {
-  const current = filters.value[segmentValue.value];
-  const def = defaultFilters[segmentValue.value];
-
-  return (Object.keys(def) as (keyof typeof def)[]).some((key) => current[key] !== def[key]);
 });
 
 onMounted(() => {
