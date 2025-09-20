@@ -5,14 +5,14 @@ import api from "@/utils/axios";
 
 const prefix = "thong-bao";
 
-const auth = useAuthStore();
-
 export const useNotificationStore = defineStore("notification", () => {
+  const auth = useAuthStore();
+
   const notifications = ref<Record<string, any>[]>([]);
   const loading = ref(false);
   const error = ref<string | null>(null);
 
-  // 📌 Lấy danh sách thông báo từ server
+  // 📌 Lấy danh sách thông báo
   const fetchNotifications = async () => {
     loading.value = true;
     error.value = null;
@@ -53,23 +53,43 @@ export const useNotificationStore = defineStore("notification", () => {
     }
   };
 
-  // 📌 Đánh dấu tất cả là đã đọc
-  const markAllAsRead = async () => {
-    notifications.value.forEach((n: any) => (n.read = true));
-    try {
-      await api.post(`/notifications/read-all`);
-    } catch (err) {
-      console.error("Mark all read failed:", err);
-    }
-  };
+  // // 📌 Đánh dấu tất cả là đã đọc
+  // const markAllAsRead = async () => {
+  //   notifications.value.forEach((n: any) => (n.read = true));
+  //   try {
+  //     await api.post(`/notifications/read-all`);
+  //   } catch (err) {
+  //     console.error("Mark all read failed:", err);
+  //   }
+  // };
 
-  // 📌 Xoá 1 thông báo
-  const removeNotification = async (id: number | string) => {
-    notifications.value = notifications.value.filter((n: any) => n.id !== id);
+  // // 📌 Xoá 1 thông báo
+  // const removeNotification = async (id: number | string) => {
+  //   notifications.value = notifications.value.filter((n: any) => n.id !== id);
+  //   try {
+  //     await api.delete(`/notifications/${id}`);
+  //   } catch (err) {
+  //     console.error("Remove notification failed:", err);
+  //   }
+  // };
+
+  // Lưu FCM token
+  const saveFcmToken = async (fcm_token: string) => {
     try {
-      await api.delete(`/notifications/${id}`);
-    } catch (err) {
-      console.error("Remove notification failed:", err);
+      const res = await api.post(`${prefix}/saveFcmToken`, {
+        id_user: auth.user?.id,
+        fcm_token: fcm_token,
+      });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        return;
+      }
+
+      console.log("Saved FCM Token successfully");
+    } catch (err: any) {
+      console.error("Fetch notifications error:", err);
+    } finally {
     }
   };
 
@@ -79,7 +99,8 @@ export const useNotificationStore = defineStore("notification", () => {
     error,
     fetchNotifications,
     markAsRead,
-    markAllAsRead,
-    removeNotification,
+    // markAllAsRead,
+    // removeNotification,
+    saveFcmToken,
   };
 });

@@ -3,14 +3,15 @@ import { ref, computed } from "vue";
 import { Preferences } from "@capacitor/preferences";
 import api from "@/utils/axios";
 import router from "@/router";
+import { useNotificationStore } from "./notification";
 
 const prefix = "account";
 
 export const useAuthStore = defineStore("auth", () => {
+  const notiStore = useNotificationStore();
+
   const user = ref<Record<string, any> | null>(null);
-
   const isLoading = ref(false);
-
   const isAuthenticated = computed(() => user.value !== null);
 
   const status = ref<{
@@ -49,10 +50,16 @@ export const useAuthStore = defineStore("auth", () => {
 
       user.value = { ...res.data.data.user };
       await Preferences.set({ key: "user", value: JSON.stringify(user.value) });
+
+      // Thông báo
+      const fcm_token = await Preferences.get({ key: "fcm_token" });
+      if (fcm_token.value) notiStore.saveFcmToken(fcm_token.value);
+
       router.push("/tabs");
       return true;
     } catch (err) {
       console.error("Login failed:", err);
+      return false;
     } finally {
       setLoading();
     }
