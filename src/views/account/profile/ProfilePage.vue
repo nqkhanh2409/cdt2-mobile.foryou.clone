@@ -32,14 +32,59 @@
           </ion-item>
         </div>
       </ion-list>
+
+      <ion-card v-if="deviceInfo" color="medium" mode="ios">
+        <ion-card-header>
+          <ion-card-title>Model: {{ deviceInfo.info.model }}</ion-card-title>
+          <ion-card-subtitle>Manufacturer: {{ deviceInfo.info.manufacturer }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list>
+            <ion-item>
+              <ion-label>UUID</ion-label>
+              <ion-note slot="end">{{ deviceInfo.id.identifier }}</ion-note>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Platform</ion-label>
+              <ion-note slot="end">{{ deviceInfo.info.platform }}</ion-note>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>OS Version</ion-label>
+              <ion-note slot="end">{{ deviceInfo.info.osVersion }}</ion-note>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>App đang dùng bộ nhớ</ion-label>
+              <ion-note slot="end">{{ formatBytes(deviceInfo.info.memUsed) }}</ion-note>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Giả lập?</ion-label>
+              <ion-note slot="end">{{ deviceInfo.info.isVirtual ? "Có" : "Không" }}</ion-note>
+            </ion-item>
+
+            <ion-item lines="none">
+              <ion-label>WebView Version</ion-label>
+              <ion-note slot="end">{{ deviceInfo.info.webViewVersion }}</ion-note>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-spinner v-else name="dots"></ion-spinner>
     </template>
   </BaseModal>
 </template>
 
 <script setup lang="ts">
-import { IonLabel, IonBadge, IonList, IonItem, IonText } from "@ionic/vue";
-import { useAuthStore } from "@/stores/auth";
+import { onMounted, ref } from "vue";
+import { IonLabel, IonBadge, IonList, IonItem, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonNote, IonSpinner } from "@ionic/vue";
+import { Device } from "@capacitor/device";
 import { formatDate } from "@/utils/helper";
+import { useAuthStore } from "@/stores/auth";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import "./ProfilePage.css";
 
@@ -47,11 +92,24 @@ const props = defineProps<{
   isOpen: boolean;
 }>();
 
-const auth = useAuthStore();
-
 const emit = defineEmits<{
   (e: "update:isOpen", value: boolean): void;
 }>();
 
+const auth = useAuthStore();
+const deviceInfo = ref<any>(null);
+
 const closeModal = () => emit("update:isOpen", false);
+const formatBytes = (bytes?: number) => {
+  if (!bytes) return "0 B";
+  const sizes = ["B", "KB", "MB", "GB", "TB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(1024));
+  return `${(bytes / Math.pow(1024, i)).toFixed(2)} ${sizes[i]}`;
+};
+
+onMounted(async () => {
+  const info = await Device.getInfo();
+  const id = await Device.getId();
+  deviceInfo.value = { info, id };
+});
 </script>

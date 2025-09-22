@@ -66,8 +66,10 @@ export const useAuthStore = defineStore("auth", () => {
   };
 
   const logout = async () => {
-    user.value = null;
+    setLoading();
     await Preferences.remove({ key: "user" });
+    user.value = null;
+    setLoading();
     router.push("/login");
   };
 

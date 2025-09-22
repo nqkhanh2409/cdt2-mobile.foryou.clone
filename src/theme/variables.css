@@ -142,6 +142,20 @@ ion-header ion-toolbar:first-of-type {
   height: 60px;
 } */
 
+ion-toast.main-toast::part(container) {
+  align-items: start;
+}
+
+ion-toast.main-toast::part(icon) {
+  padding-top: 30px;
+  background-image: url("/src/assets/images/logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 30px;
+  height: 30px;
+}
+
 /* Scroll ngang */
 .scroll-container {
   display: flex;

@@ -9,12 +9,12 @@ export const useNotificationStore = defineStore("notification", () => {
   const auth = useAuthStore();
 
   const notifications = ref<Record<string, any>[]>([]);
-  const loading = ref(false);
+  const isLoading = ref(false);
   const error = ref<string | null>(null);
 
   // 📌 Lấy danh sách thông báo
   const fetchNotifications = async () => {
-    loading.value = true;
+    isLoading.value = true;
     error.value = null;
     try {
       const res = await api.post(`${prefix}/getListHoatDong`, {
@@ -28,12 +28,19 @@ export const useNotificationStore = defineStore("notification", () => {
         return;
       }
 
-      notifications.value = res.data.allHoatDong;
+      const newNotifications = res.data.allHoatDong;
+      // Kiểm tra và chỉ lấy những thông báo chưa có trong danh sách hiện tại
+      const uniqueNotifications = newNotifications.filter((newNotification: any) => {
+        return !notifications.value.some((existingNotification: any) => existingNotification.id === newNotification.id);
+      });
+
+      // Thêm các thông báo mới vào danh sách hiện tại
+      if (uniqueNotifications.length > 0) notifications.value = [...uniqueNotifications, ...notifications.value];
     } catch (err: any) {
       console.error("Fetch notifications error:", err);
       error.value = "Không tải được thông báo";
     } finally {
-      loading.value = false;
+      isLoading.value = false;
     }
   };
 
@@ -73,7 +80,6 @@ export const useNotificationStore = defineStore("notification", () => {
   //   }
   // };
 
-  // Lưu FCM token
   const saveFcmToken = async (fcm_token: string) => {
     try {
       const res = await api.post(`${prefix}/saveFcmToken`, {
@@ -83,24 +89,41 @@ export const useNotificationStore = defineStore("notification", () => {
       console.log(res.data);
 
       if (!res.data.status) {
-        return;
+        return false;
       }
 
-      console.log("Saved FCM Token successfully");
+      return true;
     } catch (err: any) {
-      console.error("Fetch notifications error:", err);
+      console.error("Save FCM Token error:", err);
+    } finally {
+    }
+  };
+
+  const destroyFcmToken = async () => {
+    try {
+      const res = await api.post(`${prefix}/destroyFcmToken`, { id_user: auth.user?.id });
+      console.log(res.data);
+
+      if (!res.data.status) {
+        return false;
+      }
+
+      return true;
+    } catch (err: any) {
+      console.error("Destroy FCM Token error:", err);
     } finally {
     }
   };
 
   return {
     notifications,
-    loading,
+    isLoading,
     error,
     fetchNotifications,
     markAsRead,
     // markAllAsRead,
     // removeNotification,
     saveFcmToken,
+    destroyFcmToken,
   };
 });
