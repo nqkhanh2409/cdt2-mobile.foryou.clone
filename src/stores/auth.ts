@@ -68,6 +68,7 @@ export const useAuthStore = defineStore("auth", () => {
   const logout = async () => {
     setLoading();
     await Preferences.remove({ key: "user" });
+    await notiStore.destroyFcmToken();
     user.value = null;
     setLoading();
     router.push("/login");

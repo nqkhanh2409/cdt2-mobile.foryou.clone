@@ -43,7 +43,7 @@
             </ion-label>
 
             <div class="action-icons">
-              <ion-button size="small" fill="outline" @click.stop="openLocation(item.vi_tri)">
+              <ion-button mode="ios" size="small" fill="outline" @click.stop="openLocation(item.vi_tri)">
                 <ion-icon slot="icon-only" :icon="location" />
               </ion-button>
             </div>

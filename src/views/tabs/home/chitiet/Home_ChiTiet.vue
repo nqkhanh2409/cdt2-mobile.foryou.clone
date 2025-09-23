@@ -73,6 +73,24 @@
                   </template>
                 </ion-label>
 
+                <ion-label v-if="phong.hop_dong_cho_thue.all_khach.length === 0">
+                  <div class="sub-title">
+                    <ion-badge mode="ios" color="light"> {{ phong.ten }} </ion-badge>
+                    <ion-badge mode="ios" class="text-white" :color="getBadgeColor(phong.tinh_trang_san_pham)">
+                      {{ phong.tinh_trang_san_pham }}
+                      <template
+                        v-if="phong.tinh_trang_san_pham == 'Báo trả' || phong.tinh_trang_san_pham == 'Báo trả / Giữ chỗ' || phong.tinh_trang_san_pham == 'Báo trả / Cho thuê'"
+                      >
+                        ({{ formatDate(phong.ngay_bao_tra) }})
+                      </template>
+                      <template v-else-if="phong.tinh_trang_san_pham == 'Giữ chỗ' || phong.tinh_trang_san_pham == 'Báo trả / Giữ chỗ'">
+                        ({{ formatDate(phong.ngay_giu_cho) }})
+                      </template>
+                    </ion-badge>
+                  </div>
+                  <div class="text-grey font13">NGÀY KÝ: {{ formatDate(phong.hop_dong_cho_thue.ngay_ky) }}</div>
+                </ion-label>
+
                 <ion-text>
                   <div class="text-grey font14">{{ formatMoney(phong.hop_dong_cho_thue.tien_coc) }}</div>
                   <div class="text-grey font14">{{ formatMoney(phong.hop_dong_cho_thue.gia_thue) }}</div>

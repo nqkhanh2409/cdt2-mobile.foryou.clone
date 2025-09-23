@@ -89,6 +89,7 @@
                   <!-- Chi tiết hợp đồng Modal -->
                   <SheetModal
                     contentClass="main-content"
+                    :style="`${FORYOU_IMAGES_URL}/template/assets/css/bootstrap.min.css`"
                     :initial-breakpoint="1"
                     :breakpoints="[0, 1]"
                     :isOpen="activeHopdongDetailId === hopdong.id"
@@ -298,7 +299,7 @@ import { onMounted, ref, watch } from "vue";
 import { IonIcon, IonLabel, IonBadge, IonNote, IonList, IonItem, IonText, IonThumbnail, IonButton } from "@ionic/vue";
 import { image as imageIcon, key, play, warning } from "ionicons/icons";
 
-import { AD_IMAGES_URL, diffDates, formatDate, formatMoney } from "@/utils/helper";
+import { AD_IMAGES_URL, diffDates, formatDate, formatMoney, FORYOU_IMAGES_URL } from "@/utils/helper";
 import { useNhaStore } from "@/stores/nha";
 import { useGlightbox } from "@/components/Lightbox/Lightbox";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";

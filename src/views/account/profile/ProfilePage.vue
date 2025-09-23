@@ -82,7 +82,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import { IonLabel, IonBadge, IonList, IonItem, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonNote, IonSpinner } from "@ionic/vue";
-import { Device } from "@capacitor/device";
+import { getDeviceInfo } from "@/utils/device";
 import { formatDate } from "@/utils/helper";
 import { useAuthStore } from "@/stores/auth";
 import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
@@ -108,8 +108,7 @@ const formatBytes = (bytes?: number) => {
 };
 
 onMounted(async () => {
-  const info = await Device.getInfo();
-  const id = await Device.getId();
-  deviceInfo.value = { info, id };
+  deviceInfo.value = await getDeviceInfo();
+  // console.log(deviceInfo.value);
 });
 </script>

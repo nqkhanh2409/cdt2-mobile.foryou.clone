@@ -358,6 +358,7 @@ watch(so_tien_thu_duoc, (val) => {
   }
 });
 
+// theo dõi Chi Tiết Thanh Toán Modal
 watch(activeHoadonId, (val) => {
   if (!val) {
     hoadon.thanhtoanDetail = {};
@@ -368,6 +369,7 @@ watch(activeHoadonId, (val) => {
   }
 });
 
+// theo dõi Chi Tiết Hóa Đơn Modal
 watch(activeViewHoadonId, (val) => {
   hoadon.hoadonDetail = {};
   hoadon.hopdong = {};
