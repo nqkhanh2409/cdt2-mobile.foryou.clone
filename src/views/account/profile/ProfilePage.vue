@@ -33,7 +33,7 @@
         </div>
       </ion-list>
 
-      <ion-card v-if="deviceInfo" color="medium" mode="ios">
+      <!-- <ion-card v-if="deviceInfo" color="medium" mode="ios">
         <ion-card-header>
           <ion-card-title>Model: {{ deviceInfo.info.model }}</ion-card-title>
           <ion-card-subtitle>Manufacturer: {{ deviceInfo.info.manufacturer }}</ion-card-subtitle>
@@ -72,16 +72,14 @@
             </ion-item>
           </ion-list>
         </ion-card-content>
-      </ion-card>
-
-      <ion-spinner v-else name="dots"></ion-spinner>
+      </ion-card> -->
     </template>
   </BaseModal>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { IonLabel, IonBadge, IonList, IonItem, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonNote, IonSpinner } from "@ionic/vue";
+import { IonLabel, IonBadge, IonList, IonItem, IonText, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonNote } from "@ionic/vue";
 import { getDeviceInfo } from "@/utils/device";
 import { formatDate } from "@/utils/helper";
 import { useAuthStore } from "@/stores/auth";

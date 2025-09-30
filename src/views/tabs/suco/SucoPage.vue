@@ -56,12 +56,8 @@
             </template>
 
             <!-- Video -->
-            <a v-if="congviec.video" data-type="video" :data-gallery="`congviec-video-${congviec.id}`" :href="`https://www.youtube.com/watch?v=${congviec.video}`">
-              <img :src="`https://img.youtube.com/vi/${congviec.video}/mqdefault.jpg`" />
-            </a>
-            <a v-if="congviec.video_1" data-type="video" :data-gallery="`congviec-video1-${congviec.id}`" :href="`https://www.youtube.com/watch?v=${congviec.video_1}`">
-              <img :src="`https://img.youtube.com/vi/${congviec.video_1}/mqdefault.jpg`" />
-            </a>
+            <VideoGallery v-if="congviec.video" :galleryKey="`congviec-video-${congviec.id}`" :videoId="congviec.video" />
+            <VideoGallery v-if="congviec.video_1" :galleryKey="`congviec-video1-${congviec.id}`" :videoId="congviec.video_1" />
           </div>
 
           <SheetModal
@@ -137,7 +133,7 @@
 
 <script setup lang="ts">
 import { IonPage, IonContent, IonLabel, IonList, IonItem, IonAvatar, IonBadge, IonNote, IonIcon, IonSelect, IonSelectOption, IonDatetime, IonText, IonButton } from "@ionic/vue";
-import { funnelOutline, funnel, play, image as imageIcon } from "ionicons/icons";
+import { play, image as imageIcon } from "ionicons/icons";
 import { onMounted, ref, watch } from "vue";
 import { AD_IMAGES_URL, formatDate, formatTime } from "@/utils/helper";
 
@@ -147,6 +143,7 @@ import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import FilterFab from "@/components/FloatingFab/FilterFab/FilterFab.vue";
 import FilterModal from "@/components/Modal/FilterModal/FilterModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
+import VideoGallery from "@/components/VideoGallery/VideoGallery.vue";
 import AppHeader from "@/components/Layout/AppHeader.vue";
 import Loading from "@/components/Loading/Loading.vue";
 import "./SucoPage.css";
@@ -161,7 +158,6 @@ const onSegmentChanged = (value: string) => {
     dang: { ...defaultFilters["dang"] },
     lich_su: { ...defaultFilters["lich_su"] },
   };
-
   suco.getListCongViec(value);
 };
 

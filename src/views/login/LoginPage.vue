@@ -9,7 +9,7 @@
             <div class="text-title ion-text-center">
               <img src="/src/assets/images/logo.png" width="80" />
               <ion-text color="light">
-                <h5>PHẦN MỀM QUẢN LÝ <br />NHÀ TRỌ</h5>
+                <h5>QUẢN LÝ NHÀ TRỌ TỪ A-Z</h5>
               </ion-text>
             </div>
           </div>
@@ -32,8 +32,7 @@
           </ion-text>
 
           <ion-button mode="ios" expand="block" type="submit">Đăng nhập</ion-button>
-
-          <ion-text class="forgot-password">Quên mật khẩu?</ion-text>
+          <!-- <ion-text class="forgot-password">Quên mật khẩu?</ion-text> -->
         </form>
       </div>
     </ion-content>
@@ -41,11 +40,11 @@
 </template>
 
 <script setup lang="ts">
-import { Keyboard } from "@capacitor/keyboard";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import { IonPage, IonContent, IonItem, IonInput, IonButton, IonText, IonIcon } from "@ionic/vue";
 import { callOutline, lockClosedOutline } from "ionicons/icons";
-import { onBeforeUnmount, onMounted, ref } from "vue";
-
+import { Capacitor } from "@capacitor/core";
+import { Keyboard } from "@capacitor/keyboard";
 import { useAuthStore } from "@/stores/auth";
 import Loading from "@/components/Loading/Loading.vue";
 import "./LoginPage.css";
@@ -63,19 +62,21 @@ const handleSubmit = async () => {
 };
 
 onMounted(() => {
-  Keyboard.addListener("keyboardWillShow", (info) => {
-    const offset = Math.min(info.keyboardHeight, 100);
-    document.body.style.setProperty("--keyboard-offset", offset + "px");
-    document.body.classList.add("keyboard-open");
-  });
+  if (Capacitor.isNativePlatform()) {
+    Keyboard.addListener("keyboardWillShow", (info) => {
+      const offset = Math.min(info.keyboardHeight, 100);
+      document.body.style.setProperty("--keyboard-offset", offset + "px");
+      document.body.classList.add("keyboard-open");
+    });
 
-  Keyboard.addListener("keyboardWillHide", () => {
-    document.body.style.removeProperty("--keyboard-offset");
-    document.body.classList.remove("keyboard-open");
-  });
+    Keyboard.addListener("keyboardWillHide", () => {
+      document.body.style.removeProperty("--keyboard-offset");
+      document.body.classList.remove("keyboard-open");
+    });
+  }
 });
 
 onBeforeUnmount(() => {
-  Keyboard.removeAllListeners();
+  if (Capacitor.isNativePlatform()) Keyboard.removeAllListeners();
 });
 </script>

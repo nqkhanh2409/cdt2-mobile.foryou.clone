@@ -131,7 +131,7 @@ export const useNhaStore = defineStore("nha", () => {
         user_id: auth.user?.id,
         id_hop_dong: id_hop_dong,
       });
-      console.log(res.data);
+      // console.log(res.data);
 
       const htmlString = res.data;
 

@@ -52,49 +52,23 @@
                   </div>
 
                   <div style="display: none">
-                    <a
-                      v-if="hopdong.video_checkin"
-                      data-type="video"
-                      :data-gallery="`hopdong-checkin1-${hopdong.id}`"
-                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin}`"
-                    >
-                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin}/mqdefault.jpg`" />
-                    </a>
-                    <a
-                      v-if="hopdong.video_checkin_2"
-                      data-type="video"
-                      :data-gallery="`hopdong-checkin2-${hopdong.id}`"
-                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkin_2}`"
-                    >
-                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkin_2}/mqdefault.jpg`" />
-                    </a>
-                    <a
-                      v-if="hopdong.video_checkout"
-                      data-type="video"
-                      :data-gallery="`hopdong-checkout1-${hopdong.id}`"
-                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
-                    >
-                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
-                    </a>
-                    <a
-                      v-if="hopdong.video_checkout_2"
-                      data-type="video"
-                      :data-gallery="`hopdong-checkout2-${hopdong.id}`"
-                      :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
-                    >
-                      <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
-                    </a>
+                    <VideoGallery v-if="hopdong.video_checkin" :galleryKey="`hopdong-checkin1-${hopdong.id}`" :videoId="hopdong.video_checkin" />
+                    <VideoGallery v-if="hopdong.video_checkin_2" :galleryKey="`hopdong-checkin2-${hopdong.id}`" :videoId="hopdong.video_checkin_2" />
+                    <VideoGallery v-if="hopdong.video_checkout" :galleryKey="`hopdong-checkout1-${hopdong.id}`" :videoId="hopdong.video_checkout" />
+                    <VideoGallery v-if="hopdong.video_checkout_2" :galleryKey="`hopdong-checkout2-${hopdong.id}`" :videoId="hopdong.video_checkout_2" />
                   </div>
 
                   <!-- Chi tiết hợp đồng Modal -->
                   <SheetModal
                     contentClass="main-content"
-                    :style="`${FORYOU_IMAGES_URL}/template/assets/css/bootstrap.min.css`"
                     :initial-breakpoint="1"
                     :breakpoints="[0, 1]"
                     :isOpen="activeHopdongDetailId === hopdong.id"
                     @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
                   >
+                    <template #link>
+                      <link :href="`${FORYOU_IMAGES_URL}/template/assets/css/bootstrap.min.css`" rel="stylesheet" />
+                    </template>
                     <template #content>
                       <Loading :is-open="nha.isLoading.detailHopDong" />
                       <div v-html="nha.hopdongDetail"></div>
@@ -221,22 +195,10 @@
               </div>
 
               <div style="display: none">
-                <a
-                  v-if="hopdong.video_checkout"
-                  data-type="video"
-                  :data-gallery="`hopdong-checkout1-${hopdong.id}`"
-                  :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout}`"
-                >
-                  <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout}/mqdefault.jpg`" />
-                </a>
-                <a
-                  v-if="hopdong.video_checkout_2"
-                  data-type="video"
-                  :data-gallery="`hopdong-checkout2-${hopdong.id}`"
-                  :href="`https://www.youtube.com/watch?v=${hopdong.video_checkout_2}`"
-                >
-                  <img :src="`https://img.youtube.com/vi/${hopdong.video_checkout_2}/mqdefault.jpg`" />
-                </a>
+                <VideoGallery v-if="hopdong.video_checkin" :galleryKey="`hopdong-checkin1-${hopdong.id}`" :videoId="hopdong.video_checkin" />
+                <VideoGallery v-if="hopdong.video_checkin_2" :galleryKey="`hopdong-checkin2-${hopdong.id}`" :videoId="hopdong.video_checkin_2" />
+                <VideoGallery v-if="hopdong.video_checkout" :galleryKey="`hopdong-checkout1-${hopdong.id}`" :videoId="hopdong.video_checkout" />
+                <VideoGallery v-if="hopdong.video_checkout_2" :galleryKey="`hopdong-checkout2-${hopdong.id}`" :videoId="hopdong.video_checkout_2" />
               </div>
 
               <!-- Chi tiết hợp đồng Modal -->
@@ -247,6 +209,9 @@
                 :isOpen="activeHopdongDetailId === hopdong.id"
                 @update:is-open="(val) => (activeHopdongDetailId = val ? hopdong.id : null)"
               >
+                <template #link>
+                  <link :href="`${FORYOU_IMAGES_URL}/template/assets/css/bootstrap.min.css`" rel="stylesheet" />
+                </template>
                 <template #content>
                   <Loading :is-open="nha.isLoading.detailHopDong" />
                   <div v-html="nha.hopdongDetail"></div>
@@ -306,6 +271,7 @@ import BaseModal from "@/components/Modal/BaseModal/BaseModal.vue";
 import SheetModal from "@/components/Modal/SheetModal/SheetModal.vue";
 import SegmentFab from "@/components/SegmentFab/SegmentFab.vue";
 import Loading from "@/components/Loading/Loading.vue";
+import VideoGallery from "@/components/VideoGallery/VideoGallery.vue";
 
 const props = defineProps<{
   isOpen: boolean;

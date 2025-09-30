@@ -18,6 +18,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Ionic App" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+  <!-- glightbox -->
+  <link href="http://cdt2.foryou.vn/template/assets/glightbox/glightbox.min.css" rel="stylesheet" />
+  <script src="http://cdt2.foryou.vn/template/assets/glightbox/glightbox.min.js"></script>
 </head>
 
 <body>
@@ -28,9 +32,9 @@
     const lightboxes = {};
 
     const lightbox_open = (youtubeId) => {
-      // alert(youtubeId);
+      youtubeId = youtubeId.replace("/edit", "");
       const link = document.querySelector(`a[href*="${youtubeId}"]`);
-      console.log(link?.dataset.gallery);
+      // console.log(youtubeId);
 
       if (!lightboxes[link?.dataset.gallery]) {
         lightboxes[link?.dataset.gallery] = GLightbox({
